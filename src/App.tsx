@@ -920,6 +920,17 @@ export const dthPlansData = [
 ];
 
 export default function App() {
+  const normalizeMobileTo10Digits = (mobile: string): string => {
+    const cleaned = mobile.trim().replace(/[\s\-+]/g, "");
+    if (cleaned.length === 12 && cleaned.startsWith("91")) {
+      return cleaned.slice(2);
+    }
+    if (cleaned.length === 11 && cleaned.startsWith("0")) {
+      return cleaned.slice(1);
+    }
+    return cleaned;
+  };
+
   // Toggle between "retail" and "tl" active logins on the front page
   const [activeTab, setActiveTab] = useState<"retail" | "tl">("tl");
 
@@ -2137,22 +2148,22 @@ Keep the text highly informative and tailored for network agents. Do not run on.
       showNotice("error", "Please provide your Registered Mobile Number.");
       return;
     }
-    const cleanedMobile = currentUsername.trim().replace(/[\s\-+]/g, "");
-    const isMobileValid = /^\d{10,12}$/.test(cleanedMobile);
+    const userMobileNorm = normalizeMobileTo10Digits(currentUsername);
+    const isMobileValid = /^\d{10}$/.test(userMobileNorm);
     if (!isMobileValid) {
       showNotice("error", "Access Denied: Username must be a registered 10-digit Mobile Number only.");
       return;
     }
 
     if (activeTab === "retail") {
-      const mainRetailCleaned = retailerMobile.trim().replace(/[\s\-+]/g, "");
-      if (cleanedMobile !== mainRetailCleaned && !shops.some(s => s.mobile && s.mobile.trim().replace(/[\s\-+]/g, "") === cleanedMobile)) {
+      const mainRetailNorm = normalizeMobileTo10Digits(retailerMobile);
+      if (userMobileNorm !== mainRetailNorm && !shops.some(s => s.mobile && normalizeMobileTo10Digits(s.mobile) === userMobileNorm)) {
         showNotice("error", "Invalid Credentials");
         return;
       }
     } else {
-      const tlCleaned = tlMobile.trim().replace(/[\s\-+]/g, "");
-      if (cleanedMobile !== tlCleaned) {
+      const tlNorm = normalizeMobileTo10Digits(tlMobile);
+      if (userMobileNorm !== tlNorm) {
         showNotice("error", "Invalid Credentials");
         return;
       }
@@ -2188,9 +2199,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
       }
     }
 
-    // Require valid registered Indian/international mobile format of 10 to 12 digits
-    const cleanedMobile = currentUsername.trim().replace(/[\s\-+]/g, "");
-    const isMobileValid = /^\d{10,12}$/.test(cleanedMobile);
+    const userMobileNorm = normalizeMobileTo10Digits(currentUsername);
+    const isMobileValid = /^\d{10}$/.test(userMobileNorm);
     if (!isMobileValid) {
       showNotice("error", "Access Denied: Username must be a registered 10-digit Mobile Number only.");
       return;
@@ -2211,8 +2221,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
     let verifiedShop: any = null;
 
     if (activeTab === "retail") {
-      const mainRetailCleaned = retailerMobile.trim().replace(/[\s\-+]/g, "");
-      if (cleanedMobile === mainRetailCleaned) {
+      const mainRetailNorm = normalizeMobileTo10Digits(retailerMobile);
+      if (userMobileNorm === mainRetailNorm) {
         if (loginMode === "password") {
           const storedRetailPwd = localStorage.getItem("retailer_profile_password") || "password";
           if (currentPassword !== storedRetailPwd) {
@@ -2221,7 +2231,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
           }
         }
       } else {
-        const matched = shops.find(s => s.mobile && s.mobile.trim().replace(/[\s\-+]/g, "") === cleanedMobile);
+        const matched = shops.find(s => s.mobile && normalizeMobileTo10Digits(s.mobile) === userMobileNorm);
         if (!matched) {
           showNotice("error", "Invalid Credentials");
           return;
@@ -2236,8 +2246,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
         verifiedShop = matched;
       }
     } else {
-      const tlCleaned = tlMobile.trim().replace(/[\s\-+]/g, "");
-      if (cleanedMobile !== tlCleaned) {
+      const tlNorm = normalizeMobileTo10Digits(tlMobile);
+      if (userMobileNorm !== tlNorm) {
         showNotice("error", "Invalid Credentials");
         return;
       }
@@ -2525,20 +2535,20 @@ Keep the text highly informative and tailored for network agents. Do not run on.
         showNotice("error", "Please enter a valid Registered Mobile Number.");
         return;
       }
-      const cleanedMobile = currentUsername.replace(/[\s\-+]/g, "");
-      const isMobileValid = /^\d{10,12}$/.test(cleanedMobile);
+      const userMobileNorm = normalizeMobileTo10Digits(currentUsername);
+      const isMobileValid = /^\d{10}$/.test(userMobileNorm);
       if (!isMobileValid) {
         showNotice("error", "Username must be a registered 10-digit Mobile Number only.");
         return;
       }
 
       // Check if mobile matches any valid account
-      const mainRetailCleaned = retailerMobile.trim().replace(/[\s\-+]/g, "");
-      const tlCleaned = tlMobile.trim().replace(/[\s\-+]/g, "");
-      const matchedShop = shops.find(s => s.mobile && s.mobile.trim().replace(/[\s\-+]/g, "") === cleanedMobile);
+      const mainRetailNorm = normalizeMobileTo10Digits(retailerMobile);
+      const tlNorm = normalizeMobileTo10Digits(tlMobile);
+      const matchedShop = shops.find(s => s.mobile && normalizeMobileTo10Digits(s.mobile) === userMobileNorm);
 
-      const isRetailMain = cleanedMobile === mainRetailCleaned;
-      const isTl = cleanedMobile === tlCleaned;
+      const isRetailMain = userMobileNorm === mainRetailNorm;
+      const isTl = userMobileNorm === tlNorm;
       const isShop = !!matchedShop;
 
       if (!isRetailMain && !isTl && !isShop) {
@@ -2563,20 +2573,20 @@ Keep the text highly informative and tailored for network agents. Do not run on.
         return;
       }
 
-      const cleanedMobile = forgotMobile.trim().replace(/[\s\-+]/g, "");
-      const mainRetailCleaned = retailerMobile.trim().replace(/[\s\-+]/g, "");
-      const tlCleaned = tlMobile.trim().replace(/[\s\-+]/g, "");
+      const userMobileNorm = normalizeMobileTo10Digits(forgotMobile);
+      const mainRetailNorm = normalizeMobileTo10Digits(retailerMobile);
+      const tlNorm = normalizeMobileTo10Digits(tlMobile);
 
-      if (cleanedMobile === tlCleaned) {
+      if (userMobileNorm === tlNorm) {
         // Reset Team Leader password
         localStorage.setItem("tl_profile_password", forgotNewPassword.trim());
-      } else if (cleanedMobile === mainRetailCleaned) {
+      } else if (userMobileNorm === mainRetailNorm) {
         // Reset Retail Partner password
         localStorage.setItem("retailer_profile_password", forgotNewPassword.trim());
       } else {
         // Reset shop password
         setShops(prevShops => prevShops.map(s => {
-          if (s.mobile && s.mobile.trim().replace(/[\s\-+]/g, "") === cleanedMobile) {
+          if (s.mobile && normalizeMobileTo10Digits(s.mobile) === userMobileNorm) {
             return { ...s, password: forgotNewPassword.trim() };
           }
           return s;
@@ -2828,61 +2838,63 @@ Keep the text highly informative and tailored for network agents. Do not run on.
   };
 
   return (
-    <div id="retail-unified-portal" className="min-h-screen relative flex items-center justify-center p-4 md:p-8 overflow-hidden bg-gradient-to-br from-red-600 via-white to-amber-500 font-sans selection:bg-red-500 selection:text-white">
+    <div id="retail-unified-portal" className={`min-h-screen relative flex items-center justify-center p-4 md:p-8 overflow-hidden font-sans selection:bg-[#E60000] selection:text-white ${!loggedInUser ? "bg-[#F5F5F5]" : "bg-gradient-to-br from-red-600 via-white to-amber-500"}`}>
       
       {/* Absolute Ambient Background Art Elements */}
-      <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none">
-        
-        {/* Unsplash backgrounds with smooth transition overlay */}
-        <div className="absolute inset-0 opacity-10 bg-blend-multiply bg-zinc-950 transition-all duration-700">
-          <img
-            src="https://images.unsplash.com/photo-1563770660941-10a636076d21?q=80&w=1200"
-            alt="WiFi Background"
-            className="absolute top-10 left-10 w-80 rounded-3xl shadow-2xl object-cover opacity-30 transform -rotate-6 filter blur-[1px] hidden xl:block animate-pulse"
-          />
-          <img
-            src="https://images.unsplash.com/photo-1523475472560-d2df97ec485c?q=80&w=1200"
-            alt="DTH Background"
-            className="absolute bottom-10 right-10 w-80 rounded-3xl shadow-2xl object-cover opacity-30 transform rotate-12 filter blur-[1px] hidden xl:block"
-          />
-        </div>
-
-        {/* Dynamic Abstract Polygons */}
-        <div className="absolute top-[-5%] left-[-5%] w-[450px] h-[450px] rounded-full bg-red-600/10 blur-[90px]"></div>
-        <div className="absolute bottom-[-5%] right-[-5%] w-[550px] h-[550px] rounded-full bg-amber-500/10 blur-[110px]"></div>
-
-        {/* Interactive Badges aligned dynamically */}
-        <div className="absolute top-8 right-8 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hidden xl:flex items-center gap-3">
-          <div className="p-2 bg-red-50 rounded-xl">
+      {loggedInUser && (
+        <div className="absolute inset-0 z-0 select-none overflow-hidden pointer-events-none">
+          
+          {/* Unsplash backgrounds with smooth transition overlay */}
+          <div className="absolute inset-0 opacity-10 bg-blend-multiply bg-zinc-950 transition-all duration-700">
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/5/5a/WiFi_Logo.svg"
-              alt="WiFi Logo"
-              className="w-8 h-8 object-contain"
+              src="https://images.unsplash.com/photo-1563770660941-10a636076d21?q=80&w=1200"
+              alt="WiFi Background"
+              className="absolute top-10 left-10 w-80 rounded-3xl shadow-2xl object-cover opacity-30 transform -rotate-6 filter blur-[1px] hidden xl:block animate-pulse"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1523475472560-d2df97ec485c?q=80&w=1200"
+              alt="DTH Background"
+              className="absolute bottom-10 right-10 w-80 rounded-3xl shadow-2xl object-cover opacity-30 transform rotate-12 filter blur-[1px] hidden xl:block"
             />
           </div>
-          <div>
-            <div className="text-xs font-bold text-gray-800">WiFi Territory</div>
-            <div className="text-[10px] text-gray-500 font-semibold uppercase">Broadband Ops</div>
-          </div>
-        </div>
 
-        <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hidden xl:flex items-center gap-3">
-          <div className="p-2 bg-red-100 rounded-xl">
-            <img
-              src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png"
-              alt="DTH Logo"
-              className="w-8 h-8 object-contain"
-              onError={(e) => {
-                e.currentTarget.src = "https://images.unsplash.com/photo-1523475472560-d2df97ec485c?q=80&w=100";
-              }}
-            />
+          {/* Dynamic Abstract Polygons */}
+          <div className="absolute top-[-5%] left-[-5%] w-[450px] h-[450px] rounded-full bg-red-600/10 blur-[90px]"></div>
+          <div className="absolute bottom-[-5%] right-[-5%] w-[550px] h-[550px] rounded-full bg-amber-500/10 blur-[110px]"></div>
+
+          {/* Interactive Badges aligned dynamically */}
+          <div className="absolute top-8 right-8 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hidden xl:flex items-center gap-3">
+            <div className="p-2 bg-red-50 rounded-xl">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/5/5a/WiFi_Logo.svg"
+                alt="WiFi Logo"
+                className="w-8 h-8 object-contain"
+              />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-gray-800">WiFi Territory</div>
+              <div className="text-[10px] text-gray-500 font-semibold uppercase">Broadband Ops</div>
+            </div>
           </div>
-          <div>
-            <div className="text-xs font-bold text-gray-800">DTH Connection</div>
-            <div className="text-[10px] text-gray-500 font-semibold uppercase">Satellite Ops</div>
+
+          <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hidden xl:flex items-center gap-3">
+            <div className="p-2 bg-red-100 rounded-xl">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png"
+                alt="DTH Logo"
+                className="w-8 h-8 object-contain"
+                onError={(e) => {
+                  e.currentTarget.src = "https://images.unsplash.com/photo-1523475472560-d2df97ec485c?q=80&w=100";
+                }}
+              />
+            </div>
+            <div>
+              <div className="text-xs font-bold text-gray-800">DTH Connection</div>
+              <div className="text-[10px] text-gray-500 font-semibold uppercase">Satellite Ops</div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Slide-in Notifications Toast */}
       {notification && (
@@ -2912,64 +2924,65 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
       {/* Main Grid Card Interface */}
       {!loggedInUser ? (
-        <div id="login-container" className="relative z-10 w-full max-w-md animate-in fade-in slide-in-from-bottom-8 zoom-in-95 duration-500 ease-out">
+        <div id="login-container" className="relative z-10 w-full max-w-md animate-in fade-in slide-in-from-bottom-6 zoom-in-95 duration-300 ease-out">
           <div 
             id="login-panel"
-            className="backdrop-blur-xl bg-white/95 border border-white/50 rounded-[32px] shadow-[0_24px_70px_rgba(0,0,0,0.3)] p-6 md:p-8 flex flex-col justify-between hover:scale-[1.01] transition-all duration-300"
+            className="bg-white border border-[#DDDDDD] rounded-[24px] shadow-[0_16px_36px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col justify-between transition-all duration-300"
           >
-            <div>
-              {/* Header Area */}
-              <div className="flex items-start justify-between mb-6 relative">
-                <div className="flex items-center gap-4">
-                  <PortalLogo className="w-12 h-12 shadow-md hover:scale-110 transition duration-300" />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h1 className="text-xl font-black text-gray-900 tracking-tight leading-none">
-                        {activeTab === "retail" ? "Welcome Retail Partner" : "TL ID Portal"}
-                      </h1>
-                      <span className="px-2 py-0.5 text-[8px] uppercase font-extrabold tracking-wider bg-red-100 text-red-700 rounded-full shrink-0">
-                        {activeTab === "retail" ? "Active" : "Partner Core"}
-                      </span>
-                    </div>
-                    <p className="text-[10px] text-gray-500 font-semibold leading-tight mt-1">
-                      {activeTab === "retail" ? "Authorized Connection Agent Portal" : "Retail Operations Hub & Territory Mapping"}
-                    </p>
-                  </div>
+            {/* Airtel Brand Header Banner */}
+            <div className="bg-[#E60000] px-6 py-6 text-white text-left relative flex items-center justify-between">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 bg-white rounded-xl shadow-md flex items-center justify-center p-1.5 shrink-0">
+                  <PortalLogo className="w-9 h-9" />
                 </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-lg font-extrabold tracking-tight leading-none text-white">
+                      {activeTab === "retail" ? "Retail Partner" : "TL ID Portal"}
+                    </h1>
+                    <span className="px-2 py-0.5 text-[8px] uppercase font-bold tracking-widest bg-white/20 text-white rounded-full shrink-0">
+                      Airtel
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-white/85 font-medium leading-tight mt-1">
+                    {activeTab === "retail" ? "authorized connection & services hub" : "territorial leader operations & mapping"}
+                  </p>
+                </div>
+              </div>
 
-                {/* 3 Line top corner menu */}
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setShowMainMenu(!showMainMenu)}
-                    className="p-1.5 hover:bg-slate-100/90 text-slate-500 hover:text-slate-800 rounded-xl transition duration-150 cursor-pointer border border-slate-100"
-                    title="Menu Options"
-                  >
-                    <Menu className="w-4 h-4" />
-                  </button>
+              {/* Utility Menu */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShowMainMenu(!showMainMenu)}
+                  className="p-1.5 hover:bg-white/10 text-white hover:text-white rounded-xl transition duration-150 cursor-pointer border border-white/20"
+                  title="Menu Options"
+                >
+                  <Menu className="w-4 h-4" />
+                </button>
 
                   {showMainMenu && (
                     <>
                       <div className="fixed inset-0 z-20" onClick={() => setShowMainMenu(false)} />
-                      <div className="absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 py-1.5 flex flex-col font-sans text-[11px] animate-in fade-in slide-in-from-top-1 text-left">
-                        <span className="px-3 py-1 text-[8px] uppercase tracking-wider font-black text-slate-400 border-b border-slate-100 block">System Diagnostic</span>
+                      <div className="absolute right-0 mt-2 w-52 bg-white border border-[#DDDDDD] rounded-2xl shadow-xl z-30 py-1.5 flex flex-col font-sans text-[11px] animate-in fade-in slide-in-from-top-1 text-slate-800 text-left">
+                        <span className="px-3 py-1 text-[8px] uppercase tracking-wider font-extrabold text-slate-400 border-b border-[#F5F5F5] block font-sans">System Status</span>
                         <div className="px-3 py-1.5 flex items-center gap-1.5">
                           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                          <span className="font-bold text-slate-700">Operational Database: Live</span>
+                          <span className="font-bold text-slate-700 font-sans">Database Status: Online</span>
                         </div>
                         <div className="px-3 py-1 text-slate-500 font-mono text-[9px]">
                           Zone: South Circle 14
                         </div>
-                        <div className="border-t border-slate-150 my-1"></div>
+                        <div className="border-t border-[#F5F5F5] my-1"></div>
                         <button
                           type="button"
                           onClick={() => {
-                            showNotice("success", "Handshake handshake... Handshake established with Core servers successfully!");
+                            showNotice("success", "Handshake established with Core servers successfully!");
                             setShowMainMenu(false);
                           }}
-                          className="px-3 py-2 text-left text-slate-700 hover:bg-slate-50 font-bold flex items-center gap-2 cursor-pointer transition"
+                          className="px-3 py-2 text-left text-slate-700 hover:bg-[#F5F5F5] font-bold flex items-center gap-2 cursor-pointer transition font-sans"
                         >
-                          <CloudLightning className="w-3.5 h-3.5 text-amber-550 text-amber-500" />
+                          <CloudLightning className="w-3.5 h-3.5 text-amber-500" />
                           Test Network Latency
                         </button>
                         <button
@@ -2978,9 +2991,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             showNotice("info", "Support helpline active: regional officers can contact on ext-4401.");
                             setShowMainMenu(false);
                           }}
-                          className="px-3 py-2 text-left text-slate-700 hover:bg-slate-50 font-bold flex items-center gap-2 cursor-pointer transition"
+                          className="px-3 py-2 text-left text-slate-700 hover:bg-[#F5F5F5] font-bold flex items-center gap-2 cursor-pointer transition font-sans"
                         >
-                          <Phone className="w-3.5 h-3.5 text-blue-500" />
+                          <Phone className="w-3.5 h-3.5 text-[#E60000]" />
                           Regional Helpdesk
                         </button>
                       </div>
@@ -2989,10 +3002,10 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                 </div>
               </div>
 
-              {/* Login Column Content */}
-              <div className="space-y-4">
-                {/* Custom Tab Switchers for Dual Active Login (Retailers Login VS TL Login) */}
-                <div className="grid grid-cols-2 p-1 bg-slate-100/90 rounded-2xl gap-1 mb-2">
+              {/* Login Column Content Container */}
+              <div className="p-6 md:p-8 space-y-5">
+                {/* Custom Tab Switchers for Dual Active Login */}
+                <div className="grid grid-cols-2 p-1 bg-[#F5F5F5] rounded-xl gap-1">
                   <button
                     type="button"
                     id="tab-retail-login"
@@ -3000,14 +3013,14 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                       setActiveTab("retail");
                       setShowPassword(false);
                     }}
-                    className={`py-3 rounded-xl font-bold text-xs transition duration-300 flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-2.5 rounded-lg font-extrabold text-xs transition duration-200 flex items-center justify-center gap-1.5 cursor-pointer font-sans ${
                       activeTab === "retail" 
-                        ? "bg-white text-red-600 shadow-sm font-extrabold" 
-                        : "text-gray-500 hover:text-gray-800"
+                        ? "bg-white text-[#E60000] shadow-sm border border-[#DDDDDD]/40" 
+                        : "text-slate-500 hover:text-slate-800"
                     }`}
                   >
                     <Store className="w-4 h-4" />
-                    <span>Retailers Login</span>
+                    <span>Retail Partner</span>
                   </button>
                   <button
                     type="button"
@@ -3016,35 +3029,35 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                       setActiveTab("tl");
                       setShowPassword(false);
                     }}
-                    className={`py-3 rounded-xl font-bold text-xs transition duration-300 flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-2.5 rounded-lg font-extrabold text-xs transition duration-200 flex items-center justify-center gap-1.5 cursor-pointer font-sans ${
                       activeTab === "tl" 
-                        ? "bg-white text-red-600 shadow-sm font-extrabold" 
-                        : "text-gray-500 hover:text-gray-800"
+                        ? "bg-white text-[#E60000] shadow-sm border border-[#DDDDDD]/40" 
+                        : "text-slate-500 hover:text-slate-800"
                     }`}
                   >
                     <UserCheck className="w-4 h-4" />
-                    <span>TL Login</span>
+                    <span>Team Leader</span>
                   </button>
                 </div>
 
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   {/* Visual Label Indicator */}
-                  <div className="flex items-center gap-2 p-3 bg-red-50/50 rounded-xl border border-red-100 mb-2">
-                    <div className="p-1.5 bg-red-500 text-white rounded-lg">
+                  <div className="flex items-center gap-3 p-3.5 bg-[#F5F5F5] rounded-xl border border-[#DDDDDD] mb-1">
+                    <div className="p-1.5 bg-[#E60000] text-white rounded-lg shrink-0">
                       {activeTab === "retail" ? <Store className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
                     </div>
                     <div>
-                      <h3 className="text-xs font-bold text-slate-800">
-                        {activeTab === "retail" ? "WELCOME Retail Partner உங்களை அன்போடு வரவேற்கிறோம் / Authorized shop owners & connection partners" : "Team Leader Management Access"}
+                      <h3 className="text-xs font-extrabold text-slate-850">
+                        {activeTab === "retail" ? "Retail Security Gate" : "Team Leader Portal"}
                       </h3>
-                      <p className="text-[10px] text-slate-500">
-                        {activeTab === "retail" ? "" : "For territorial team leads & operation managers"}
+                      <p className="text-[10px] text-slate-500 font-medium">
+                        {activeTab === "retail" ? "Authorized distribution partner credentials required" : "Operations check and territorial map management"}
                       </p>
                     </div>
                   </div>
 
                   {/* Password vs OTP Selection Mode Switcher */}
-                  <div className="bg-slate-100/90 p-1 rounded-2xl flex gap-1 items-center mb-1">
+                  <div className="bg-[#F5F5F5] p-1 rounded-xl flex gap-1 items-center mb-1 font-sans">
                     <button
                       type="button"
                       onClick={() => {
@@ -3052,9 +3065,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         setOtpSent(false);
                         setOtpValue("");
                       }}
-                      className={`flex-1 text-[11px] font-black py-2 px-3 rounded-xl cursor-pointer text-center transition-all ${
+                      className={`flex-1 text-[11px] font-extrabold py-2 px-3 rounded-lg cursor-pointer text-center transition-all ${
                         loginMode === "password"
-                          ? "bg-white text-red-600 shadow-xs"
+                          ? "bg-white text-[#E60000] shadow-xs border border-[#DDDDDD]/30"
                           : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
@@ -3067,9 +3080,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         setOtpSent(false);
                         setOtpValue("");
                       }}
-                      className={`flex-1 text-[11px] font-black py-2 px-3 rounded-xl cursor-pointer text-center transition-all ${
+                      className={`flex-1 text-[11px] font-extrabold py-2 px-3 rounded-lg cursor-pointer text-center transition-all ${
                         loginMode === "otp"
-                          ? "bg-white text-red-600 shadow-xs"
+                          ? "bg-white text-[#E60000] shadow-xs border border-[#DDDDDD]/30"
                           : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
@@ -3079,31 +3092,32 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
                   {/* Username / ID Input */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5 flex items-center justify-between font-sans">
-                      <span>{activeTab === "retail" ? "Retailer Username" : "Team Leader Username"}</span>
-                      <span className="text-red-500 text-[10px] font-normal">Required</span>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex items-center justify-between font-sans">
+                      <span>{activeTab === "retail" ? "Retailer Username (Registered Mobile)" : "Team Leader Username (Registered Mobile)"}</span>
+                      <span className="text-[#E60000] text-[10px] font-bold">Required</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400 font-sans">
                         <Phone className="w-4 h-4 text-slate-500" />
                       </span>
                       <input
                         type="text"
-                        className="w-full bg-slate-50/60 border border-slate-300 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-4 focus:ring-red-500/35 focus:border-red-600 focus:shadow-[0_0_15px_rgba(239,68,68,0.35)] focus:bg-white transition duration-200"
-                        placeholder="ONLY REGISTERED MOBILE NUMBER"
+                        autoComplete="off"
+                        data-lpignore="true"
+                        className="w-full bg-white border border-[#DDDDDD] rounded-xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-4 focus:ring-red-500/10 focus:border-[#E60000] transition duration-200"
+                        placeholder="ENTER 10-DIGIT MOBILE NUMBER"
                         value={activeTab === "retail" ? retailUsername : tlUsername}
                         onChange={(e) => activeTab === "retail" ? setRetailUsername(e.target.value) : setTlUsername(e.target.value)}
                       />
                     </div>
-
                   </div>
 
                   {/* Password Input (Shown only in Password mode) */}
                   {loginMode === "password" && (
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center justify-between">
+                    <div className="space-y-1.5 animate-in fade-in duration-150">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center justify-between">
                         <span>Password</span>
-                        <span className="text-red-500 text-[10px] font-normal">Required</span>
+                        <span className="text-[#E60000] text-[10px] font-bold font-sans">Required</span>
                       </label>
                       <div className="relative">
                         <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
@@ -3111,7 +3125,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         </span>
                         <input
                           type={showPassword ? "text" : "password"}
-                          className="w-full bg-slate-50/60 border border-slate-300 rounded-2xl pl-11 pr-11 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-4 focus:ring-red-500/35 focus:border-red-600 focus:shadow-[0_0_15px_rgba(239,68,68,0.35)] focus:bg-white transition duration-200"
+                          autoComplete="new-password"
+                          data-lpignore="true"
+                          className="w-full bg-white border border-[#DDDDDD] rounded-xl pl-11 pr-11 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-4 focus:ring-red-500/10 focus:border-[#E60000] transition duration-205"
                           placeholder="••••••••"
                           value={activeTab === "retail" ? retailPassword : tlPassword}
                           onChange={(e) => activeTab === "retail" ? setRetailPassword(e.target.value) : setTlPassword(e.target.value)}
@@ -3119,7 +3135,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-650 transition"
+                          className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-slate-600 transition"
                           tabIndex={-1}
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -3130,28 +3146,33 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
                   {/* OTP Dynamic Interactive Box - Shown only in OTP mode */}
                   {loginMode === "otp" && (
-                    <div className="space-y-3.5">
+                    <div className="space-y-3.5 animate-in fade-in duration-150">
                       {!otpSent ? (
-                        <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4.5 text-center space-y-3.5 animate-in fade-in duration-150">
-                          <div className="mx-auto w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600">
-                            <Smartphone className="w-5 h-5" />
+                        <div className="bg-[#F5F5F5] border border-[#DDDDDD] rounded-xl p-5 text-center space-y-3.5">
+                          <div className="mx-auto w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-[#E60000]">
+                            <Smartphone className="w-5 h-5 text-[#E60000]" />
+                          </div>
+                          <div>
+                            <p className="text-xs text-slate-600 font-bold leading-normal font-sans">
+                              We will send a 6-digit one-time passcode to your registered mobile number for verification.
+                            </p>
                           </div>
                           <button
                             type="button"
                             onClick={handleSendOtp}
-                            className="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-extrabold text-[11px] uppercase tracking-wider rounded-xl shadow-md transition cursor-pointer hover:shadow-lg active:scale-98 flex items-center justify-center gap-1.5"
+                            className="w-full py-2.5 bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-[11px] uppercase tracking-wider rounded-lg shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-98 font-sans"
                           >
                             <Send className="w-3.5 h-3.5" />
-                            <span>Request OTP</span>
+                            <span>Request OTP Code</span>
                           </button>
                         </div>
                       ) : (
                         <div className="space-y-3 animate-in fade-in duration-150">
-                          <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center justify-between">
+                          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center justify-between font-sans">
                             <span>SMS OTP Verification Code</span>
-                            <span className="text-red-500 text-[10px] font-extrabold">Dispatch Active</span>
+                            <span className="text-[#E60000] text-[10px] font-extrabold">Dispatch Active</span>
                           </label>
-                          <div className="relative">
+                          <div className="relative font-sans">
                             <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
                               <QrCode className="w-4 h-4 text-slate-500" />
                             </span>
@@ -3160,28 +3181,27 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                               maxLength={6}
                               required
                               placeholder="Enter 6-Digit OTP"
-                              className="w-full bg-slate-50/60 border border-slate-300 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-4 focus:ring-red-500/35 focus:border-red-600 focus:shadow-[0_0_15px_rgba(239,68,68,0.35)] focus:bg-white transition duration-200 font-mono tracking-widest text-center"
+                              autoComplete="off"
+                              data-lpignore="true"
+                              className="w-full bg-white border border-[#DDDDDD] rounded-xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-850 outline-none focus:ring-4 focus:ring-red-500/10 focus:border-[#E60000] transition duration-200 font-mono tracking-widest text-center"
                               value={otpValue}
                               onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ""))}
                             />
                           </div>
 
-                          <div className="p-3 bg-red-50/60 border border-red-100 rounded-xl space-y-1 text-center font-sans">
-                            <span className="block text-[8.5px] font-black uppercase tracking-wider text-red-700">Simulated SMS Delivery Gate</span>
-                            <p className="text-[10px] text-slate-600 font-bold leading-normal">
-                              Your 6-digit passcode: <strong className="font-extrabold text-red-600 font-mono tracking-wider text-xs px-1.5 py-0.5 bg-white border border-red-200/65 rounded shadow-sm">{simulatedOtpCode}</strong>
-                            </p>
-                            <p className="text-[9px] text-[#E60000] font-black uppercase tracking-wider mt-1 block">
-                              Your 6-digit passcode: only whatapp code
+                          <div className="p-3 bg-red-50/60 border border-red-150 rounded-xl space-y-1 text-center font-sans">
+                            <span className="block text-[8.5px] font-black uppercase tracking-wider text-[#E60000]">Simulated SMS Delivery Gate</span>
+                            <p className="text-[10px] text-slate-750 font-bold leading-normal">
+                              Your 6-digit passcode: <strong className="font-extrabold text-[#E60000] font-mono tracking-wider text-xs px-1.5 py-0.5 bg-white border border-red-200/65 rounded shadow-sm">{simulatedOtpCode}</strong>
                             </p>
                           </div>
 
-                          <div className="flex items-center justify-between pt-0.5">
-                            <span className="text-[9px] text-slate-400 font-semibold">Did not receive the SMS?</span>
+                          <div className="flex items-center justify-between pt-0.5 font-sans">
+                            <span className="text-[9px] text-slate-500 font-semibold">Did not receive the SMS?</span>
                             <button
                               type="button"
                               onClick={handleSendOtp}
-                              className="text-[10px] font-extrabold text-red-600 hover:text-red-700 hover:underline cursor-pointer"
+                              className="text-[10px] font-extrabold text-[#E60000] hover:underline cursor-pointer"
                             >
                               Resend OTP Code
                             </button>
@@ -3193,10 +3213,10 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
                   {/* Remember Me Block & Forgot Password Reset Trigger */}
                   <div className="flex items-center justify-between text-xs pt-1">
-                    <label className="flex items-center gap-2 text-gray-600 font-bold cursor-pointer select-none">
+                    <label className="flex items-center gap-2 text-slate-600 font-bold cursor-pointer select-none font-sans">
                       <input 
                         type="checkbox" 
-                        className="w-4 h-4 rounded border-gray-300 text-red-600 focus:ring-red-500/30 checked:bg-red-600 cursor-pointer"
+                        className="w-4 h-4 rounded border-[#DDDDDD] text-[#E60000] focus:ring-red-500/10 checked:bg-[#E60000] cursor-pointer"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
                       />
@@ -3212,7 +3232,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         setForgotNewPassword("");
                         setShowForgotModal(true);
                       }}
-                      className="text-red-600 font-bold hover:underline cursor-pointer select-none transition-all"
+                      className="text-[#E60000] font-bold hover:underline cursor-pointer select-none transition-all font-sans"
                     >
                       Forgot password?
                     </button>
@@ -3223,27 +3243,26 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     <button
                       type="submit"
                       disabled={isLoggingIn}
-                      className="w-full mt-2 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-red-500/10 active:translate-y-[1px] disabled:opacity-80 transition-all duration-300 text-sm tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    {isLoggingIn ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-white/50 border-t-white rounded-full animate-spin"></div>
-                        <span>Verifying Portal Auth...</span>
-                      </>
-                    ) : (
-                      <span>login</span>
-                    )}
+                      className="w-full mt-2 bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold py-3.5 rounded-xl shadow-md disabled:opacity-80 transition-all duration-300 text-sm tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer active:scale-98 font-sans"
+                    >
+                      {isLoggingIn ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-white/50 border-t-white rounded-full animate-spin font-sans"></div>
+                          <span>Verifying Portal Auth...</span>
+                        </>
+                      ) : (
+                        <span>login</span>
+                      )}
                     </button>
                   )}
                 </form>
               </div>
-            </div>
 
-            <div className="mt-8 border-t border-slate-100 pt-4 text-center text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
-              <span>© 2026 TL ID Portal</span>
-              <span className="h-1.5 w-1.5 bg-gray-300 rounded-full"></span>
-              <span>Region: South Circle</span>
-            </div>
+              <div className="mx-6 md:mx-8 mb-6 border-[#F5F5F5] pt-4 text-center text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between font-sans">
+                <span>© 2026 TL ID Portal</span>
+                <span className="h-1.5 w-1.5 bg-gray-300 rounded-full"></span>
+                <span>Region: South Circle</span>
+              </div>
           </div>
         </div>
       ) : (
