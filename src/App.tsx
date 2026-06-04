@@ -4,6 +4,10 @@
  */
 
 import React, { useState, useEffect } from "react";
+import { StockAvailabilityBadge } from "./components/StockAvailabilityBadge";
+import { MockGoogleMap } from "./components/MockGoogleMap";
+import { ResponsiveContainer, AreaChart, ComposedChart, Area, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Line, Cell } from "recharts";
+import { Bell, BellRing, Image as ImageIcon, Award, BarChart2, CheckCircle2 } from "lucide-react";
 import { 
   User, 
   Lock, 
@@ -22,24 +26,52 @@ import {
   ChevronRight,
   Info,
   Store,
-  UserCheck,
-  TrendingUp,
-  Award,
+  RefreshCw,
+  Clock,
+  Settings,
+  Smartphone as PhoneIcon,
+  Check,
+  Search,
+  Filter,
+  SlidersHorizontal,
+  FileSpreadsheet,
+  Layers,
+  ChevronUp,
+  DownloadCloud,
+  ChevronRightSquare,
+  AlertOctagon,
+  ArrowRight,
+  Sparkle,
+  History,
+  CornerDownRight,
   Users,
+  Building2,
+  Calendar,
+  IndianRupee,
+  Activity,
+  UserCheck,
+  MapPinned,
+  BookOpen,
+  Maximize2,
+  ShieldAlert as ShieldIcon,
+  UserPlus,
+  Lock as LockIcon,
+  HelpCircle,
+  FileCheck,
+  SendHorizontal,
+  ChevronLeft,
+  ChevronRight as ChevronRightIcon,
+  Trash2,
+  Edit,
   Edit2,
   Edit3,
-  Camera,
   Save,
   Globe,
   Package,
-  RefreshCw,
-  Search,
   ListFilter,
-  Check,
   Plus,
   Copy,
   Download,
-  Trash2,
   CloudLightning,
   ChevronDown,
   Tag,
@@ -59,8 +91,23 @@ import {
   Bot,
   Smartphone,
   LifeBuoy,
-  Share2
+  Share2,
+  Camera
 } from "lucide-react";
+
+const PortalLogo: React.FC<{ className?: string }> = ({ className = "w-6 h-6" }) => {
+  return (
+    <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
+      <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Crisp circular red brand background styled with premium high-contrast red */}
+        <circle cx="50" cy="50" r="48" fill="#E40000" />
+        {/* Dynamic White brand loop aligning with telecom design aesthetics */}
+        <path d="M50 25C36.2 25 25 36.2 25 50C25 63.8 36.2 75 50 75C60.5 75 69.4 68.5 73 59.5H62.9C60.2 63.3 55.4 65.8 50 65.8C41.3 65.8 34.2 58.7 34.2 50C34.2 41.3 41.3 34.2 50 34.2C55.4 34.2 60.2 36.7 62.9 40.5H73C69.4 31.5 60.5 25 50 25Z" fill="white" />
+        <circle cx="50" cy="50" r="6" fill="white" />
+      </svg>
+    </div>
+  );
+};
 
 interface RecentTransactionsListProps {
   invoiceId: string;
@@ -176,6 +223,327 @@ function RecentTransactionsList({ invoiceId, amount }: RecentTransactionsListPro
     </div>
   );
 }
+
+// Export AI Diagnostic support ticket summary to standard PDF/Print format
+const exportTicketPDF = (ticket: any, showNotice: any) => {
+  if (!ticket) return;
+  const content = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>Field Engineer Diagnostic Report: \${ticket.id}</title>
+      <style>
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+          margin: 0;
+          padding: 40px;
+          color: #1e293b;
+          background: #ffffff;
+          line-height: 1.5;
+        }
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 3px solid #e40000;
+          padding-bottom: 18px;
+          margin-bottom: 25px;
+        }
+        .logo-section h1 {
+          margin: 0;
+          font-size: 22px;
+          color: #e40000;
+          font-weight: 900;
+          letter-spacing: -0.5px;
+        }
+        .logo-section p {
+          margin: 3px 0 0 0;
+          font-size: 10px;
+          color: #64748b;
+          text-transform: uppercase;
+          font-weight: 800;
+          letter-spacing: 1px;
+        }
+        .meta-stamp {
+          text-align: right;
+          font-family: monospace;
+        }
+        .ticket-id {
+          font-size: 16px;
+          font-weight: 800;
+          color: #0f172a;
+          margin: 0;
+          letter-spacing: 0.5px;
+        }
+        .ticket-date {
+          font-size: 10px;
+          color: #64748b;
+          margin: 3px 0 0 0;
+          font-weight: 600;
+        }
+        .details-grid {
+          display: grid;
+          grid-template-cols: 1fr 1fr;
+          gap: 16px;
+          margin-bottom: 25px;
+        }
+        .meta-card {
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          padding: 12px 16px;
+          border-radius: 10px;
+        }
+        .meta-card h3 {
+          margin: 0 0 4px 0;
+          font-size: 9px;
+          text-transform: uppercase;
+          color: #64748b;
+          letter-spacing: 0.8px;
+          font-weight: 800;
+        }
+        .meta-card p {
+          margin: 0;
+          font-size: 12px;
+          font-weight: 750;
+          color: #0f172a;
+        }
+        .badge {
+          display: inline-block;
+          font-size: 9px;
+          font-weight: 800;
+          text-transform: uppercase;
+          padding: 2px 7px;
+          border-radius: 4px;
+          margin-top: 5px;
+        }
+        .badge-critical {
+          background: #ffe4e6;
+          color: #9f1239;
+          border: 1px solid #fda4af;
+        }
+        .badge-high {
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #fcd34d;
+        }
+        .badge-normal {
+          background: #f1f5f9;
+          color: #334155;
+          border: 1px solid #cbd5e1;
+        }
+        .badge-resolved {
+          background: #d1fae5;
+          color: #065f46;
+          border: 1px solid #6ee7b7;
+        }
+        .badge-open {
+          background: #fffbeb;
+          color: #1e3a8a;
+          border: 1px solid #93c5fd;
+        }
+        .section-title {
+          font-size: 11px;
+          font-weight: 900;
+          color: #475569;
+          text-transform: uppercase;
+          border-bottom: 1.5px solid #e2e8f0;
+          padding-bottom: 6px;
+          margin-bottom: 10px;
+          letter-spacing: 0.8px;
+        }
+        .issue-container {
+          background: #ffffff;
+          border: 1.5px solid #e2e8f0;
+          border-left: 5px solid #3b82f6;
+          padding: 16px;
+          border-radius: 8px;
+          margin-bottom: 25px;
+        }
+        .issue-text {
+          font-size: 13px;
+          line-height: 1.6;
+          margin: 0;
+          font-weight: 605;
+          color: #334155;
+        }
+        .diagnostic-container {
+          background: #fafafa;
+          border: 1.5px dashed #e40000;
+          border-radius: 8px;
+          padding: 18px 22px;
+          margin-bottom: 30px;
+        }
+        .diagnostic-text {
+          font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+          font-size: 11.5px;
+          line-height: 1.6;
+          margin: 0;
+          color: #0f172a;
+          white-space: pre-wrap;
+          font-weight: 600;
+        }
+        .signature-section {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 50px;
+          border-top: 1.5px solid #e2e8f0;
+          padding-top: 18px;
+        }
+        .signature-col {
+          width: 44%;
+        }
+        .signature-line {
+          border-bottom: 1px solid #94a3b8;
+          height: 35px;
+          margin-bottom: 6px;
+        }
+        .signature-label {
+          font-size: 9px;
+          font-weight: 800;
+          text-transform: uppercase;
+          color: #64748b;
+          letter-spacing: 0.5px;
+        }
+        .printer-advice {
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          color: #1e40af;
+          font-size: 11px;
+          padding: 10px 14px;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          font-weight: 600;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .printer-advice button {
+          background: #2563eb;
+          color: #ffffff;
+          border: none;
+          padding: 4px 10px;
+          font-size: 9.5px;
+          font-weight: 800;
+          border-radius: 4px;
+          cursor: pointer;
+          text-transform: uppercase;
+        }
+        .printer-advice button:hover {
+          background: #1d4ed8;
+        }
+        .footer {
+          margin-top: 40px;
+          text-align: center;
+          font-size: 9px;
+          color: #94a3b8;
+          border-top: 1px solid #f1f5f9;
+          padding-top: 12px;
+          line-height: 1.4;
+        }
+        @media print {
+          body {
+            padding: 15px;
+          }
+          .printer-advice {
+            display: none;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="printer-advice">
+        <span>📄 Click system print setup to "Save as PDF" to download the document as PDF.</span>
+        <button onclick="window.print()">Print Document</button>
+      </div>
+
+      <div class="header">
+        <div class="logo-section">
+          <h1>SHARP CIRCLE DIGITAL DTH</h1>
+          <p>Technical Operations & Regional Support Escalation</p>
+        </div>
+        <div class="meta-stamp">
+          <div class="ticket-id">\${ticket.id}</div>
+          <div class="ticket-date">Logged on: \${ticket.date || new Date().toISOString().split('T')[0]}</div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="meta-card">
+          <h3>Diagnostic Severity Level</h3>
+          <p>\${ticket.urgency}</p>
+          <span class="badge badge-\${ticket.urgency.toLowerCase().includes('critical') ? 'critical' : ticket.urgency.toLowerCase().includes('high') ? 'high' : 'normal'}">
+            Urgency: \${ticket.urgency}
+          </span>
+        </div>
+        <div class="meta-card">
+          <h3>Operational Service Division</h3>
+          <p>\${ticket.category || "General DTH Provisioning"}</p>
+          <span class="badge \${ticket.status === 'Resolved' ? 'badge-resolved' : 'badge-open'}">
+            Status: \${ticket.status}
+          </span>
+        </div>
+      </div>
+
+      <div class="section-title">Incident Diagnostic Summary</div>
+      <div class="issue-container">
+        <p class="issue-text">\${ticket.issue}</p>
+      </div>
+
+      <div class="section-title">AI Remediation Plan & Telecom Network Guide</div>
+      <div class="diagnostic-container">
+        <p class="diagnostic-text">\${ticket.aiDraft || "No technical telemetry draft uploaded."}</p>
+      </div>
+
+      <div class="signature-section">
+        <div class="signature-col">
+          <div class="signature-line"></div>
+          <div class="signature-label">Reporting Circle Area Supervisor</div>
+        </div>
+        <div class="signature-col">
+          <div class="signature-line"></div>
+          <div class="signature-label">Dispatched Regional Engineer Acknowledge</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        NOTICE: This technical summary has been compiled in accordance with standard diagnostic protocols. Confidential.
+        <br>Export Date: \${new Date().toUTCString()} | Node Dispatch: SHARP-SOUTH-HOSUR
+      </div>
+
+      <script>
+        // Automatic trigger print options safely
+        setTimeout(function() {
+          window.print();
+        }, 450);
+      </script>
+    </body>
+    </html>
+  `;
+
+  try {
+    const printWindow = window.open("", "_blank");
+    if (printWindow) {
+      printWindow.document.write(content);
+      printWindow.document.close();
+      showNotice("success", "Initiating field engineer technical diagnostic print gateway...");
+    } else {
+      throw new Error("Blocked");
+    }
+  } catch (e) {
+    // PDF File downloader fallback for Sandboxed IFrame restrictions
+    const blob = new Blob([content], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `Diagnostic-Ticket-\${ticket.id}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showNotice("success", "Popup blocked. Save PDF diagnostic slip downloaded successfully!");
+  }
+};
 
 function AISupportAppPanel({
   supportTickets,
@@ -396,20 +764,32 @@ function AISupportAppPanel({
 
                       {/* Simulations */}
                       <div className="flex items-center justify-between gap-2.5 pt-1 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (confirm("Permanently delete this ticket record?")) {
-                              const updated = supportTickets.filter((tick: any) => tick.id !== t.id);
-                              setSupportTickets(updated);
-                              localStorage.setItem("ai_support_tickets", JSON.stringify(updated));
-                              showNotice("success", "Support ticket removed.");
-                            }
-                          }}
-                          className="text-[9px] text-slate-400 hover:text-red-600 hover:underline font-extrabold cursor-pointer uppercase shrink-0"
-                        >
-                          Delete
-                        </button>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (confirm("Permanently delete this ticket record?")) {
+                                const updated = supportTickets.filter((tick: any) => tick.id !== t.id);
+                                setSupportTickets(updated);
+                                localStorage.setItem("ai_support_tickets", JSON.stringify(updated));
+                                showNotice("success", "Support ticket removed.");
+                              }
+                            }}
+                            className="text-[9px] text-slate-400 hover:text-red-600 hover:underline font-extrabold cursor-pointer uppercase"
+                          >
+                            Delete
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => exportTicketPDF(t, showNotice)}
+                            className="text-[9px] text-slate-500 hover:text-red-605 text-slate-500 hover:text-red-600 hover:underline font-extrabold cursor-pointer uppercase flex items-center gap-1"
+                            title="Download printable diagnostic summary PDF for technical regional engineers"
+                          >
+                            <DownloadCloud className="w-2.5 h-2.5 text-blue-500" />
+                            <span>Export PDF</span>
+                          </button>
+                        </div>
                         
                         {t.status === "Open" && (
                           <button
@@ -451,17 +831,105 @@ function AISupportAppPanel({
   );
 }
 
+export const dthPlansData = [
+  {
+    id: "PLAN-SPORTS-LITE",
+    name: "Value Sports Pack Lite (₹280/mo)",
+    packageName: "Value Sports Pack Lite (₹280/mo)",
+    price: 280,
+    channels: "240+ Channels",
+    features: [
+      "12 dedicated Sports Channels (Star Sports, Zee Sports, Sony Ten)",
+      "Essential Regional Pack (Tamil, Telugu, Hindi, or Kannada)",
+      "Standard SD & select High Definition feeds",
+      "Free Airtel Xstream Mobile app subscription (1 Screen)"
+    ],
+    badge: "Popular Budget Choice",
+    color: "from-blue-50 to-blue-100 border-blue-200 text-blue-900",
+    badgeColor: "bg-blue-100 text-blue-800",
+    icon: "⚽"
+  },
+  {
+    id: "PLAN-FAMILY-SUPER",
+    name: "My Airtel Family Super Pack (₹350/mo)",
+    packageName: "My Airtel Family Super Pack (₹350/mo)",
+    price: 350,
+    channels: "300+ Channels",
+    features: [
+      "All major regional family entertainment & news channels",
+      "20 High-Definition (HD) channels included",
+      "Airtel Safe-Learning kids interactive pack",
+      "Multi-room Set Top Box support with easy add-on options"
+    ],
+    badge: "Most Popular for Homes",
+    color: "from-emerald-50 to-emerald-100 border-emerald-200 text-emerald-900",
+    badgeColor: "bg-emerald-100 text-emerald-800",
+    icon: "🏠"
+  },
+  {
+    id: "PLAN-HD-PREMIUM",
+    name: "Premium HD Quality Pack (₹399/mo)",
+    packageName: "Premium HD Quality Pack (₹399/mo)",
+    price: 399,
+    channels: "350+ Channels",
+    features: [
+      "45+ Ultra-HD Quality Channels with Dolby Digital Surround Audio",
+      "Full English & Regional Sports (Star Select, Sony Ten Premium)",
+      "Gold premium movie networks (HBO Premium, Movies Now, Star Select)",
+      "Dedicated 24/7 prioritized satellite feed with zero weather disruption"
+    ],
+    badge: "Premium Quality High Definition",
+    color: "from-amber-50 to-amber-100 border-amber-200 text-amber-900",
+    badgeColor: "bg-amber-100 text-amber-800",
+    icon: "⭐"
+  },
+  {
+    id: "PLAN-XSTREAM-ULTIMATE",
+    name: "Xstream Play Android Ultimate (₹499/mo)",
+    packageName: "Xstream Play Android Ultimate (₹499/mo)",
+    price: 499,
+    channels: "420+ Channels",
+    features: [
+      "Compatible with Android 4K hybrid streaming Set Top Box",
+      "15+ premium standalone OTT logins (Netflix, Prime, Hotstar, SonyLIV, etc.)",
+      "Airtel Smart voice-remote with custom Google Assistant support",
+      "Dual hybrid setup: High-Speed Internet web streaming + Satellite dish"
+    ],
+    badge: "Ultimate OTT & 4K Smart Box",
+    color: "from-rose-50 to-rose-100 border-rose-200 text-rose-900",
+    badgeColor: "bg-rose-100 text-rose-800 animate-pulse",
+    icon: "🚀"
+  },
+  {
+    id: "PLAN-SOUTH-SPECIAL",
+    name: "Airtel South Special Value Combo (₹220/mo)",
+    packageName: "Airtel South Special Value Combo (₹220/mo)",
+    price: 220,
+    channels: "180+ Channels",
+    features: [
+      "Full coverage of Southern regional channels (Tamil, Kannada, Telugu, Malayalam)",
+      "All regional news & state bulletins automatically included",
+      "Base sports, kids, and devotional networks pack",
+      "Affordable monthly budget option for standard screens"
+    ],
+    badge: "Regional Southern Pack",
+    color: "from-purple-50 to-purple-100 border-purple-200 text-purple-900",
+    badgeColor: "bg-purple-100 text-purple-800",
+    icon: "🌊"
+  }
+];
+
 export default function App() {
   // Toggle between "retail" and "tl" active logins on the front page
   const [activeTab, setActiveTab] = useState<"retail" | "tl">("tl");
 
   // Login inputs for Retail ID login
-  const [retailUsername, setRetailUsername] = useState("+91 9842183904");
-  const [retailPassword, setRetailPassword] = useState("password");
+  const [retailUsername, setRetailUsername] = useState("");
+  const [retailPassword, setRetailPassword] = useState("");
 
   // Login inputs for TL login
-  const [tlUsername, setTlUsername] = useState("+91 9445373240");
-  const [tlPassword, setTlPassword] = useState("password");
+  const [tlUsername, setTlUsername] = useState("");
+  const [tlPassword, setTlPassword] = useState("");
 
   // Common UI states
   const [showPassword, setShowPassword] = useState(false);
@@ -469,10 +937,21 @@ export default function App() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   
   // Login verification mode
-  const [loginMode, setLoginMode] = useState<"password" | "otp">("password");
+  const [loginMode, setLoginMode] = useState<"password" | "otp">("otp");
   const [otpSent, setOtpSent] = useState(false);
   const [otpValue, setOtpValue] = useState("");
   const [simulatedOtpCode, setSimulatedOtpCode] = useState("");
+  
+  // Recharge & Customer Info active search/verify states
+  const [rechargeDisplayResult, setRechargeDisplayResult] = useState<any | null>(null);
+  const [isRechargeSearching, setIsRechargeSearching] = useState(false);
+  const [rechargePayAmount, setRechargePayAmount] = useState("");
+  const [rechargePayMethod, setRechargePayMethod] = useState("Wallet"); // Wallet, UPI, Cash
+  const [isProcessingRecharge, setIsProcessingRecharge] = useState(false);
+  const [rechargeSuccessData, setRechargeSuccessData] = useState<any | null>(null); // holds the success popup meta
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false); // mobile navigation drawer open state
+  const [mitraSearchValue, setMitraSearchValue] = useState("");
+  const [mitraSearchTab, setMitraSearchTab] = useState<"Mobile no." | "Account ID" | "STB ID" | "VC ID">("Mobile no.");
   
   // Simulated logged-in session status
   const [loggedInUser, setLoggedInUser] = useState<{
@@ -483,6 +962,13 @@ export default function App() {
   } | null>(null);
 
   const [showForgotModal, setShowForgotModal] = useState(false);
+  const [forgotMobile, setForgotMobile] = useState("");
+  const [forgotStep, setForgotStep] = useState(1); // 1: Enter mobile, 2: Enter simulated OTP and new password, 3: Success
+  const [forgotOtpCode, setForgotOtpCode] = useState("");
+  const [forgotEnteredOtp, setForgotEnteredOtp] = useState("");
+  const [forgotNewPassword, setForgotNewPassword] = useState("");
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [selectedUpiId, setSelectedUpiId] = useState("9445373240@superyes");
   const [notification, setNotification] = useState<{ type: "success" | "error" | "info"; message: string } | null>(null);
 
   // Retailer Customizable Profile States
@@ -508,8 +994,153 @@ export default function App() {
   const [bookingStatusFilter, setBookingStatusFilter] = useState("all");
   const [isSyncingApp, setIsSyncingApp] = useState(false);
   
+  const [checkedBookings, setCheckedBookings] = useState<Record<string, { checking: boolean; status: string; expiry?: string; signal?: string }>>({});
+
+  const handleCheckValidity = (id: string) => {
+    setCheckedBookings(prev => ({
+      ...prev,
+      [id]: { checking: true, status: "Querying Airtel Node Server..." }
+    }));
+    setTimeout(() => {
+      const statuses = [
+        { status: "ACTIVE / VERIFIED", expiry: "28-Oct-2027", signal: "98% (Excellent)" },
+        { status: "ACTIVE / COMPLIANT", expiry: "15-Dec-2026", signal: "94% (Stable)" },
+        { status: "PROVISIONED / READY", expiry: "02-May-2028", signal: "91% (Good)" }
+      ];
+      const randomResult = statuses[Math.floor(Math.random() * statuses.length)];
+      setCheckedBookings(prev => ({
+        ...prev,
+        [id]: { checking: false, status: randomResult.status, expiry: randomResult.expiry, signal: randomResult.signal }
+      }));
+      showNotice("success", "✅ DTH STB Validity check sync request successful!");
+    }, 1200);
+  };
+  
   // Stock details states for Retailer Partner
-  const [retailSubTab, setRetailSubTab] = useState<"stock" | "payments" | "customers" | "ai-support">("stock");
+  const [retailSubTab, setRetailSubTab] = useState<"stock" | "payments" | "customers" | "billing" | "profile" | "mitra">("customers");
+
+  // DTH Plans Upsell Modal States
+  const [upsellModalOpen, setUpsellModalOpen] = useState(false);
+  const [upsellTarget, setUpsellTarget] = useState<any | null>(null);
+
+  // Mitra Smartphone App Simulator States
+  const [mitraQueryResult, setMitraQueryResult] = useState<any | null>(null);
+  const [mitraLastSearchValue, setMitraLastSearchValue] = useState("");
+  const [mitraScreenHistory, setMitraScreenHistory] = useState<string[]>(["HOME"]);
+  const [mitraRefreshState, setMitraRefreshState] = useState<{status: "IDLE" | "REFRESHING" | "SUCCESS"; message: string}>({status: "IDLE", message: ""});
+  const [mitraServiceRequestForm, setMitraServiceRequestForm] = useState({customerName: "", category: "Signal Issue (No Audio/Video)", description: "", status: "Pending"});
+  const [mitraServiceRequests, setMitraServiceRequests] = useState<any[]>([
+    { id: "SR-90117", name: "Ramesh Babu", category: "Signal Issue (No Audio/Video)", description: "Heavy rain has shifted dish antenna, no signal on HD channels.", status: "In Progress", date: "2026-06-01" },
+    { id: "SR-90112", name: "Priya Murugan", category: "Hardware Replacement", description: "Remote control buttons not functioning, need replacement.", status: "Closed", date: "2026-05-28" }
+  ]);
+
+  const pushMitraScreen = (screen: string) => {
+    setMitraScreenHistory(prev => [...prev, screen]);
+  };
+
+  const popMitraScreen = () => {
+    setMitraScreenHistory(prev => prev.length > 1 ? prev.slice(0, -1) : ["HOME"]);
+  };
+
+  const getActiveMitraScreen = () => {
+    return mitraScreenHistory[mitraScreenHistory.length - 1] || "HOME";
+  };
+
+  // DTH Persistent Subscriber List and Recharge records state
+  const [dthSubscribers, setDthSubscribers] = useState<any[]>(() => {
+    const saved = localStorage.getItem("dth_subscribers_data");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return [
+      {
+        id: "SUB-101",
+        name: "Priya Murugan",
+        mobile: "+91 9845102934",
+        customerId: "DTH-98440",
+        vcc: "VC-880291",
+        aadhaar: "4412-1089-8921",
+        currentPlan: "Premium Sports Lite HD",
+        planPrice: 349,
+        balance: 112.50,
+        autoRenew: true,
+        expiryDate: "2026-06-02",
+        status: "Active", // "Active" | "Low Balance" | "Expired"
+      },
+      {
+        id: "SUB-102",
+        name: "Anand Kumar",
+        mobile: "+91 9445831920",
+        customerId: "DTH-94412",
+        vcc: "VC-401123",
+        aadhaar: "8893-2210-1029",
+        currentPlan: "DTH Value Saver Pack",
+        planPrice: 199,
+        balance: 45.00,
+        autoRenew: false,
+        expiryDate: "2026-05-30",
+        status: "Low Balance",
+      },
+      {
+        id: "SUB-103",
+        name: "Ramesh Sharma",
+        mobile: "+91 9876543210",
+        customerId: "DTH-88019",
+        vcc: "VC-110294",
+        aadhaar: "5541-0023-4531",
+        currentPlan: "Entertainment Max 4K Plus",
+        planPrice: 499,
+        balance: 620.00,
+        autoRenew: true,
+        expiryDate: "2026-06-25",
+        status: "Active",
+      },
+      {
+        id: "SUB-104",
+        name: "Sowmya Velu",
+        mobile: "+91 8872291032",
+        customerId: "DTH-72141",
+        vcc: "VC-224810",
+        aadhaar: "3312-4010-6612",
+        currentPlan: "Bilingual Kids & Movies Pack",
+        planPrice: 249,
+        balance: 0.00,
+        autoRenew: false,
+        expiryDate: "2026-05-24",
+        status: "Expired",
+      }
+    ];
+  });
+
+  const [dthRecharges, setDthRecharges] = useState<any[]>(() => {
+    const saved = localStorage.getItem("dth_recharges_data");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return [
+      { id: "TXN-880129", subId: "SUB-101", customerId: "DTH-98440", name: "Priya Murugan", amount: 349, plan: "Premium Sports Lite HD", date: "2026-05-02 10:14", gateway: "RAZORPAY_SECURE_SYNC", status: "SUCCESS" },
+      { id: "TXN-880130", subId: "SUB-103", customerId: "DTH-88019", name: "Ramesh Sharma", amount: 499, plan: "Entertainment Max 4K Plus", date: "2026-05-25 14:11", gateway: "STRIPE_SECURE_SYNC", status: "SUCCESS" }
+    ];
+  });
+
+  const [billingAuditLogs, setBillingAuditLogs] = useState<any[]>(() => {
+    const saved = localStorage.getItem("dth_billing_audit_logs");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return [
+      { timestamp: "2026-05-29 10:15:30", type: "API_GATEWAY", message: "PCI-DSS compliance secure handshake finalized. Signature verified: ACQ_REF_991823." },
+      { timestamp: "2026-05-29 12:00:00", type: "BILLING_CYCLE", message: "Automated scan performed on subscription list tracker. Found 4 subscribers. Fired 1 low balance warning alert." }
+    ];
+  });
+
+  const lowBalanceSubsCount = dthSubscribers.filter(s => s.balance < 150 && s.status !== "Expired").length;
   
   // AI Support App persistent database and states
   const [supportTickets, setSupportTickets] = useState<any[]>(() => {
@@ -553,7 +1184,7 @@ export default function App() {
     }
     return [
       { id: "CUST-001", name: "Anand Kumar", number: "+91 9445831920", bookingType: "WI-FI New Connection", address: "14, Park Street, Gandhi Nagar, Hosur", date: "2026-05-27", paymentAmount: "1500", paymentStatus: "PAID", paymentMethod: "UPI" },
-      { id: "CUST-002", name: "Priya Murugan", number: "+91 9845102934", bookingType: "DTH STB", address: "A-5, ASTC Hudco Phase 2, Hosur", date: "2026-05-26", customerId: "DTH-98440", cdsn: "CDSN-984401", vcc: "VC-880291", paymentAmount: "2200", paymentStatus: "PAID", paymentMethod: "CASH" }
+      { id: "CUST-002", name: "Priya Murugan", number: "+91 9845102934", bookingType: "DTH STB", address: "A-5, ASTC Hudco Phase 2, Hosur", date: "2026-05-26", connectionType: "Existing Connection", customerId: "DTH-98440", packageName: "Value Sports Pack Lite (₹280/mo)", stbType: "Standard SD Box", installationDate: "2026-05-26", cdsn: "CDSN-984401", vcc: "VC-880291", paymentAmount: "2200", paymentStatus: "PAID", paymentMethod: "CASH" }
     ];
   });
 
@@ -569,6 +1200,12 @@ export default function App() {
   const [newCustPaymentMethod, setNewCustPaymentMethod] = useState("UPI");
   const [showBookingForm, setShowBookingForm] = useState(false);
 
+  // Airtel DTH Mitra specific booking states
+  const [newCustConnectionType, setNewCustConnectionType] = useState<"New Connection" | "Existing Connection">("New Connection");
+  const [newCustPackageName, setNewCustPackageName] = useState("Value Sports Pack Lite (₹280/mo)");
+  const [newCustStbType, setNewCustStbType] = useState("HD Box");
+  const [newCustInstallationDate, setNewCustInstallationDate] = useState(new Date().toISOString().split("T")[0]);
+
   // SMS Receipt Live Preview & AI Customizer States
   const [smsPreviewText, setSmsPreviewText] = useState("");
   const [smsTone, setSmsTone] = useState("Bilingual (Tamil & English)");
@@ -576,6 +1213,88 @@ export default function App() {
 
   // Selected list of pending booking IDs for the batch activate feature
   const [selectedBookingIds, setSelectedBookingIds] = useState<string[]>([]);
+
+  // Battery status & Geolocation API integration hooks
+  const [batteryLevel, setBatteryLevel] = useState<number>(78);
+  const [isCharging, setIsCharging] = useState<boolean>(false);
+  const [isLocating, setIsLocating] = useState<boolean>(false);
+
+  useEffect(() => {
+    const nav = navigator as any;
+    if (nav.getBattery) {
+      nav.getBattery().then((battery: any) => {
+        setBatteryLevel(Math.round(battery.level * 100));
+        setIsCharging(battery.charging);
+
+        const onLevelChange = () => setBatteryLevel(Math.round(battery.level * 100));
+        const onChargingChange = () => setIsCharging(battery.charging);
+
+        battery.addEventListener('levelchange', onLevelChange);
+        battery.addEventListener('chargingchange', onChargingChange);
+
+        return () => {
+          battery.removeEventListener('levelchange', onLevelChange);
+          battery.removeEventListener('chargingchange', onChargingChange);
+        };
+      }).catch((e: any) => {
+        console.warn("Battery API error:", e);
+      });
+    } else {
+      const interval = setInterval(() => {
+        setBatteryLevel((prev) => (prev <= 5 ? 100 : prev - 1));
+      }, 120000);
+      return () => clearInterval(interval);
+    }
+  }, []);
+
+  const performGeolocationLookup = async (onSuccess: (address: string) => void) => {
+    if (!navigator.geolocation) {
+      showNotice("error", "Geolocation API is not supported in this browser environment.");
+      return;
+    }
+
+    setIsLocating(true);
+    showNotice("info", "Synchronizing GPS orbital transceivers...");
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        try {
+          const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+          );
+          if (response.ok) {
+            const data = await response.json();
+            if (data && data.display_name) {
+              onSuccess(data.display_name);
+              showNotice("success", "Location acquired! Decrypted address filled.");
+              setIsLocating(false);
+              return;
+            }
+          }
+        } catch (error) {
+          console.warn("OSM Nominatim lookup failed:", error);
+        }
+
+        const fallback = `Zone 4, Sector 7, Hosur Bypass Road, Gandhi Nagar, Hosur (GPS: ${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+        onSuccess(fallback);
+        showNotice("success", "Location acquired! Loaded approximate geographic address.");
+        setIsLocating(false);
+      },
+      (error) => {
+        console.error("Geolocation request block:", error);
+        const denied = error.code === error.PERMISSION_DENIED;
+        const note = denied 
+          ? "Satellite permission denied by browser. Initializing Hosur Regional default node..." 
+          : "Coordinate handshake timed out. Loading local terminal node...";
+        
+        showNotice("info", note);
+        onSuccess("Building 12B, National Highway-44 Circle, Hosur Central, India (Lat: 12.7408, Lon: 77.8253)");
+        setIsLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
+    );
+  };
 
   // AI Assistant Floating Drawer States
   const [aiSearchOpen, setAiSearchOpen] = useState(false);
@@ -590,7 +1309,7 @@ export default function App() {
     if (showBookingForm && !isGeneratingSms) {
       const isDth = newCustBookingType === "DTH STB";
       const connectionInfo = isDth 
-        ? `STB info: (Cust ID: ${newCustIdField || "[Pending]"}, CDSN Box: ${newCustCdsnField || "[Pending]"}, VC: ${newCustVccField || "[Pending]"})`
+        ? `STB info: (${newCustConnectionType} • Package: ${newCustPackageName} • Box Type: ${newCustStbType} • Install Date: ${newCustInstallationDate}${newCustConnectionType === "Existing Connection" ? ` • Customer ID: ${newCustIdField || "[Pending]"}` : ""})`
         : `WI-FI New Connection`;
         
       const fallback = `Dear ${newCustName || "[Customer Name]"}, thank you for choosing our ${newCustBookingType === "DTH STB" ? "DTH STB" : "WI-FI"} connection under Territory Retailer '${retailerName}'.
@@ -601,7 +1320,7 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
       
       setSmsPreviewText(fallback);
     }
-  }, [newCustName, newCustNumber, newCustBookingType, newCustAddress, newCustIdField, newCustCdsnField, newCustVccField, newCustPaymentAmount, newCustPaymentStatus, newCustPaymentMethod, showBookingForm]);
+  }, [newCustName, newCustNumber, newCustBookingType, newCustAddress, newCustIdField, newCustCdsnField, newCustVccField, newCustPaymentAmount, newCustPaymentStatus, newCustPaymentMethod, showBookingForm, newCustConnectionType, newCustPackageName, newCustStbType, newCustInstallationDate]);
 
   // States for editing active customer bookings
   const [editingBooking, setEditingBooking] = useState<any | null>(null);
@@ -615,6 +1334,12 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
   const [editCustPaymentAmount, setEditCustPaymentAmount] = useState("");
   const [editCustPaymentStatus, setEditCustPaymentStatus] = useState("PAID");
   const [editCustPaymentMethod, setEditCustPaymentMethod] = useState("UPI");
+  
+  // Airtel DTH Mitra editing states
+  const [editCustConnectionType, setEditCustConnectionType] = useState<"New Connection" | "Existing Connection">("New Connection");
+  const [editCustPackageName, setEditCustPackageName] = useState("Value Sports Pack Lite (₹280/mo)");
+  const [editCustStbType, setEditCustStbType] = useState("HD Box");
+  const [editCustInstallationDate, setEditCustInstallationDate] = useState("");
   
   // Auxiliary editing fields
   const [isEditingRetailer, setIsEditingRetailer] = useState(false);
@@ -739,6 +1464,9 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
     localStorage.setItem("portal_balance_requests", JSON.stringify(balanceRequests));
   }, [balanceRequests]);
 
+  // Selected shop map ID state
+  const [activeMapShopId, setActiveMapShopId] = useState<string | null>(null);
+
   // Manage Shops state for TL Command Hub
   const [shops, setShops] = useState<any[]>(() => {
     const savedShops = localStorage.getItem("tl_shops");
@@ -759,6 +1487,8 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
         location: "Hosur ASTC Hudco",
         auditStatus: "Verified",
         lastAudited: "2026-05-27 18:30",
+        walletBalance: 24500,
+        activationsCount: 42,
         stockItems: [
           { id: "STK-HDB-09", name: "Sharp Ultra HD 4K Set-Top Box", category: "HD Box", available: 14, reserved: 3, unit: "Pcs", cdsn: "CDSN-984401", vc: "VC-880291", serials: ["HDB-94001", "HDB-94002"] },
           { id: "STK-AND-54", name: "Premium Android TV Smart Box", category: "Android Box", available: 25, reserved: 6, unit: "Pcs", cdsn: "CDSN-441029", vc: "VC-224810", serials: ["AND-83110", "AND-83111"] },
@@ -774,6 +1504,8 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
         location: "Shoolagiri Area Close",
         auditStatus: "Pending",
         lastAudited: "2026-05-26 12:15",
+        walletBalance: 9800,
+        activationsCount: 19,
         stockItems: [
           { id: "STK-LMB-12", name: "Sharp Dual-Port Universal LMB Feed", category: "LMB", available: 45, reserved: 0, unit: "Pcs", cdsn: "LMB-5501", vc: "VC-110294", serials: ["ACT-9901"] },
           { id: "STK-ODU-03", name: "Dish Antenna Block ODU Standard Set", category: "ODU SET", available: 19, reserved: 4, unit: "Pcs", cdsn: "ODU-8822", vc: "VC-401123", serials: ["DSH-4011"] }
@@ -788,6 +1520,8 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
         location: "Denkanikottai Circle",
         auditStatus: "Verified",
         lastAudited: "2026-05-27 15:45",
+        walletBalance: 15200,
+        activationsCount: 28,
         stockItems: [
           { id: "STK-CAB-21", name: "Coaxial Cable Reel (305m Spool)", category: "CABLE", available: 8, reserved: 2, unit: "Reels", serials: ["FIB-10200"] }
         ]
@@ -796,9 +1530,132 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
   });
 
   // TL Navigation sub-tab inside the console
-  const [tlSubTab, setTlSubTab] = useState<"shops" | "stock" | "payments" | "ai-support">("shops");
+  const [tlSubTab, setTlSubTab] = useState<"shops" | "stock" | "payments" | "bookings" | "analytics">("shops");
   const [selectedShopId, setSelectedShopId] = useState<string | null>("RET-94452");
   const [syncingShopId, setSyncingShopId] = useState<string | null>(null);
+
+  // --- FULL-STACK SYNCHRONIZATION STATE HANDLERS ---
+  const [notifications, setNotifications] = useState<any[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [showNotificationsDropdown, setShowNotificationsDropdown] = useState(false);
+  const [analyticsData, setAnalyticsData] = useState<any[]>([]);
+  
+  const [selectedShopPhotos, setSelectedShopPhotos] = useState<any[]>([]);
+  const [newPhotoUrl, setNewPhotoUrl] = useState("");
+  const [newPhotoCaption, setNewPhotoCaption] = useState("");
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+
+  // Sync notifications and Recharts metrics on load
+  const syncServerLedgers = async () => {
+    try {
+      const notifRes = await fetch("/api/notifications");
+      if (notifRes.ok) {
+        const notifData = await notifRes.json();
+        setNotifications(notifData.notifications || []);
+        setUnreadCount(notifData.unreadCount || 0);
+      }
+      
+      const analyticRes = await fetch("/api/analytics");
+      if (analyticRes.ok) {
+        const analyticData = await analyticRes.json();
+        setAnalyticsData(analyticData.metrics || []);
+      }
+    } catch (e) {
+      console.error("Error fetching full-stack server state:", e);
+    }
+  };
+
+  useEffect(() => {
+    syncServerLedgers();
+  }, []);
+
+  // Sync photos for selected shop id
+  useEffect(() => {
+    if (selectedShopId) {
+      const fetchShopPhotos = async () => {
+        try {
+          const res = await fetch(`/api/shops/${selectedShopId}/photos`);
+          if (res.ok) {
+            const data = await res.json();
+            setSelectedShopPhotos(data.photos || []);
+          }
+        } catch (e) {
+          console.error("Error reaching shop photos backend asset-api:", e);
+        }
+      };
+      fetchShopPhotos();
+    } else {
+      setSelectedShopPhotos([]);
+    }
+    setActivePhotoIndex(null);
+  }, [selectedShopId]);
+
+  // Handler to mark unread alert notification read
+  const handleMarkAlertRead = async (id: string, refTab?: string) => {
+    try {
+      const res = await fetch(`/api/notifications/${id}/read`, { method: "POST" });
+      if (res.ok) {
+        setNotifications(prev => prev.map(n => n.id === id ? { ...n, unread: false } : n));
+        setUnreadCount(prev => Math.max(0, prev - 1));
+        showNotice("success", "Selected alert marked as read.");
+        if (refTab) {
+          setTlSubTab(refTab as any);
+          setShowNotificationsDropdown(false);
+        }
+      }
+    } catch (e) {
+      console.error("Alert read API connection failed:", e);
+    }
+  };
+
+  // Handler to clear/mark all unread alerts read
+  const handleMarkAllAlertsRead = async () => {
+    try {
+      const res = await fetch("/api/notifications/read-all", { method: "POST" });
+      if (res.ok) {
+        setNotifications(prev => prev.map(n => ({ ...n, unread: false })));
+        setUnreadCount(0);
+        showNotice("success", "All circle notifications marked read!");
+      }
+    } catch (e) {
+      console.error("Marker cleared error:", e);
+    }
+  };
+
+  // Handler to add a layout layoutPhoto to backend store
+  const handleAddShopLayoutPhoto = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newPhotoUrl.trim() || !newPhotoCaption.trim()) {
+      showNotice("error", "Please input a valid Image URL and a descriptive caption!");
+      return;
+    }
+    try {
+      setIsUploadingPhoto(true);
+      const res = await fetch(`/api/shops/${selectedShopId}/photos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: newPhotoUrl, caption: newPhotoCaption })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSelectedShopPhotos(prev => [data.newPhoto, ...prev]);
+        setNewPhotoUrl("");
+        setNewPhotoCaption("");
+        showNotice("success", "📸 Physical shop layout layoutPhoto successfully logged to regional hub!");
+      } else {
+        showNotice("error", "Server rejected layoutPhoto upload.");
+      }
+    } catch (e) {
+      console.error("Error creating layout layoutPhoto:", e);
+    } finally {
+      setIsUploadingPhoto(false);
+    }
+  };
+
+  // Shop list filtering and sorting states for TL Dashboard
+  const [shopRosterSearch, setShopRosterSearch] = useState("");
+  const [shopRosterSortBy, setShopRosterSortBy] = useState<"activations" | "wallet" | "lastAudited" | "none">("none");
 
   // Shop Creation forms
   const [showCreateShopModal, setShowCreateShopModal] = useState(false);
@@ -808,6 +1665,8 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
   const [newShopLocation, setNewShopLocation] = useState("");
   const [newShopProfilePhoto, setNewShopProfilePhoto] = useState("");
   const [newShopPhoto, setNewShopPhoto] = useState("");
+  const [newShopWalletBalance, setNewShopWalletBalance] = useState("0");
+  const [newShopActivationsCount, setNewShopActivationsCount] = useState("0");
 
   // Shop Editing forms
   const [isEditingShop, setIsEditingShop] = useState<any | null>(null);
@@ -817,6 +1676,8 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
   const [editShopLocationField, setEditShopLocationField] = useState("");
   const [editShopProfilePhotoField, setEditShopProfilePhotoField] = useState("");
   const [editShopPhotoField, setEditShopPhotoField] = useState("");
+  const [editShopWalletBalance, setEditShopWalletBalance] = useState("0");
+  const [editShopActivationsCount, setEditShopActivationsCount] = useState("0");
 
   // Stock edit additions
   const [showAddStockForm, setShowAddStockForm] = useState(false);
@@ -845,6 +1706,170 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
   const [paymentTransactionID, setPaymentTransactionID] = useState("");
   const [showRecentTransactions, setShowRecentTransactions] = useState(false);
   const [createdShopInfo, setCreatedShopInfo] = useState<{ id: string; name: string; mobile: string; password: string } | null>(null);
+
+  // Download or share high-fidelity scannable payment QR code receipt card
+  const downloadPaymentQR = async () => {
+    if (!activePayingInvoice) return;
+    try {
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(
+        `upi://pay?pa=${selectedUpiId}&pn=Circle%2520TL&am=${activePayingInvoice.amount}&tn=${encodeURIComponent(activePayingInvoice.purpose)}&cu=INR`
+      )}`;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 400;
+      canvas.height = 560;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      // Draw premium white/neutral background with gradient details
+      const gradient = ctx.createLinearGradient(0, 0, 0, 560);
+      gradient.addColorStop(0, "#FFFFFF");
+      gradient.addColorStop(1, "#F8FAFC");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 400, 560);
+
+      // Top red brand band
+      ctx.fillStyle = "#E40000";
+      ctx.fillRect(0, 0, 400, 15);
+
+      // Title & Heading
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 20px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SHARP CIRCLE PAY", 195, 55);
+
+      // Subtitle
+      ctx.fillStyle = "#64748B";
+      ctx.font = "600 10px system-ui, sans-serif";
+      ctx.fillText("FAST & SECURE UPI PAYMENTS", 195, 75);
+
+      // Divider dot line
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(40, 95);
+      ctx.lineTo(360, 95);
+      ctx.stroke();
+
+      // Invoice Details text
+      ctx.fillStyle = "#64748B";
+      ctx.font = "bold 9px system-ui, sans-serif";
+      ctx.fillText(`BILL ID: ${activePayingInvoice.id}`, 195, 120);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 15px system-ui, sans-serif";
+      ctx.fillText(`${activePayingInvoice.purpose}`, 195, 145);
+
+      // Large Red Amount Display
+      ctx.fillStyle = "#DC2626";
+      ctx.font = "900 28px system-ui, sans-serif";
+      ctx.fillText(`₹${activePayingInvoice.amount.toLocaleString()}`, 195, 185);
+
+      // Build & load QR Image securely
+      const qrImage = new Image();
+      qrImage.crossOrigin = "anonymous";
+      qrImage.src = qrUrl;
+
+      await new Promise((resolve, reject) => {
+        qrImage.onload = resolve;
+        qrImage.onerror = reject;
+      });
+
+      // Canvas Draw shadow effects for QR-box
+      ctx.fillStyle = "#FFFFFF";
+      ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 4;
+
+      // Draw QR housing white block
+      const r = 16;
+      const x = 100, y = 215, w = 190, h = 190;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Undo shadow for subsequent text/graphics
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+
+      // Draw loaded Qr image onto card
+      ctx.drawImage(qrImage, 115, 230, 160, 160);
+
+      // Footer branding details
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 11px system-ui, sans-serif";
+      ctx.fillText(`UPI Address: ${selectedUpiId}`, 195, 455);
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = "500 9px system-ui, sans-serif";
+      ctx.fillText("Generated live via Sharp Circle Distributor Command Hub.", 195, 485);
+      ctx.fillText(`Date: ${new Date().toLocaleString()}`, 195, 502);
+
+      // Rounded colored badge "UPI VERIFIED" at bottom
+      ctx.fillStyle = "#10B981"; // Emerald green
+      const bx = 135, by = 518, bw = 120, bh = 22, br = 6;
+      ctx.beginPath();
+      ctx.moveTo(bx + br, by);
+      ctx.lineTo(bx + bw - br, by);
+      ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + br);
+      ctx.lineTo(bx + bw, by + bh - br);
+      ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - br, by + bh);
+      ctx.lineTo(bx + br, by + bh);
+      ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - br);
+      ctx.lineTo(bx, by + br);
+      ctx.quadraticCurveTo(bx, by, bx + br, by);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 9px system-ui, sans-serif";
+      ctx.fillText("✓ BHIM UPI VERIFIED", 195, 532);
+
+      const dataUrl = canvas.toDataURL("image/png");
+
+      // Check for Web Share API compatibility for files
+      if (navigator.share && navigator.canShare) {
+        const blob = await new Promise<Blob | null>(res => canvas.toBlob(res, "image/png"));
+        if (blob) {
+          const file = new File([blob], `Payment-QR-${activePayingInvoice.id}.png`, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `UPI QR: ₹${activePayingInvoice.amount}`,
+              text: `Please scan this QR code to complete the payment for ${activePayingInvoice.purpose}.`
+            });
+            showNotice("success", "Scannable Payment QR invoice card shared successfully!");
+            return;
+          }
+        }
+      }
+
+      // Download Fallback
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = `Payment-QR-${activePayingInvoice.id}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showNotice("success", "Scannable Payment QR invoice card downloaded successfully!");
+
+    } catch (e) {
+      console.error("Error creating payment QR card:", e);
+      showNotice("error", "Failed to compile payment QR. Please try again.");
+    }
+  };
+
+
 
   // Team Leader invoice raising state variables
   const [showRaiseInvoiceDrawer, setShowRaiseInvoiceDrawer] = useState(false);
@@ -1176,6 +2201,10 @@ Keep the text highly informative and tailored for network agents. Do not run on.
         showNotice("error", "Please enter a valid 6-digit Verification OTP code.");
         return;
       }
+      if (otpValue.trim() !== simulatedOtpCode) {
+        showNotice("error", "Invalid Verification OTP code. Please enter the correct code.");
+        return;
+      }
     }
 
     // Authenticate register and check credentials
@@ -1213,7 +2242,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
         return;
       }
       if (loginMode === "password") {
-        const storedTlPwd = localStorage.getItem("tl_profile_password") || "password";
+        const storedTlPwd = localStorage.getItem("tl_profile_password") || "Air@2002";
         if (currentPassword !== storedTlPwd) {
           showNotice("error", "Wrong Password");
           return;
@@ -1285,6 +2314,109 @@ Keep the text highly informative and tailored for network agents. Do not run on.
     setIsEditingRetailer(false);
     setShowRetailerProfileCard(false);
     showNotice("info", "Signed out cleanly. Session tokens dismantled.");
+  };
+
+  const handleSearchAccount = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mitraSearchValue.trim()) {
+      showNotice("error", "Please enter a valid search criteria.");
+      return;
+    }
+    
+    setIsRechargeSearching(true);
+    setRechargeDisplayResult(null);
+    
+    setTimeout(() => {
+      setIsRechargeSearching(false);
+      
+      const term = mitraSearchValue.trim().toLowerCase();
+      // Try searching inside bookedCustomers
+      let found = bookedCustomers.find(c => {
+        if (mitraSearchTab === "Mobile no.") {
+          const ph = (c.number || "").replace(/[\s\-+]/g, "");
+          const cleanTerm = term.replace(/[\s\-+]/g, "");
+          return ph.includes(cleanTerm) || cleanTerm.includes(ph);
+        } else if (mitraSearchTab === "Account ID") {
+          return (c.customerId || "").toLowerCase().includes(term) || (c.id || "").toLowerCase().includes(term);
+        } else if (mitraSearchTab === "STB ID") {
+          return (c.cdsn || "").toLowerCase().includes(term);
+        } else if (mitraSearchTab === "VC ID") {
+          return (c.vcc || "").toLowerCase().includes(term);
+        }
+        return false;
+      });
+      
+      if (found) {
+        setRechargeDisplayResult({
+          name: found.name,
+          number: found.number || "+91 9845102934",
+          id: found.id || "CUST-002",
+          customerId: found.customerId || "DTH-102901",
+          cdsn: found.cdsn || "CDSN-984401",
+          vc: found.vcc || "VC-880291",
+          packageName: found.packageName || "Value Sports Pack Lite (₹280/mo)",
+          expiryDate: "28-Oct-2027",
+          balance: "₹180.00",
+          signalStrength: "98% (Excellent)",
+          installationDate: found.installationDate || "2026-05-29",
+          stbType: found.stbType || "Airtel High Definition (HD)",
+          isDemo: false
+        });
+      } else {
+        // Fallback simulated active subscriber node so the live UI is responsive
+        const cleanVal = term.toUpperCase();
+        setRechargeDisplayResult({
+          name: "Active Airtel Subscriber",
+          number: mitraSearchTab === "Mobile no." ? mitraSearchValue : "+91 9445831920",
+          id: "CUST-GEN-" + Math.floor(100 + Math.random() * 900),
+          customerId: mitraSearchTab === "Account ID" ? cleanVal : "DTH-" + Math.floor(100000 + Math.random() * 899999),
+          cdsn: mitraSearchTab === "STB ID" ? cleanVal : "CDSN-" + Math.floor(100000 + Math.random() * 899999),
+          vc: mitraSearchTab === "VC ID" ? cleanVal : "VC-" + Math.floor(100000 + Math.random() * 899999),
+          packageName: "Value Sports Pack Lite (₹280/mo)",
+          expiryDate: "28-Oct-2027",
+          balance: "₹90.00",
+          signalStrength: "98% (Excellent)",
+          installationDate: "2026-05-29",
+          stbType: "Airtel High Definition (HD)",
+          isDemo: true
+        });
+      }
+      showNotice("success", "🔄 Account details retrieved from Airtel Central Database successfully.");
+    }, 1200);
+  };
+
+  const handlePerformRecharge = (e: React.FormEvent) => {
+    e.preventDefault();
+    const amountNum = Number(rechargePayAmount);
+    if (!rechargePayAmount || isNaN(amountNum) || amountNum <= 0) {
+      showNotice("error", "Error: Please specify a valid recharge pricing amount.");
+      return;
+    }
+    
+    setIsProcessingRecharge(true);
+    
+    setTimeout(() => {
+      setIsProcessingRecharge(false);
+      
+      const newTxnId = "TXN-" + Math.floor(1000000000 + Math.random() * 9000000000);
+      
+      setRechargeSuccessData({
+        subscriberName: rechargeDisplayResult?.name || "Airtel Subscriber",
+        customerId: rechargeDisplayResult?.customerId || rechargeDisplayResult?.id || "102944321",
+        amount: amountNum,
+        paymentMethod: rechargePayMethod,
+        transactionId: newTxnId,
+        date: new Date().toLocaleString(),
+        newExpiryDate: "28-Oct-2028"
+      });
+      
+      // Update local storage, or ledger values if paid
+      showNotice("success", `⚡ Recharge transaction completed for ₹${amountNum}!`);
+      
+      // Keep state clean
+      setRechargeDisplayResult(null);
+      setRechargePayAmount("");
+    }, 1500);
   };
 
   const handleRefreshApp = () => {
@@ -1387,8 +2519,73 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
   const handleForgotPasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setShowForgotModal(false);
-    showNotice("success", `Security reset token transmitted to regional manager for circle: Hosur Area.`);
+    if (forgotStep === 1) {
+      const currentUsername = forgotMobile.trim();
+      if (!currentUsername) {
+        showNotice("error", "Please enter a valid Registered Mobile Number.");
+        return;
+      }
+      const cleanedMobile = currentUsername.replace(/[\s\-+]/g, "");
+      const isMobileValid = /^\d{10,12}$/.test(cleanedMobile);
+      if (!isMobileValid) {
+        showNotice("error", "Username must be a registered 10-digit Mobile Number only.");
+        return;
+      }
+
+      // Check if mobile matches any valid account
+      const mainRetailCleaned = retailerMobile.trim().replace(/[\s\-+]/g, "");
+      const tlCleaned = tlMobile.trim().replace(/[\s\-+]/g, "");
+      const matchedShop = shops.find(s => s.mobile && s.mobile.trim().replace(/[\s\-+]/g, "") === cleanedMobile);
+
+      const isRetailMain = cleanedMobile === mainRetailCleaned;
+      const isTl = cleanedMobile === tlCleaned;
+      const isShop = !!matchedShop;
+
+      if (!isRetailMain && !isTl && !isShop) {
+        showNotice("error", "Access Denied: Mobile number is not registered in the system database.");
+        return;
+      }
+
+      // Found matching account! Send simulated OTP code
+      const randomOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      setForgotOtpCode(randomOtp);
+      setForgotStep(2);
+      setForgotEnteredOtp("");
+      setForgotNewPassword("");
+      showNotice("success", `Verification OTP sent to ${currentUsername}! (Simulated Security Key: ${randomOtp})`);
+    } else if (forgotStep === 2) {
+      if (forgotEnteredOtp.trim() !== forgotOtpCode) {
+        showNotice("error", "Invalid Verification OTP code. Please check and retry.");
+        return;
+      }
+      if (forgotNewPassword.trim().length < 4) {
+        showNotice("error", "Password must be at least 4 characters long.");
+        return;
+      }
+
+      const cleanedMobile = forgotMobile.trim().replace(/[\s\-+]/g, "");
+      const mainRetailCleaned = retailerMobile.trim().replace(/[\s\-+]/g, "");
+      const tlCleaned = tlMobile.trim().replace(/[\s\-+]/g, "");
+
+      if (cleanedMobile === tlCleaned) {
+        // Reset Team Leader password
+        localStorage.setItem("tl_profile_password", forgotNewPassword.trim());
+      } else if (cleanedMobile === mainRetailCleaned) {
+        // Reset Retail Partner password
+        localStorage.setItem("retailer_profile_password", forgotNewPassword.trim());
+      } else {
+        // Reset shop password
+        setShops(prevShops => prevShops.map(s => {
+          if (s.mobile && s.mobile.trim().replace(/[\s\-+]/g, "") === cleanedMobile) {
+            return { ...s, password: forgotNewPassword.trim() };
+          }
+          return s;
+        }));
+      }
+
+      setForgotStep(3);
+      showNotice("success", "Password reset successful! Operational override synchronized.");
+    }
   };
 
   // TL Action Handlers
@@ -1417,6 +2614,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
       lastAudited: "2026-05-28 14:55",
       profilePhoto: newShopProfilePhoto || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300",
       shopPhoto: newShopPhoto || "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800",
+      walletBalance: Number(newShopWalletBalance) || 0,
+      activationsCount: Number(newShopActivationsCount) || 0,
       stockItems: [
         {
           id: "STK-WIFI-12",
@@ -1450,6 +2649,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
     setEditShopLocationField(shop.location);
     setEditShopProfilePhotoField(shop.profilePhoto);
     setEditShopPhotoField(shop.shopPhoto);
+    setEditShopWalletBalance(String(shop.walletBalance || 0));
+    setEditShopActivationsCount(String(shop.activationsCount || 0));
   };
 
   const handleSaveShopEdit = (e: React.FormEvent) => {
@@ -1467,7 +2668,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
           mobile: editShopMobileField,
           location: editShopLocationField,
           profilePhoto: editShopProfilePhotoField || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300",
-          shopPhoto: editShopPhotoField || "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800"
+          shopPhoto: editShopPhotoField || "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800",
+          walletBalance: Number(editShopWalletBalance) || 0,
+          activationsCount: Number(editShopActivationsCount) || 0
         };
       }
       return s;
@@ -1709,7 +2912,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
       {/* Main Grid Card Interface */}
       {!loggedInUser ? (
-        <div id="login-container" className="relative z-10 w-full max-w-md animate-in fade-in zoom-in-95 duration-300">
+        <div id="login-container" className="relative z-10 w-full max-w-md animate-in fade-in slide-in-from-bottom-8 zoom-in-95 duration-500 ease-out">
           <div 
             id="login-panel"
             className="backdrop-blur-xl bg-white/95 border border-white/50 rounded-[32px] shadow-[0_24px_70px_rgba(0,0,0,0.3)] p-6 md:p-8 flex flex-col justify-between hover:scale-[1.01] transition-all duration-300"
@@ -1718,9 +2921,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               {/* Header Area */}
               <div className="flex items-start justify-between mb-6 relative">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-tr from-red-600 to-[#E40000] rounded-xl flex items-center justify-center text-white text-xl font-black shadow-md shrink-0">
-                    {activeTab === "retail" ? "R" : "TL"}
-                  </div>
+                  <PortalLogo className="w-12 h-12 shadow-md hover:scale-110 transition duration-300" />
                   <div>
                     <div className="flex items-center gap-2">
                       <h1 className="text-xl font-black text-gray-900 tracking-tight leading-none">
@@ -1842,6 +3043,40 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </div>
                   </div>
 
+                  {/* Password vs OTP Selection Mode Switcher */}
+                  <div className="bg-slate-100/90 p-1 rounded-2xl flex gap-1 items-center mb-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginMode("password");
+                        setOtpSent(false);
+                        setOtpValue("");
+                      }}
+                      className={`flex-1 text-[11px] font-black py-2 px-3 rounded-xl cursor-pointer text-center transition-all ${
+                        loginMode === "password"
+                          ? "bg-white text-red-600 shadow-xs"
+                          : "text-slate-500 hover:text-slate-800"
+                      }`}
+                    >
+                      🔒 Password Login
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginMode("otp");
+                        setOtpSent(false);
+                        setOtpValue("");
+                      }}
+                      className={`flex-1 text-[11px] font-black py-2 px-3 rounded-xl cursor-pointer text-center transition-all ${
+                        loginMode === "otp"
+                          ? "bg-white text-red-600 shadow-xs"
+                          : "text-slate-500 hover:text-slate-800"
+                      }`}
+                    >
+                      💬 OTP Verification
+                    </button>
+                  </div>
+
                   {/* Username / ID Input */}
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5 flex items-center justify-between font-sans">
@@ -1854,62 +3089,29 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                       </span>
                       <input
                         type="text"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 focus:bg-white transition"
+                        className="w-full bg-slate-50/60 border border-slate-300 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-4 focus:ring-red-500/35 focus:border-red-600 focus:shadow-[0_0_15px_rgba(239,68,68,0.35)] focus:bg-white transition duration-200"
                         placeholder="ONLY REGISTERED MOBILE NUMBER"
                         value={activeTab === "retail" ? retailUsername : tlUsername}
                         onChange={(e) => activeTab === "retail" ? setRetailUsername(e.target.value) : setTlUsername(e.target.value)}
                       />
                     </div>
-                  </div>
 
-                  {/* Password vs OTP Selection Mode Switcher */}
-                  <div className="bg-slate-100 p-1.5 rounded-2xl flex gap-1 items-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLoginMode("password");
-                        setOtpSent(false);
-                        setOtpValue("");
-                      }}
-                      className={`flex-1 text-[11px] font-bold py-1.5 px-3 rounded-xl cursor-pointer text-center transition-all ${
-                        loginMode === "password"
-                          ? "bg-white text-slate-900 shadow-sm"
-                          : "text-slate-500 hover:text-slate-800"
-                      }`}
-                    >
-                      🔒 Password
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLoginMode("otp");
-                        setOtpSent(false);
-                        setOtpValue("");
-                      }}
-                      className={`flex-1 text-[11px] font-bold py-1.5 px-3 rounded-xl cursor-pointer text-center transition-all ${
-                        loginMode === "otp"
-                          ? "bg-white text-slate-900 shadow-sm"
-                          : "text-slate-500 hover:text-slate-800"
-                      }`}
-                    >
-                      💬 OTP Verification
-                    </button>
                   </div>
 
                   {/* Password Input (Shown only in Password mode) */}
-                  {loginMode === "password" ? (
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5 flex items-center justify-between">
+                  {loginMode === "password" && (
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center justify-between">
                         <span>Password</span>
                         <span className="text-red-500 text-[10px] font-normal">Required</span>
                       </label>
                       <div className="relative">
                         <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
-                          <Lock className="w-5 h-5" />
+                          <Lock className="w-4 h-4 text-slate-500" />
                         </span>
                         <input
                           type={showPassword ? "text" : "password"}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-11 py-3 text-sm font-medium text-gray-800 placeholder-gray-400 outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 focus:bg-white transition"
+                          className="w-full bg-slate-50/60 border border-slate-300 rounded-2xl pl-11 pr-11 py-3 text-sm font-semibold text-gray-800 placeholder-gray-400 outline-none focus:ring-4 focus:ring-red-500/35 focus:border-red-600 focus:shadow-[0_0_15px_rgba(239,68,68,0.35)] focus:bg-white transition duration-200"
                           placeholder="••••••••"
                           value={activeTab === "retail" ? retailPassword : tlPassword}
                           onChange={(e) => activeTab === "retail" ? setRetailPassword(e.target.value) : setTlPassword(e.target.value)}
@@ -1917,26 +3119,22 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition"
+                          className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-650 transition"
                           tabIndex={-1}
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
                       </div>
                     </div>
-                  ) : (
-                    /* OTP Dynamic Interactive Box - Restored interactive OTP request flow */
+                  )}
+
+                  {/* OTP Dynamic Interactive Box - Shown only in OTP mode */}
+                  {loginMode === "otp" && (
                     <div className="space-y-3.5">
                       {!otpSent ? (
                         <div className="bg-slate-50 border border-slate-200/60 rounded-2xl p-4.5 text-center space-y-3.5 animate-in fade-in duration-150">
                           <div className="mx-auto w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600">
                             <Smartphone className="w-5 h-5" />
-                          </div>
-                          <div className="space-y-1">
-                            <span className="block text-xs font-extrabold uppercase tracking-wide text-slate-700">Confirm Your Identity</span>
-                            <p className="text-[10px] text-slate-500 font-semibold leading-relaxed">
-                              A secure 6-digit dynamic passcode will be dispatched to your registered mobile number for secure instant authentication.     
-                            </p>
                           </div>
                           <button
                             type="button"
@@ -1962,16 +3160,19 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                               maxLength={6}
                               required
                               placeholder="Enter 6-Digit OTP"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 focus:bg-white transition font-mono tracking-widest text-center"
+                              className="w-full bg-slate-50/60 border border-slate-300 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-800 outline-none focus:ring-4 focus:ring-red-500/35 focus:border-red-600 focus:shadow-[0_0_15px_rgba(239,68,68,0.35)] focus:bg-white transition duration-200 font-mono tracking-widest text-center"
                               value={otpValue}
                               onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ""))}
                             />
                           </div>
 
-                          <div className="p-3 bg-red-50/60 border border-red-100 rounded-xl space-y-1 text-center">
+                          <div className="p-3 bg-red-50/60 border border-red-100 rounded-xl space-y-1 text-center font-sans">
                             <span className="block text-[8.5px] font-black uppercase tracking-wider text-red-700">Simulated SMS Delivery Gate</span>
                             <p className="text-[10px] text-slate-600 font-bold leading-normal">
                               Your 6-digit passcode: <strong className="font-extrabold text-red-600 font-mono tracking-wider text-xs px-1.5 py-0.5 bg-white border border-red-200/65 rounded shadow-sm">{simulatedOtpCode}</strong>
+                            </p>
+                            <p className="text-[9px] text-[#E60000] font-black uppercase tracking-wider mt-1 block">
+                              Your 6-digit passcode: only whatapp code
                             </p>
                           </div>
 
@@ -1990,7 +3191,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </div>
                   )}
 
-                  {/* Remember Me & Forgot Password Block */}
+                  {/* Remember Me Block & Forgot Password Reset Trigger */}
                   <div className="flex items-center justify-between text-xs pt-1">
                     <label className="flex items-center gap-2 text-gray-600 font-bold cursor-pointer select-none">
                       <input 
@@ -2001,21 +3202,28 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                       />
                       <span>Remember account</span>
                     </label>
-
                     <button
                       type="button"
-                      onClick={() => setShowForgotModal(true)}
-                      className="text-red-600 font-extrabold hover:text-red-700 hover:underline transition"
+                      onClick={() => {
+                        setForgotMobile("");
+                        setForgotStep(1);
+                        setForgotOtpCode("");
+                        setForgotEnteredOtp("");
+                        setForgotNewPassword("");
+                        setShowForgotModal(true);
+                      }}
+                      className="text-red-600 font-bold hover:underline cursor-pointer select-none transition-all"
                     >
-                      Forgot Password?
+                      Forgot password?
                     </button>
                   </div>
 
                   {/* Submit Action */}
-                  <button
-                    type="submit"
-                    disabled={isLoggingIn}
-                    className="w-full mt-2 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-red-500/10 active:translate-y-[1px] disabled:opacity-80 transition-all duration-300 text-sm tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer"
+                  {(loginMode === "password" || (loginMode === "otp" && otpSent)) && (
+                    <button
+                      type="submit"
+                      disabled={isLoggingIn}
+                      className="w-full mt-2 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-red-500/10 active:translate-y-[1px] disabled:opacity-80 transition-all duration-300 text-sm tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isLoggingIn ? (
                       <>
@@ -2025,7 +3233,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     ) : (
                       <span>login</span>
                     )}
-                  </button>
+                    </button>
+                  )}
                 </form>
               </div>
             </div>
@@ -2050,7 +3259,13 @@ Keep the text highly informative and tailored for network agents. Do not run on.
             }`}
           >
             {/* Top cover decorative graphics */}
-            <div className="bg-gradient-to-r from-red-800 via-red-650 to-amber-500 h-36 relative">
+            <div className="bg-gradient-to-tr from-[#9B0000] via-[#E40000] to-rose-500 h-36 relative">
+              {/* BRAND LOGO BADGE IN GRADIENT AREA */}
+              <div className="absolute top-4 left-24 z-20 bg-white border border-red-650 rounded-lg p-1 flex items-center gap-1.5 shadow-md hidden sm:flex">
+                <PortalLogo className="w-5 h-5" />
+                <span className="text-[8px] font-black text-rose-600 uppercase tracking-wider">Super Circle Partner</span>
+              </div>
+
               {/* PROFILE OPTION (LIFTSIDE TOP CORNER) */}
               <button
                 type="button"
@@ -2063,6 +3278,37 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               </button>
 
               <div className="absolute top-4 right-4 flex gap-1.5 items-center">
+                {/* Instant QR Pay outstanding button for retailer inside the gradient zone */}
+                {loggedInUser?.role === "retail" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const totalOwed = pendingPayments
+                        .filter(p => p.shopId === retailerCode && p.status === "Pending")
+                        .reduce((sum, p) => sum + p.amount, 0);
+                      if (totalOwed <= 0) {
+                        showNotice("info", "No outstanding payment balance owing!");
+                        return;
+                      }
+                      setActivePayingInvoice({
+                        id: "BILL-TOTAL",
+                        shopId: retailerCode,
+                        shopName: loggedInUser?.name || "Retail Partner",
+                        amount: totalOwed,
+                        purpose: "Consolidated Outstanding Balance Owed",
+                        dueDate: "Immediate",
+                        status: "Pending"
+                      });
+                      setPaymentTransactionID("");
+                    }}
+                    className="px-3.5 py-1.5 bg-slate-900 text-white rounded-full font-black text-[9.5px] tracking-widest uppercase transition-all duration-300 shadow-xl border-2 border-red-500 hover:scale-105 active:scale-95 flex items-center gap-1.5 cursor-pointer max-w-[195px] text-ellipsis overflow-hidden whitespace-nowrap animate-pulse hover:animate-none"
+                    title="Instant UPI Payment Desk"
+                  >
+                    <QrCode className="w-3.5 h-3.5 text-red-500" />
+                    <span>Pay ₹{pendingPayments.filter(p => p.shopId === retailerCode && p.status === "Pending").reduce((sum, p) => sum + p.amount, 0).toLocaleString()}</span>
+                  </button>
+                )}
+
                 {/* Refresh/Sync App Button */}
                 <button
                   type="button"
@@ -2098,26 +3344,52 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               </div>
             
               {/* Persona Avatar with Direct Edit Capability */}
-              <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+              <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-30 animate-in zoom-in duration-300">
                 <div className="relative group">
                   <img
                     src={loggedInUser?.role === "tl" ? tlProfilePhoto : retailerProfilePhoto}
                     alt="Profile Avatar"
-                    className="w-24 h-24 rounded-full border-4 border-white object-cover shadow-lg group-hover:brightness-90 transition duration-300"
+                    className="w-24 h-24 rounded-full border-4 border-white object-cover shadow-lg group-hover:brightness-95 transition duration-300"
                   />
-                  <button
-                    type="button"
-                    onClick={handleOpenEditRetailer}
-                    className="absolute inset-0 rounded-full bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200 cursor-pointer text-white"
-                    title="Edit Profile Photo"
+                  {/* Floating clicky 'Edit Photo' badge */}
+                  <label
+                    htmlFor="direct-photo-uploader"
+                    className="absolute bottom-0 right-0 p-1.5 bg-[#E40000] hover:bg-[#C10000] text-white rounded-full border-2 border-white shadow-md cursor-pointer transition transform hover:scale-115 active:scale-90 flex items-center justify-center z-35"
+                    title="Change Profile Picture"
                   >
-                    <Camera className="w-5 h-5 mb-0.5 animate-pulse" />
-                    <span className="text-[7px] font-extrabold uppercase tracking-wider scale-90">Edit Photo</span>
-                  </button>
-                  <span className="absolute bottom-1 right-1.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
+                    <Camera className="w-3.5 h-3.5" />
+                    <input
+                      id="direct-photo-uploader"
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const r = new FileReader();
+                          r.onloadend = () => {
+                            if (typeof r.result === "string") {
+                              if (loggedInUser?.role === "tl") {
+                                setTlProfilePhoto(r.result);
+                                localStorage.setItem("tl_profile_photo", r.result);
+                              } else {
+                                setRetailerProfilePhoto(r.result);
+                                localStorage.setItem("retailer_profile_photo", r.result);
+                                // Sync shop profile too!
+                                setShops(prev => prev.map(s => s.id === retailerCode ? { ...s, profilePhoto: r.result as string } : s));
+                              }
+                              showNotice("success", "✅ Profile picture updated successfully!");
+                            }
+                          };
+                          r.readAsDataURL(file);
+                        }
+                      }}
+                    />
+                  </label>
+                  <span className="absolute bottom-1 left-1 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full animate-pulse z-35"></span>
                 </div>
                 {/* NAME MENTIONED DOWN SIDE OF THE FRONT PROFILE IMAGE */}
-                <div className="mt-1 text-center bg-red-600 px-3 py-0.5 rounded-full shadow-md text-[10px] font-black tracking-tight text-white uppercase border border-white/20 whitespace-nowrap">
+                <div className="mt-1 text-center bg-[#E40000] px-3 py-0.5 rounded-full shadow-md text-[10px] font-black tracking-tight text-white uppercase border border-white/25 whitespace-nowrap">
                   {loggedInUser?.name || "TL UMAPATHI.M"}
                 </div>
               </div>
@@ -2129,20 +3401,101 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                 /* ==================== TEAM LEADER WORKSPACE CONSOLE ==================== */
                 <div id="tl-view-section" className="space-y-3.5 font-sans animate-in fade-in duration-200">
                   
-                  {/* Supervisor Header */}
+                  {/* Supervisor Header with Portal Logo */}
                   <div className="flex items-start justify-between border-b border-rose-100/65 pb-2.5">
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-red-650 bg-red-600 animate-ping"></span>
-                        <h3 className="text-sm font-black text-slate-800 tracking-tight">{tlName}</h3>
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 bg-white shrink-0 flex items-center justify-center">
+                        <PortalLogo className="w-full h-full" />
                       </div>
-                      <p className="text-[9px] text-slate-500 font-extrabold tracking-widest uppercase">Region: {tlZone}</p>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-red-650 bg-red-600 animate-ping shrink-0"></span>
+                          <h3 className="text-sm font-black text-slate-800 tracking-tight">{tlName}</h3>
+                        </div>
+                        <p className="text-[9px] text-slate-500 font-extrabold tracking-widest uppercase font-sans">Region: {tlZone}</p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0 relative">
+                      {/* NOTIFICATION BELL ICON CONTROLLER */}
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowNotificationsDropdown(!showNotificationsDropdown);
+                          }}
+                          className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 rounded-lg transition relative cursor-pointer flex items-center justify-center border-0"
+                          title="Alert notifications"
+                          id="tl-notif-bell"
+                        >
+                          {unreadCount > 0 ? (
+                            <BellRing className="w-4 h-4 text-red-600 animate-bounce" />
+                          ) : (
+                            <Bell className="w-4 h-4" />
+                          )}
+                          {unreadCount > 0 && (
+                            <span className="absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-1 bg-red-600 text-white rounded-full flex items-center justify-center font-extrabold text-[7.5px] shadow-sm animate-pulse z-10">
+                              {unreadCount}
+                            </span>
+                          )}
+                        </button>
+
+                        {/* Dropdown Menu Overlay */}
+                        {showNotificationsDropdown && (
+                          <div id="tl-notif-dropdown" className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2.5xl shadow-xl p-3.5 z-50 text-left font-sans text-xs space-y-2 animate-in fade-in duration-200">
+                            <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+                              <span className="font-extrabold text-[#E40000] uppercase tracking-wide text-[9.5px]">Circle Alerts ({unreadCount})</span>
+                              {unreadCount > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={handleMarkAllAlertsRead}
+                                  className="text-[8.5px] font-bold text-slate-550 text-slate-500 hover:text-slate-800 underline bg-transparent border-0 cursor-pointer"
+                                >
+                                  Mark all read
+                                </button>
+                              )}
+                            </div>
+                            
+                            <div className="max-h-56 overflow-y-auto space-y-1.5 pr-0.5">
+                              {notifications.length === 0 ? (
+                                <p className="text-center py-4 text-slate-400 font-medium text-[10.5px]">No notifications available.</p>
+                              ) : (
+                                notifications.map(notif => (
+                                  <div 
+                                    key={notif.id}
+                                    onClick={() => handleMarkAlertRead(notif.id, notif.refTab)}
+                                    className={`p-2 rounded-xl border transition cursor-pointer text-left leading-relaxed ${
+                                      notif.unread 
+                                        ? "bg-red-50/45 border-red-100 hover:bg-red-50/80" 
+                                        : "bg-slate-50/50 border-slate-100 opacity-75 hover:bg-slate-50"
+                                    }`}
+                                  >
+                                    <div className="flex justify-between items-start gap-1">
+                                      <span className={`font-black uppercase text-[8px] tracking-wide inline-block px-1.5 py-0.2 rounded-md ${
+                                        notif.type === 'warning' ? 'bg-amber-100 text-amber-800' :
+                                        notif.type === 'ticket' ? 'bg-blue-100 text-blue-800' :
+                                        notif.type === 'success' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-150 text-slate-700'
+                                      }`}>
+                                        {notif.type}
+                                      </span>
+                                      <span className="text-[7.5px] text-slate-400 font-mono">{notif.timestamp}</span>
+                                    </div>
+                                    <strong className="font-bold text-slate-800 text-[10px] block mt-1 leading-snug">{notif.title}</strong>
+                                    <p className="text-[9.5px] text-slate-500 mt-0.5 leading-snug font-semibold">{notif.message}</p>
+                                    {notif.unread && (
+                                      <span className="text-[7.5px] text-[#E40000] font-black uppercase tracking-wider block mt-1 text-right">● Click to action/read</span>
+                                    )}
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="px-2 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 py-0.5 text-[9.5px] font-extrabold uppercase rounded-lg transition cursor-pointer flex items-center gap-1"
+                        className="px-2 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 py-0.5 text-[9.5px] font-extrabold uppercase rounded-lg transition cursor-pointer flex items-center gap-1 border-0"
                         title="Logout as TL"
                       >
                         <LogOut className="w-2.5 h-2.5 text-slate-500" />
@@ -2195,7 +3548,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                           : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
-                      Stock Audits
+                      Stock Reports
                     </button>
                     <button 
                       type="button" 
@@ -2215,14 +3568,30 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </button>
                     <button 
                       type="button" 
-                      onClick={() => setTlSubTab("ai-support")} 
-                      className={`flex-grow py-1 rounded-lg text-center transition cursor-pointer ${
-                        tlSubTab === "ai-support" 
+                      onClick={() => setTlSubTab("bookings")} 
+                      className={`flex-grow py-1 rounded-lg text-center transition cursor-pointer relative ${
+                        tlSubTab === "bookings" 
                           ? "bg-white text-slate-900 shadow-sm" 
                           : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
-                      AI Support
+                      Bookings ({bookedCustomers.length})
+                      {bookedCustomers.filter(c => !c.status || c.status === "Pending").length > 0 && (
+                        <span className="absolute -top-1 right-0.5 bg-red-650 bg-red-600 text-white font-black text-[8px] rounded-full w-4 h-4 flex items-center justify-center animate-pulse shadow-xs">
+                          {bookedCustomers.filter(c => !c.status || c.status === "Pending").length}
+                        </span>
+                      )}
+                    </button>
+                    <button 
+                      type="button" 
+                      onClick={() => setTlSubTab("analytics")} 
+                      className={`flex-grow py-1 rounded-lg text-center transition cursor-pointer relative ${
+                        tlSubTab === "analytics" 
+                          ? "bg-white text-slate-900 shadow-sm" 
+                          : "text-slate-500 hover:text-slate-800"
+                      }`}
+                    >
+                      Circle Analytics
                     </button>
                   </div>
 
@@ -2253,7 +3622,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                           <button
                             type="button"
                             onClick={() => {
-                              setNewShopId(`DOST HW-${Math.floor(10000 + Math.random() * 90000)}`);
+                              setNewShopId(`DOST-${Math.floor(10000 + Math.random() * 90000)}`);
                               setNewShopName("");
                               setNewShopMobile("");
                               setNewShopLocation("");
@@ -2268,23 +3637,89 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         </div>
                       </div>
 
-                      {/* Roster list wrapper */}
-                      <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
-                        {shops.length === 0 ? (
-                          <div className="text-center py-8 text-xs text-slate-400 bg-slate-50/50 rounded-2xl border border-slate-200/50">
-                            No active retail IDs registered. Click Create New RT-TYPE to add one!
-                          </div>
-                        ) : (
-                          shops.map(s => (
-                            <div 
-                              key={s.id} 
-                              style={{ contentVisibility: 'auto' }}
-                              className={`p-2.5 border rounded-2xl flex items-center justify-between text-xs transition duration-150 ${
-                                selectedShopId === s.id 
-                                  ? "border-red-500 ring-2 ring-red-500/10 bg-red-50/20" 
-                                  : "border-slate-100 bg-slate-50/55 hover:bg-slate-50"
-                              }`}
+                      {/* Search & Sort Controls */}
+                      <div className="bg-white border border-slate-150 p-3 rounded-2xl flex flex-col sm:flex-row gap-2.5 shadow-sm text-left font-sans">
+                        {/* Search Input */}
+                        <div className="relative flex-1">
+                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <Search className="h-3.5 w-3.5 text-slate-400" />
+                          </span>
+                          <input
+                            type="text"
+                            placeholder="Filter by shop name or ID..."
+                            value={shopRosterSearch}
+                            onChange={(e) => setShopRosterSearch(e.target.value)}
+                            className="block w-full pl-9 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100/75 border border-slate-200 rounded-xl text-xs font-semibold text-slate-850 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition duration-150"
+                          />
+                          {shopRosterSearch && (
+                            <button
+                              type="button"
+                              onClick={() => setShopRosterSearch("")}
+                              className="absolute inset-y-0 right-0 flex items-center pr-3 font-bold text-slate-400 hover:text-slate-600 text-[10px]"
                             >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Dropdown Sorting Control */}
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <label htmlFor="shop-sort-select" className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Sort By:</label>
+                          <select
+                            id="shop-sort-select"
+                            value={shopRosterSortBy}
+                            onChange={(e) => setShopRosterSortBy(e.target.value as any)}
+                            className="bg-slate-50 hover:bg-slate-100/60 border border-slate-200 text-xs font-bold text-slate-700 py-1.5 px-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition duration-150 cursor-pointer"
+                          >
+                            <option value="none">No Sorting</option>
+                            <option value="wallet">Wallet Balance</option>
+                            <option value="activations">Activation Count</option>
+                            <option value="lastAudited">Last Audited Date</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      {/* Roster list wrapper */}
+                      <div className="space-y-2 max-h-[290px] overflow-y-auto pr-1 text-left font-sans">
+                        {(() => {
+                          const filteredAndSortedShops = shops.filter(s => {
+                            const q = shopRosterSearch.toLowerCase().trim();
+                            return !q || 
+                              (s.name && s.name.toLowerCase().includes(q)) || 
+                              (s.id && s.id.toLowerCase().includes(q));
+                          });
+
+                          if (shopRosterSortBy === "activations") {
+                            filteredAndSortedShops.sort((a, b) => (b.activationsCount || 0) - (a.activationsCount || 0));
+                          } else if (shopRosterSortBy === "wallet") {
+                            filteredAndSortedShops.sort((a, b) => (b.walletBalance || 0) - (a.walletBalance || 0));
+                          } else if (shopRosterSortBy === "lastAudited") {
+                            filteredAndSortedShops.sort((a, b) => {
+                              const dateA = new Date(a.lastAudited || 0).getTime();
+                              const dateB = new Date(b.lastAudited || 0).getTime();
+                              return dateB - dateA;
+                            });
+                          }
+
+                          if (filteredAndSortedShops.length === 0) {
+                            return (
+                              <div className="text-center py-8 text-xs text-slate-400 bg-slate-50/50 rounded-2xl border border-slate-200/50">
+                                No active retail IDs match your criteria.
+                              </div>
+                            );
+                          }
+
+                          return filteredAndSortedShops.map(s => {
+                            const isMapOpen = activeMapShopId === s.id;
+                            return (
+                            <div key={s.id} className="bg-white border border-slate-150 p-1.5 rounded-2.5xl space-y-1.5 shadow-xs">
+                              <div 
+                                className={`p-2 border rounded-xl flex items-center justify-between text-xs transition duration-150 ${
+                                  selectedShopId === s.id 
+                                    ? "border-red-500 ring-2 ring-red-500/10 bg-red-50/20" 
+                                    : "border-slate-100 bg-slate-50/55 hover:bg-slate-50"
+                                }`}
+                              >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <img 
                                   src={s.profilePhoto || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300"} 
@@ -2297,16 +3732,39 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                       {s.id}
                                     </span>
                                   </div>
-                                  <div className="text-[10px] text-slate-500 font-medium truncate flex items-center gap-1.5 mt-0.5">
+                                  <div className="text-[10px] text-slate-500 font-medium truncate flex items-center gap-1.5 mt-0.5 flex-wrap">
                                     <Phone className="w-2.5 h-2.5 text-slate-400 inline shrink-0" /> {s.mobile}
                                     <span className="text-slate-300">•</span>
                                     <MapPin className="w-2.5 h-2.5 text-slate-400 inline shrink-0" /> {s.location}
+                                  </div>
+                                  {/* Dynamic Performance Badges */}
+                                  <div className="flex gap-1 flex-wrap mt-1 text-[8px] font-black uppercase tracking-wider">
+                                    <span className="bg-amber-50 border border-amber-200 text-amber-700 px-1.5 py-0.5 rounded-lg flex items-center gap-0.5">
+                                      <DollarSign className="w-2 h-2" />
+                                      Wallet: ₹{(s.walletBalance || 0).toLocaleString()}
+                                    </span>
+                                    <span className="bg-rose-50 border border-rose-200 text-rose-700 px-1.5 py-0.5 rounded-lg flex items-center gap-0.5">
+                                      <CheckCircle className="w-2 h-2" />
+                                      Activations: {s.activationsCount || 0}
+                                    </span>
                                   </div>
                                 </div>
                               </div>
 
                               {/* Control action triggers */}
                               <div className="flex items-center gap-1.5 shrink-0 pl-1">
+                                <button 
+                                  type="button" 
+                                  onClick={() => setActiveMapShopId(isMapOpen ? null : s.id)} 
+                                  className={`p-1.5 rounded-lg transition shrink-0 cursor-pointer ${
+                                    isMapOpen 
+                                      ? "bg-[#E40000] text-white hover:bg-red-700 shadow-sm" 
+                                      : "hover:bg-slate-205 text-[#E40000] bg-red-50/55"
+                                  }`} 
+                                  title="Toggle Interactive GPS Map View"
+                                >
+                                  <Map className="w-3.5 h-3.5" />
+                                </button>
                                 <button 
                                   type="button" 
                                   onClick={() => { setSelectedShopId(s.id); setTlSubTab("stock"); }} 
@@ -2333,9 +3791,194 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                 </button>
                               </div>
                             </div>
-                          ))
-                        )}
+
+                            {/* Collapsible interactive GPS Map view */}
+                              {isMapOpen && (
+                                <div className="pt-0.5 border-t border-slate-100/80">
+                                  <MockGoogleMap 
+                                    shopId={s.id} 
+                                    shopName={s.name} 
+                                    shopLocation={s.location} 
+                                    onUpdateCoords={(newLat, newLng) => {
+                                      setShops(prev => prev.map(sh => sh.id === s.id ? { ...sh, lat: newLat, lng: newLng } : sh));
+                                    }}
+                                  />
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })
+                        })()}
                       </div>
+
+                      {/* PHYSICAL STORE LAYOUT PHOTO GALLERY */}
+                      {(() => {
+                        const activeShop = shops.find(s => s.id === selectedShopId);
+                        if (!activeShop) return null;
+                        return (
+                          <div id="shop-gallery-section" className="bg-white border border-slate-150 p-4 rounded-3xl mt-4 text-left shadow-xs">
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-3 mb-3">
+                              <div>
+                                <h4 className="text-xs font-black uppercase text-[#E40000] tracking-wide flex items-center gap-1.5 leading-snug">
+                                  <ImageIcon className="w-3.5 h-3.5 text-[#E40000]" />
+                                  <span>Physical Layout Gallery for {activeShop.name}</span>
+                                </h4>
+                                <p className="text-[9.5px] text-slate-500 font-semibold leading-tight mt-0.5">Physical store layout checks, display shelves, and front boards.</p>
+                              </div>
+                              <span className="text-[8px] font-mono font-bold bg-slate-100 px-2 py-0.5 rounded text-slate-600">
+                                {activeShop.id}
+                              </span>
+                            </div>
+
+                            {/* Gallery Image Grid */}
+                            {selectedShopPhotos.length === 0 ? (
+                              <div className="text-center py-6 bg-slate-50 rounded-2xl border border-slate-200/50 mb-3.5">
+                                <ImageIcon className="w-8 h-8 text-slate-300 mx-auto mb-1.5" />
+                                <p className="text-[10px] text-slate-400 font-semibold">No store layout photos uploaded yet for this retailer.</p>
+                              </div>
+                            ) : (
+                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4">
+                                {selectedShopPhotos.map((photo, pIdx) => (
+                                  <div 
+                                    key={pIdx} 
+                                    onClick={() => setActivePhotoIndex(pIdx)}
+                                    className="group relative h-24 rounded-2xl overflow-hidden border border-slate-150 shadow-xs hover:border-red-500 cursor-pointer transition duration-200 bg-slate-100"
+                                  >
+                                    <img 
+                                      src={photo.url} 
+                                      alt={photo.caption} 
+                                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                      referrerPolicy="no-referrer"
+                                    />
+                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/40 to-transparent p-1.5 pt-4 text-left">
+                                      <p className="text-[8.5px] text-white font-extrabold line-clamp-1 leading-snug">{photo.caption}</p>
+                                      <p className="text-[7px] text-slate-300 font-mono mt-0.5 leading-none">{photo.uploadedAt}</p>
+                                    </div>
+                                    <div className="absolute top-1 right-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition duration-150">
+                                      <span className="bg-red-650 bg-red-600 text-white rounded-md p-0.5 text-[7px] font-black uppercase tracking-widest px-1">Inspect</span>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* LIGHTBOX LAYOUT MODAL ON SELECT PHOTO */}
+                            {activePhotoIndex !== null && selectedShopPhotos[activePhotoIndex] && (
+                              <div className="fixed inset-0 bg-slate-950/90 flex items-center justify-center p-4 z-[9999] animate-in fade-in duration-200">
+                                <div className="absolute inset-0 cursor-pointer" onClick={() => setActivePhotoIndex(null)}></div>
+                                <div className="relative max-w-sm w-full bg-white rounded-3xl overflow-hidden shadow-2xl p-4 text-left space-y-3 z-10 font-sans">
+                                  <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+                                    <span className="font-extrabold text-[9px] uppercase tracking-wider text-slate-400">Layout Photo #{activePhotoIndex + 1} of {selectedShopPhotos.length}</span>
+                                    <button 
+                                      type="button" 
+                                      onClick={() => setActivePhotoIndex(null)}
+                                      className="p-1 hover:bg-slate-100 rounded-full cursor-pointer transition border-0 bg-transparent text-slate-500 hover:text-slate-800"
+                                    >
+                                      <X className="w-4 h-4" />
+                                    </button>
+                                  </div>
+                                  
+                                  <div className="relative h-60 rounded-2xl overflow-hidden bg-slate-900 flex items-center justify-center border border-slate-100">
+                                    <img 
+                                      src={selectedShopPhotos[activePhotoIndex].url} 
+                                      alt={selectedShopPhotos[activePhotoIndex].caption} 
+                                      className="max-h-full max-w-full object-contain"
+                                      referrerPolicy="no-referrer"
+                                    />
+                                    {/* Lightbox controls */}
+                                    <button
+                                      type="button"
+                                      disabled={activePhotoIndex === 0}
+                                      onClick={() => setActivePhotoIndex(prev => prev !== null ? Math.max(0, prev - 1) : null)}
+                                      className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center text-white cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed border-0 text-xl font-bold"
+                                    >
+                                      ‹
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={activePhotoIndex === selectedShopPhotos.length - 1}
+                                      onClick={() => setActivePhotoIndex(prev => prev !== null ? Math.min(selectedShopPhotos.length - 1, prev + 1) : null)}
+                                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center text-white cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed border-0 text-xl font-bold"
+                                    >
+                                      ›
+                                    </button>
+                                  </div>
+
+                                  <div>
+                                    <h5 className="font-extrabold text-slate-800 text-xs leading-normal">{selectedShopPhotos[activePhotoIndex].caption}</h5>
+                                    <p className="text-[9.5px] text-slate-400 mt-0.5 font-mono">Logged to Circle Registry: {selectedShopPhotos[activePhotoIndex].uploadedAt}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* UPLOAD LAYOUT PHOTO FORM */}
+                            <form onSubmit={(e) => { e.preventDefault(); handleAddShopLayoutPhoto(e); }} className="border-t border-slate-100 pt-3 space-y-2">
+                              <h5 className="text-[9px] font-black text-slate-400 uppercase tracking-wider">Log Store Layout Photo</h5>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
+                                <input 
+                                  type="text"
+                                  placeholder="Physical caption (e.g. Retail Counter Area)..."
+                                  value={newPhotoCaption}
+                                  onChange={(e) => setNewPhotoCaption(e.target.value)}
+                                  className="px-2.5 py-1.5 border border-slate-200 rounded-xl focus:outline-none focus:border-red-500 font-semibold text-slate-800 w-full"
+                                />
+                                <input 
+                                  type="url"
+                                  placeholder="Image URL (Unsplash or custom)..."
+                                  value={newPhotoUrl}
+                                  onChange={(e) => setNewPhotoUrl(e.target.value)}
+                                  className="px-2.5 py-1.5 border border-slate-200 rounded-xl focus:outline-none focus:border-red-500 font-semibold text-slate-800 w-full"
+                                />
+                              </div>
+
+                              {/* Presets and Submit */}
+                              <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2 pt-1 border-t border-dashed border-slate-100">
+                                <div className="flex flex-wrap gap-1 items-center font-sans">
+                                  <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider pr-1">Presets:</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setNewPhotoUrl("https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80");
+                                      setNewPhotoCaption("Store front branding and logo board check");
+                                    }}
+                                    className="px-1.5 py-0.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded text-[8px] font-bold border border-slate-200 cursor-pointer"
+                                  >
+                                    Brand Board
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setNewPhotoUrl("https://images.unsplash.com/photo-1601597111158-2fceff270190?w=800&auto=format&fit=crop&q=80");
+                                      setNewPhotoCaption("Customer billing experience counter screen");
+                                    }}
+                                    className="px-1.5 py-0.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded text-[8px] font-bold border border-slate-200 cursor-pointer"
+                                  >
+                                    Billing Counter
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setNewPhotoUrl("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop&q=80");
+                                      setNewPhotoCaption("Set-Top Box and Antenna inventory layout audit");
+                                    }}
+                                    className="px-1.5 py-0.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded text-[8px] font-bold border border-slate-200 cursor-pointer"
+                                  >
+                                    STB Stack
+                                  </button>
+                                </div>
+                                <button
+                                  type="submit"
+                                  disabled={isUploadingPhoto}
+                                  className="px-3 py-1 bg-red-650 bg-red-600 hover:bg-red-700 text-white rounded-xl text-[9px] font-black uppercase tracking-widest cursor-pointer transition flex items-center justify-center gap-1 shrink-0 border-0 disabled:opacity-75"
+                                >
+                                  {isUploadingPhoto ? "Logging..." : "+ Add Layout Photo"}
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        );
+                      })()}
                     </div>
                   )}
 
@@ -2343,107 +3986,119 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                   {tlSubTab === "stock" && (
                     <div className="space-y-4 animate-in fade-in duration-150 font-sans">
                       
-                      {/* Overall Shops Stock List & Stock Audits Overview */}
-                      <div className="bg-gradient-to-br from-slate-900 to-slate-950 p-4 rounded-[24px] text-white border border-slate-800 shadow-xl text-left">
-                        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-3 border-b border-slate-850 pb-3">
+                      {/* Overall Shops Stock List & Stock Reports Overview (Aggregated Table View) */}
+                      <div className="bg-slate-950 p-5 rounded-[28px] text-white border border-slate-800 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-left relative overflow-hidden">
+                        <div className="absolute inset-0 bg-gradient-to-tr from-red-950/20 to-transparent pointer-events-none opacity-40"></div>
+                        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-4 border-b border-slate-800 pb-4 relative z-10 animate-in fade-in duration-300">
                           <div>
-                            <h4 className="text-[12px] font-black uppercase tracking-wider text-red-500 flex items-center gap-1.5">
-                              <span>Overall Shops Stock Audits & Ledger</span>
+                            <h4 className="text-[13px] font-black uppercase tracking-wider text-red-500 flex items-center gap-2">
+                              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                              <span>Overall Shops Stock Ledger</span>
                             </h4>
-                            <p className="text-[9.5px] text-slate-400 mt-0.5 leading-tight">Consolidated physical inventory audit ledger and status tracking across all endpoints.</p>
+                            <p className="text-[10px] text-slate-400 mt-0.5 leading-tight font-sans">Consolidated real-time physical inventory report and node-by-node asset matrix.</p>
                           </div>
                           <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                            <span className="bg-slate-800 border border-slate-700 text-[8.5px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider text-slate-300">
-                              {shops.length} RT-TYPE Active
+                            <span className="bg-slate-900 border border-slate-800 text-[8.5px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider text-red-400 font-mono">
+                              {shops.length} Active Centers
                             </span>
                             <button
                               type="button"
                               onClick={generateAndDownloadCsvReport}
-                              className="px-2.5 py-1.5 bg-[#E40000] hover:bg-red-700 text-white rounded-xl text-[9px] font-black uppercase tracking-wider transition cursor-pointer flex items-center gap-1 shrink-0 shadow-sm border border-red-500/10 active:scale-95"
-                              title="Download comprehensive inventory CSV report"
+                              className="px-3 py-1.5 bg-red-650 bg-red-650 bg-red-600 hover:bg-red-700 text-white rounded-xl text-[9px] font-black uppercase tracking-widest transition cursor-pointer flex items-center gap-1.5 shrink-0 shadow-md border border-red-500/25 active:scale-95 duration-150"
+                              title="Download consolidated stock report in CSV format"
                             >
-                              <Download className="w-2.5 h-2.5 animate-bounce" />
-                              <span>Download Report</span>
+                              <Download className="w-2.5 h-2.5 animate-bounce text-white" />
+                              <span>Export Ledger</span>
                             </button>
                           </div>
                         </div>
 
-                        <div className="space-y-2.5 max-h-[260px] overflow-y-auto pr-1">
-                          {shops.map((sh) => {
-                            const auditStatus = sh.auditStatus || "Verified";
-                            const lastAudited = sh.lastAudited || "2026-05-27 18:30";
-                            return (
-                              <div key={sh.id} className="p-3 bg-slate-800/40 rounded-xl border border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3 hover:bg-slate-800/60 transition">
-                                <div className="space-y-1 min-w-0 flex-1">
-                                  <div className="flex items-center gap-1.5 flex-wrap">
-                                    <span className="text-[9px] uppercase font-mono font-bold tracking-wider text-[#f43f5e] bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/15">
-                                      {sh.id}
-                                    </span>
-                                    <span className="text-xs font-bold text-slate-100 truncate">{sh.name}</span>
-                                    <span className="text-[8px] text-slate-400 truncate mt-0.5">({sh.location})</span>
-                                  </div>
-                                  <div className="flex gap-1.5 flex-wrap pt-1">
-                                    {sh.stockItems && sh.stockItems.length > 0 ? (
-                                      sh.stockItems.map((it: any) => (
-                                        <span key={it.id} className="bg-slate-900/80 border border-slate-800 text-[8.5px] px-1.5 py-0.5 rounded-lg text-slate-300 flex items-center gap-1 font-mono">
-                                          <strong className="text-red-400 font-extrabold">{it.category}</strong>: {it.available}
-                                        </span>
-                                      ))
-                                    ) : (
-                                      <span className="text-[8.5px] text-slate-500 italic">No assets loaded</span>
-                                    )}
-                                  </div>
-                                </div>
+                        {/* HIGH TEXT CONTRAST DARK AGGREGATED TABLE VIEW */}
+                        <div className="relative z-10 overflow-x-auto border border-slate-840 border-slate-800 rounded-2xl bg-slate-900/40 backdrop-blur-md">
+                          <table className="w-full text-left border-collapse">
+                            <thead>
+                              <tr className="bg-slate-900/95 text-slate-300 border-b border-slate-800 uppercase text-[9px] font-extrabold tracking-widest font-mono">
+                                <th className="p-3.5">Asset Category</th>
+                                <th className="p-3.5 text-center">Total Qty</th>
+                                <th className="p-3.5">Retail Endpoint Allocations</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-800/60 text-xs font-sans text-slate-200">
+                              {(() => {
+                                // Real-time aggregation computation
+                                const aggregation: { 
+                                  [category: string]: { 
+                                    id: string; 
+                                    name: string; 
+                                    total: number; 
+                                    allocations: { shopId: string; shopName: string; count: number; unit: string }[] 
+                                  } 
+                                } = {};
 
-                                <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800/50 shrink-0">
-                                  <div className="flex items-center justify-between sm:justify-end gap-2">
-                                    <span className={`text-[8px] px-2 py-0.5 rounded font-black uppercase tracking-wider ${
-                                      auditStatus === "Verified" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" :
-                                      auditStatus === "Discrepancy" ? "bg-red-500/10 text-red-400 border border-red-500/20 animate-pulse" :
-                                      "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                                    }`}>
-                                      {auditStatus}
-                                    </span>
-                                    <span className="text-[7.5px] text-slate-500 font-mono whitespace-nowrap">Last Audit: {lastAudited}</span>
-                                  </div>
+                                shops.forEach(sh => {
+                                  if (sh.stockItems) {
+                                    sh.stockItems.forEach((it: any) => {
+                                      const cat = it.category || "General";
+                                      if (!aggregation[cat]) {
+                                        aggregation[cat] = {
+                                          id: it.id || "STK-GEN",
+                                          name: it.name || "Default Product Asset",
+                                          total: 0,
+                                          allocations: []
+                                        };
+                                      }
+                                      aggregation[cat].total += it.available || 0;
+                                      aggregation[cat].allocations.push({
+                                        shopId: sh.id,
+                                        shopName: sh.name,
+                                        count: it.available || 0,
+                                        unit: it.unit || "Pcs"
+                                      });
+                                    });
+                                  }
+                                });
 
-                                  <div className="flex gap-1">
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        const nextStatus = auditStatus === "Verified" ? "Discrepancy" : auditStatus === "Discrepancy" ? "Pending" : "Verified";
-                                        setShops(prev => prev.map(oldS => {
-                                          if (oldS.id === sh.id) {
-                                            return {
-                                              ...oldS,
-                                              auditStatus: nextStatus,
-                                              lastAudited: new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                                            };
-                                          }
-                                          return oldS;
-                                        }));
-                                        showNotice("success", `Updated stock audit to ${nextStatus} for ${sh.name}!`);
-                                      }}
-                                      className="text-[8.5px] font-black bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white px-2 py-1 rounded-lg transition uppercase tracking-wider shadow-sm shrink-0 cursor-pointer"
-                                    >
-                                      Update Audit
-                                    </button>
-                                    
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        setSelectedShopId(sh.id);
-                                        showNotice("info", `Selected ${sh.name} below for detailed inventory control.`);
-                                      }}
-                                      className="text-[8.5px] font-black bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700 transition uppercase tracking-wider shrink-0 cursor-pointer"
-                                    >
-                                      Select View
-                                    </button>
-                                  </div>
-                                </div>
-                              </div>
-                            );
-                          })}
+                                const rows = Object.entries(aggregation);
+                                if (rows.length === 0) {
+                                  return (
+                                    <tr>
+                                      <td colSpan={3} className="p-6 text-center text-slate-500 font-extrabold text-[10px] uppercase font-mono">
+                                        No asset items found across endpoints.
+                                      </td>
+                                    </tr>
+                                  );
+                                }
+
+                                return rows.map(([category, info]) => (
+                                  <tr key={category} className="hover:bg-slate-800/40 transition duration-150">
+                                    <td className="p-3.5 font-bold text-slate-100 flex flex-col">
+                                      <span className="text-red-500 font-black tracking-wide text-[11px] uppercase font-mono">{category}</span>
+                                      <span className="text-[9.5px] text-slate-400 mt-0.5">{info.name}</span>
+                                    </td>
+                                    <td className="p-3.5 text-center">
+                                      <span className="bg-red-950/60 border border-red-900/60 text-red-500 font-mono font-black text-[12px] px-3 py-1 rounded-xl">
+                                        {info.total}
+                                      </span>
+                                    </td>
+                                    <td className="p-3.5">
+                                      <div className="flex flex-wrap gap-1.5 max-h-[85px] overflow-y-auto pr-1">
+                                        {info.allocations.map((alloc, idx) => (
+                                          <span 
+                                            key={idx} 
+                                            className="bg-slate-900/90 border border-slate-800/80 text-[10px] font-semibold px-2 py-1 rounded-lg text-slate-300 flex items-center gap-1.5 shadow-sm"
+                                          >
+                                            <span className="text-[8px] font-mono text-rose-500 bg-rose-950/30 border border-rose-950 px-1 rounded font-bold">{alloc.shopId}</span>
+                                            <span className="truncate max-w-[100px] text-slate-200">{alloc.shopName}</span>: 
+                                            <strong className="text-white font-mono font-extrabold">{alloc.count} {alloc.unit}</strong>
+                                          </span>
+                                        ))}
+                                      </div>
+                                    </td>
+                                  </tr>
+                                ));
+                              })()}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
 
@@ -2459,7 +4114,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         >
                           <option value="">-- Choose Retailer Shop --</option>
                           {shops.map(s => (
-                            <option key={s.id} value={s.id}>{s.name} ({s.id})</option>
+                            <option key={s.id} value={s.id}>{s.name}</option>
                           ))}
                         </select>
                       </div>
@@ -2855,9 +4510,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                           >
                                             -
                                           </button>
-                                          <span className="px-2 text-[11px] font-mono font-black text-slate-800">
-                                            {item.available}
-                                          </span>
+                                          <StockAvailabilityBadge count={item.available} className="mx-1 text-[11px]" />
                                           <button 
                                             type="button" 
                                             title="Increase stock"
@@ -3002,7 +4655,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                   className="w-full bg-white border border-slate-200 rounded-lg p-1.5 font-bold cursor-pointer outline-none focus:ring-1 focus:ring-red-500"
                                 >
                                   {shops.map(s => (
-                                    <option key={s.id} value={s.id}>{s.name} ({s.id})</option>
+                                    <option key={s.id} value={s.id}>{s.name}</option>
                                   ))}
                                 </select>
                               </div>
@@ -3270,53 +4923,304 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </div>
                   )}
 
-                  {tlSubTab === "ai-support" && (
-                    <AISupportAppPanel
-                      supportTickets={supportTickets}
-                      setSupportTickets={setSupportTickets}
-                      supportIssue={supportIssue}
-                      setSupportIssue={setSupportIssue}
-                      supportCategory={supportCategory}
-                      setSupportCategory={setSupportCategory}
-                      supportUrgency={supportUrgency}
-                      setSupportUrgency={setSupportUrgency}
-                      isAnalyzingSupport={isAnalyzingSupport}
-                      supportDraftResult={supportDraftResult}
-                      setSupportDraftResult={setSupportDraftResult}
-                      handleGenerateAISupportDraft={handleGenerateAISupportDraft}
-                      handleCreateSupportTicket={handleCreateSupportTicket}
-                      showNotice={showNotice}
-                    />
+                  {tlSubTab === "bookings" && (
+                    <div className="space-y-4 animate-in fade-in duration-150">
+                      <div className="flex items-center justify-between px-1">
+                        <span className="font-extrabold text-[10px] text-slate-400 uppercase tracking-widest block font-sans">All Shop Bookings ({bookedCustomers.length})</span>
+                      </div>
+
+                      {/* QUICK-SEARCH FILTER BAR */}
+                      <div className="p-3 bg-slate-50 border border-slate-200/60 rounded-2xl flex flex-col md:flex-row gap-2.5 font-sans">
+                        <div className="relative flex-1">
+                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <Search className="h-4 w-4 text-slate-400" />
+                          </span>
+                          <input
+                            type="text"
+                            value={bookingSearchQuery}
+                            onChange={(e) => setBookingSearchQuery(e.target.value)}
+                            placeholder="Filter by customer, phone, CDSN, VC or retailer ID..."
+                            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-8 py-1.5 text-xs font-bold outline-none text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-red-650 focus:border-red-650 transition"
+                          />
+                          {bookingSearchQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setBookingSearchQuery("")}
+                              className="absolute inset-y-0 right-0 flex items-center pr-3 font-semibold text-slate-400 hover:text-slate-600 text-[10px]"
+                            >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+                        
+                        <div className="flex gap-1 shrink-0">
+                          {["all", "pending", "activated"].map((status) => (
+                            <button
+                              key={status}
+                              type="button"
+                              onClick={() => setBookingStatusFilter(status)}
+                              className={`px-2.5 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all cursor-pointer ${
+                                bookingStatusFilter === status
+                                  ? "bg-slate-900 text-white shadow-xs"
+                                  : "bg-white hover:bg-slate-100 border border-slate-200 text-slate-650"
+                              }`}
+                            >
+                              {status === "all" ? "All" : status === "pending" ? "Pending" : "Activated"}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* BOOKINGS LIST */}
+                      <div className="space-y-2 max-h-[450px] overflow-y-auto pr-1">
+                        {(() => {
+                          const filteredNodes = bookedCustomers.filter(cust => {
+                            const q = bookingSearchQuery.toLowerCase().trim();
+                            const matchesQuery = !q ? true : (
+                              (cust.name && cust.name.toLowerCase().includes(q)) ||
+                              (cust.number && cust.number.toLowerCase().includes(q)) ||
+                              (cust.id && cust.id.toLowerCase().includes(q)) ||
+                              (cust.customerId && cust.customerId.toLowerCase().includes(q)) ||
+                              (cust.cdsn && cust.cdsn.toLowerCase().includes(q)) ||
+                              (cust.vcc && cust.vcc.toLowerCase().includes(q)) ||
+                              (cust.retailerId && cust.retailerId.toLowerCase().includes(q))
+                            );
+                            
+                            const matchesStatus = bookingStatusFilter === "all" ? true : (
+                              bookingStatusFilter === "pending" ? (!cust.status || cust.status === "Pending") : (cust.status === "Activated")
+                            );
+                            return matchesQuery && matchesStatus;
+                          });
+
+                          if (filteredNodes.length === 0) {
+                            return (
+                              <div className="text-center py-8 text-xs text-slate-400 bg-slate-50/50 rounded-2xl border border-slate-200/50 font-sans">
+                                {bookedCustomers.length === 0 
+                                  ? "No customer bookings registered across any retailer shops."
+                                  : "No matching customer bookings found. Clear filter to reset!"}
+                              </div>
+                            );
+                          }
+
+                          return filteredNodes.map(cust => (
+                            <div key={cust.id} className="p-4 bg-white border border-slate-150 rounded-2xl transition hover:border-slate-300 relative shadow-xs text-xs font-sans text-left">
+                              <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5">
+                                {(!cust.status || cust.status === "Pending") ? (
+                                  <span className="text-[8px] font-mono font-bold bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded text-amber-700 uppercase flex items-center gap-1">
+                                    <span className="h-1 w-1 bg-amber-500 rounded-full animate-ping"></span>
+                                    Pending Activation
+                                  </span>
+                                ) : (
+                                  <span className="text-[8px] font-mono font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded text-emerald-700 uppercase flex items-center gap-1">
+                                    <Check className="w-2 h-2 text-emerald-600" />
+                                    Activated
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="flex items-start gap-2.5">
+                                <div className="w-8 h-8 rounded-full bg-red-50 text-[#E40000] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5">
+                                  {cust.name.charAt(0).toUpperCase()}
+                                </div>
+                                <div className="leading-tight text-left pr-24 min-w-0 flex-1">
+                                  <h4 className="font-black text-[11.5px] text-slate-800">
+                                    {cust.name}
+                                  </h4>
+                                  <p className="text-[9.5px] text-slate-500 font-bold font-mono mt-0.5">{cust.number}</p>
+                                  
+                                  <div className="flex gap-1.5 flex-wrap mt-1.5 font-sans">
+                                    <span className="inline-block bg-slate-100 text-slate-700 text-[8px] px-2 py-0.5 rounded-lg border border-slate-200 font-extrabold uppercase shrink-0">
+                                      {cust.bookingType}
+                                    </span>
+                                    
+
+
+                                    {(() => {
+                                      const matchingShop = shops.find((s: any) => s.id === (cust.retailerId || "RET-94452"));
+                                      if (matchingShop) {
+                                        return (
+                                          <span className="inline-block bg-slate-100 text-slate-700 text-[8px] px-1.5 py-0.5 rounded font-extrabold shrink-0 border border-slate-200 truncate max-w-[120px]">
+                                            🏪 {matchingShop.name}
+                                          </span>
+                                        );
+                                      }
+                                      return null;
+                                    })()}
+                                  </div>
+
+                                  {/* DTH STB Details & Validity Checker */}
+                                  {cust.bookingType === "DTH STB" && (
+                                    <div className="space-y-2 mt-2.5">
+                                      <div className="bg-[#FFF4F4] border border-red-100 p-2.5 rounded-xl text-[9px] text-slate-700 leading-relaxed font-semibold space-y-1">
+                                        <div className="flex justify-between border-b border-rose-100/50 pb-0.5">
+                                          <span>Connection Type:</span>
+                                          <strong className="text-red-700 uppercase tracking-widest text-[8.5px]">{cust.connectionType || "New Connection"}</strong>
+                                        </div>
+                                        {cust.customerId && (
+                                          <div className="flex justify-between">
+                                            <span>Customer ID:</span>
+                                            <strong className="text-amber-800 font-mono text-[10px]">{cust.customerId}</strong>
+                                          </div>
+                                        )}
+                                        <div className="flex justify-between">
+                                          <span>Package Name:</span>
+                                          <strong className="text-slate-900">{cust.packageName || "Value Sports Pack Lite (₹280/mo)"}</strong>
+                                        </div>
+                                        <div className="flex justify-between">
+                                          <span>Box Type:</span>
+                                          <strong className="text-slate-900">{cust.stbType || "HD Box"}</strong>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ));
+                        })()}
+                      </div>
+                    </div>
+                  )}
+
+                  {tlSubTab === "analytics" && (
+                    <div className="space-y-4 animate-in fade-in duration-150 font-sans text-left">
+                      {/* Metric Banner Cards */}
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div className="p-3 bg-red-50 border border-red-100 rounded-2xl">
+                          <span className="text-[7.5px] uppercase font-black text-red-605 text-red-600 tracking-wider">Total Circle Activations</span>
+                          <h4 className="text-xl font-bold font-sans text-slate-850 mt-1 flex items-center justify-between">
+                            <span>{shops.reduce((acc, s) => acc + (s.activationsCount || 0), 0)}</span>
+                            <Award className="w-5 h-5 text-red-655 text-red-600" />
+                          </h4>
+                          <p className="text-[8px] text-slate-400 mt-1 leading-snug">Sum of activations across {shops.length} active retail IDs.</p>
+                        </div>
+
+                        <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-2xl">
+                          <span className="text-[7.5px] uppercase font-black text-emerald-700 tracking-wider">Aggregate LAPU Balance</span>
+                          <h4 className="text-xl font-bold font-sans text-emerald-800 mt-1 flex items-center justify-between">
+                            <span>₹{shops.reduce((acc, s) => acc + (s.walletBalance || 0), 0).toLocaleString()}</span>
+                            <IndianRupee className="w-5 h-5 text-emerald-600" />
+                          </h4>
+                          <p className="text-[8px] text-slate-400 mt-1 leading-snug">Consolidated agent wallet funds currently in circle.</p>
+                        </div>
+                      </div>
+
+                      {/* MAIN RECHARTS COMPOSER */}
+                      <div className="bg-white border border-slate-150 p-4 rounded-3xl space-y-3">
+                        <div>
+                          <h4 className="text-xs font-black uppercase text-slate-800 tracking-wider flex items-center gap-1.5 leading-snug">
+                            <BarChart2 className="w-3.5 h-3.5 text-red-600" />
+                            <span>Monthly Activations & Revenue Growth</span>
+                          </h4>
+                          <p className="text-[9.5px] text-slate-500 font-semibold leading-tight mt-0.5">Dual-axis circle run-rate charting monthly activations in bars and revenue in areas.</p>
+                        </div>
+
+                        <div className="h-44 w-full">
+                          <ResponsiveContainer width="100%" height="100%">
+                            <ComposedChart data={analyticsData} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
+                              <defs>
+                                <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="5%" stopColor="#10B981" stopOpacity={0.25}/>
+                                  <stop offset="95%" stopColor="#10B981" stopOpacity={0.0}/>
+                                </linearGradient>
+                              </defs>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
+                              <XAxis dataKey="month" stroke="#94A3B8" fontSize={8} tickLine={false} />
+                              <YAxis yAxisId="left" stroke="#E40000" fontSize={8} tickLine={false} />
+                              <YAxis yAxisId="right" orientation="right" stroke="#10B981" fontSize={8} tickLine={false} tickFormatter={(val) => `₹${val/1000}k`} />
+                              <Tooltip 
+                                contentStyle={{ backgroundColor: "#0F172A", border: "none", borderRadius: "12px", padding: "8px", fontSize: "9px" }} 
+                                labelStyle={{ color: "#94A3B8", fontWeight: "bold" }}
+                                itemStyle={{ padding: "1px 0" }}
+                                formatter={(value: any, name: any) => {
+                                  if (name === "Revenue") return [`₹${value.toLocaleString()}`, "Total Revenue"];
+                                  return [value, "Activations"];
+                                }}
+                              />
+                              <Legend verticalAlign="top" height={24} iconSize={8} wrapperStyle={{ fontSize: '8px' }} />
+                              <Bar yAxisId="left" dataKey="activations" name="Activations" fill="#E40000" radius={[4, 4, 0, 0]} barSize={14} />
+                              <Area yAxisId="right" type="monotone" dataKey="revenue" name="Revenue" stroke="#10B981" fillOpacity={1} fill="url(#colorRevenue)" strokeWidth={2} />
+                            </ComposedChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </div>
+
+                      {/* DISTRIBUTION CHART CARD */}
+                      <div className="bg-white border border-slate-150 p-4 rounded-3xl space-y-3">
+                        <div>
+                          <h4 className="text-xs font-black uppercase text-slate-800 tracking-wider flex items-center gap-1.5 leading-snug">
+                            <Activity className="w-3.5 h-3.5 text-blue-600" />
+                            <span>Activations Distribution by Retailer</span>
+                          </h4>
+                          <p className="text-[9.5px] text-slate-500 font-semibold leading-tight mt-0.5">Contribution footprint of current active retail nodes.</p>
+                        </div>
+
+                        <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+                          {shops.map((s, idx) => {
+                            const maxCount = Math.max(...shops.map(sh => sh.activationsCount || 1));
+                            const percentage = Math.min(100, Math.round(((s.activationsCount || 0) / maxCount) * 100));
+                            return (
+                              <div key={s.id} className="text-xs space-y-1 font-sans">
+                                <div className="flex justify-between items-center text-[10px] font-bold">
+                                  <span className="text-slate-700 truncate max-w-[150px]">{s.name}</span>
+                                  <span className="text-[#E40000] font-mono">{s.activationsCount || 0} Acts</span>
+                                </div>
+                                <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden flex border-0">
+                                  <div 
+                                    className={`h-full rounded-full transition-all duration-500 bg-gradient-to-r ${
+                                      idx % 3 === 0 ? "from-red-500 to-red-600" :
+                                      idx % 3 === 1 ? "from-amber-400 to-amber-500" : "from-emerald-400 to-emerald-500"
+                                    }`}
+                                    style={{ width: `${percentage}%` }}
+                                  ></div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* SYSTEM RECONCILIATION SUMMARY BOX */}
+                      <div className="p-3 bg-slate-50 border border-slate-150 rounded-2.5xl space-y-1.5">
+                        <span className="text-[7.5px] uppercase font-bold text-slate-400 tracking-wider">Supervisor Circle Insight</span>
+                        <p className="text-[10px] leading-relaxed text-slate-650 font-sans font-medium">
+                          Active activation indices represent healthy customer growth in the **Hosur Circle** territory. 
+                          Retailer **{shops.length > 0 ? shops[0].name : "N/A"}** has verified outstanding volume performance 
+                          contributing **{shops.reduce((acc, s) => acc + (s.activationsCount || 0), 0) > 0 && shops.length > 0 ? Math.round(((shops[0].activationsCount || 0) / shops.reduce((acc, s) => acc + (s.activationsCount || 0), 0)) * 100) : 0}%** of cumulative territory conversions.
+                        </p>
+                      </div>
+                    </div>
                   )}
 
                 </div>
               ) : (
                 <div id="retailer-view-section" className="space-y-3">
-                  {/* Header metadata layout */}
+                  {/* Header metadata layout with Portal Logo */}
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 relative font-sans">
                     {/* Leftside Terminal Workspace Display */}
-                    <div>
-                      <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 font-sans">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                        Session Terminal Active
-                      </h3>
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 bg-white shrink-0 flex items-center justify-center">
+                        <PortalLogo className="w-full h-full" />
+                      </div>
+                      <div>
+                        <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 font-sans">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                          Session Terminal Active
+                        </h3>
+                      </div>
                     </div>
 
                     {/* RIGHT-SIDE CORNER: Direct Workspace Close & Logout button displaying Retailer ID */}
                     <div className="flex items-center gap-2">
                       <div className="text-right flex flex-col items-end">
-                        <span className="text-[7.5px] uppercase tracking-wider text-slate-400 font-extrabold font-mono leading-tight">Retailer ID</span>
-                        <span className="text-[9.5px] font-black text-red-600 bg-red-50 px-1.5 py-0.5 rounded-lg border border-red-100 font-mono leading-none">{loggedInUser?.code || retailerCode}</span>
+                        <span className="text-[7.5px] uppercase tracking-wider text-slate-400 font-extrabold font-mono leading-tight">Terminal ID</span>
+                        <span className="text-[9.5px] font-black text-slate-600 bg-slate-50 px-1.5 py-0.5 rounded-lg border border-slate-200 font-mono leading-none">{loggedInUser?.code || retailerCode}</span>
                       </div>
                       <button
                         type="button"
                         id="btn-retailer-logout"
-                        onClick={() => {
-                          if (confirm("Are you sure you want to log out from this retail session?")) {
-                            handleLogout();
-                          }
-                        }}
-                        className="p-1.5 px-3.5 text-white bg-[#E40000] hover:bg-red-700 font-black border border-red-600 rounded-xl shadow-xs transition flex items-center gap-1.5 text-[11px] uppercase tracking-wider cursor-pointer font-sans active:scale-95 animate-pulse hover:animate-none"
+                        onClick={() => setShowLogoutConfirm(true)}
+                        className="p-1.5 px-3.5 text-white bg-red-600 hover:bg-red-700 font-black border border-red-600 rounded-xl shadow-xs transition flex items-center gap-1.5 text-[11px] uppercase tracking-wider cursor-pointer font-sans active:scale-95 animate-pulse hover:animate-none"
                         title="Log out from retail portal"
                       >
                         <LogOut className="w-3.5 h-3.5" />
@@ -3383,14 +5287,34 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </div>
                   )}
 
+                  {/* PROMINENT RECHARGE CARD DESIGN (Airtel Style) */}
+                  <div 
+                    onClick={() => setRetailSubTab("mitra")}
+                    className="bg-white border border-[#DDDDDD] hover:border-[#E60000] rounded-2xl p-4.5 flex items-center justify-between cursor-pointer shadow-sm hover:shadow-md transition-all duration-200 group text-slate-800"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-red-50 group-hover:bg-[#E60000] text-[#E60000] group-hover:text-white rounded-xl transition duration-200 shrink-0">
+                        <Smartphone className="w-5 h-5" />
+                      </div>
+                      <div className="text-left">
+                        <span className="text-[9px] font-black uppercase text-[#E60000] tracking-wider block leading-none">Airtel Customer Center</span>
+                        <h4 className="text-[13px] font-black text-slate-900 leading-tight mt-1">Recharge & Customer Info</h4>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[10.5px] font-extrabold text-slate-400 group-hover:text-[#E60000] transition pr-1">Search & Pay</span>
+                      <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#E60000] group-hover:translate-x-0.5 transition" />
+                    </div>
+                  </div>
+
                   {/* Secondary Sub-tab Menu (Stock Details Report VS Payments VS Bookings) */}
-                  <div className="flex border-b border-gray-100 pb-1 mb-2 gap-2" id="retail-sub-menu">
+                  <div className="flex border-b border-gray-100 pb-1 mb-2 gap-2 overflow-x-auto" id="retail-sub-menu">
                     <button
                       type="button"
                       onClick={() => setRetailSubTab("stock")}
-                      className={`flex-1 pb-2 text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center ${
+                      className={`flex-1 pb-2 text-[10px] md:text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center whitespace-nowrap ${
                         retailSubTab === "stock"
-                          ? "border-red-610 border-red-600 text-red-600"
+                          ? "border-[#E60000] text-[#E60000]"
                           : "border-transparent text-slate-500 hover:text-slate-800"
                       }`}
                     >
@@ -3400,9 +5324,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     <button
                       type="button"
                       onClick={() => setRetailSubTab("payments")}
-                      className={`flex-1 pb-2 text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center relative ${
+                      className={`flex-1 pb-2 text-[10px] md:text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center relative whitespace-nowrap ${
                         retailSubTab === "payments"
-                          ? "border-red-610 border-red-600 text-red-600"
+                          ? "border-[#E60000] text-[#E60000]"
                           : "border-transparent text-slate-500 hover:text-slate-800"
                       }`}
                     >
@@ -3417,9 +5341,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     <button
                       type="button"
                       onClick={() => setRetailSubTab("customers")}
-                      className={`flex-1 pb-2 text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center relative ${
+                      className={`flex-1 pb-2 text-[10px] md:text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center relative whitespace-nowrap ${
                         retailSubTab === "customers"
-                          ? "border-red-610 border-red-600 text-red-600"
+                          ? "border-[#E60000] text-[#E60000]"
                           : "border-transparent text-slate-500 hover:text-slate-800"
                       }`}
                     >
@@ -3433,15 +5357,15 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </button>
                     <button
                       type="button"
-                      onClick={() => setRetailSubTab("ai-support")}
-                      className={`flex-1 pb-2 text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center relative ${
-                        retailSubTab === "ai-support"
-                          ? "border-red-610 border-red-600 text-red-600"
+                      onClick={() => setRetailSubTab("mitra")}
+                      className={`flex-1 pb-2 text-[10px] md:text-[11px] font-bold transition-all border-b-2 text-center py-2 cursor-pointer gap-1.5 flex items-center justify-center relative whitespace-nowrap ${
+                        retailSubTab === "mitra"
+                          ? "border-[#E60000] text-[#E60000]"
                           : "border-transparent text-slate-500 hover:text-slate-800"
                       }`}
                     >
-                      <LifeBuoy className="w-3.5 h-3.5" />
-                      AI Support
+                      <Smartphone className="w-3.5 h-3.5 text-[#E60000]" />
+                      Recharge Desk
                     </button>
                   </div>
 
@@ -3538,7 +5462,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                   )}
                                 </div>
                                 <div className="text-right shrink-0">
-                                  <div className="text-[11px] font-black text-slate-900">{item.available} {item.unit}</div>
+                                  <StockAvailabilityBadge count={item.available} unit={item.unit} className="text-[11px]" />
                                   {item.reserved > 0 && (
                                     <div className="text-[8px] text-amber-600 font-extrabold mt-0.5">{item.reserved} Reserved</div>
                                   )}
@@ -3569,7 +5493,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                           setIsTransmittingStock(true);
                           setTimeout(() => {
                             setIsTransmittingStock(false);
-                            showNotice("success", `Stock Ledger audited and dispatched to Team Leader TL-94453 successfully!`);
+                            showNotice("success", `Stock Ledger reported and dispatched to Team Leader TL-94453 successfully!`);
                           }, 1200);
                         }}
                         className="w-full bg-slate-900 hover:bg-slate-800 active:translate-y-[0.5px] text-white py-3 rounded-xl transition duration-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-75"
@@ -3577,12 +5501,12 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         {isTransmittingStock ? (
                           <>
                             <div className="w-3 h-3 border border-white/50 border-t-white rounded-full animate-spin"></div>
-                            <span>Dispatching Audit Report to TL...</span>
+                            <span>Dispatching Stock Report to TL...</span>
                           </>
                         ) : (
                           <>
                             <RefreshCw className="w-3.5 h-3.5" />
-                            <span>Transmit Stock Audit Report</span>
+                            <span>Transmit Stock Report</span>
                           </>
                         )}
                       </button>
@@ -3725,8 +5649,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                               return;
                             }
                             const isDth = newCustBookingType === "DTH STB";
-                            if (isDth && (!newCustIdField.trim() || !newCustCdsnField.trim() || !newCustVccField.trim())) {
-                              showNotice("error", "Customer ID, CDSN, and VC/VCC numbers are mandatory for DTH STB bookings.");
+                            if (isDth && newCustConnectionType === "Existing Connection" && !newCustIdField.trim()) {
+                              showNotice("error", "Customer ID is required for Existing Connection DTH STB bookings.");
                               return;
                             }
                             
@@ -3754,10 +5678,15 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                               bookingType: newCustBookingType,
                               address: newCustAddress.trim(),
                               date: new Date().toISOString().split("T")[0],
-                              // Additional info
-                              customerId: isDth ? newCustIdField.trim() : undefined,
-                              cdsn: isDth ? newCustCdsnField.trim() : undefined,
-                              vcc: isDth ? newCustVccField.trim() : undefined,
+                              // Airtel DTH Mitra parameters
+                              connectionType: isDth ? newCustConnectionType : undefined,
+                              customerId: isDth && newCustConnectionType === "Existing Connection" ? newCustIdField.trim() : undefined,
+                              packageName: isDth ? newCustPackageName : undefined,
+                              stbType: isDth ? newCustStbType : undefined,
+                              installationDate: isDth ? newCustInstallationDate : undefined,
+                              // Retain automatic CDSN and VC for validity checks stability
+                              cdsn: isDth ? (newCustCdsnField.trim() || `CDSN-${Math.floor(100000 + Math.random() * 900000)}`) : undefined,
+                              vcc: isDth ? (newCustVccField.trim() || `VC-${Math.floor(100000 + Math.random() * 900000)}`) : undefined,
                               // Payments
                               paymentAmount: newCustPaymentAmount.trim() || "0",
                               paymentStatus: newCustPaymentStatus,
@@ -3765,7 +5694,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             };
 
                             setBookedCustomers(prev => [newBooking, ...prev]);
-                            showNotice("success", `Customer ${newBooking.name} created successfully! ID is ${newBooking.id}`);
+                            showNotice("success", `Customer ${newBooking.name} registered successfully on Airtel DTH Mitra! ID is ${newBooking.id}`);
                             setNewCustName("");
                             setNewCustNumber("");
                             setNewCustAddress("");
@@ -3773,12 +5702,16 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             setNewCustCdsnField("");
                             setNewCustVccField("");
                             setNewCustPaymentAmount("");
+                            setNewCustConnectionType("New Connection");
+                            setNewCustPackageName("Value Sports Pack Lite (₹280/mo)");
+                            setNewCustStbType("HD Box");
+                            setNewCustInstallationDate(new Date().toISOString().split("T")[0]);
                             setShowBookingForm(false);
                           }}
                           className="bg-white border-2 border-red-100 p-4 rounded-3xl space-y-3 shadow-md animate-in slide-in-from-top-1.5 duration-105 text-slate-800"
                         >
                           <h4 className="text-xs font-black text-slate-900 border-b border-slate-100 pb-1 flex items-center gap-1 uppercase tracking-wider text-red-650 text-red-600">
-                            <Plus className="w-3.5 h-3.5 text-red-600" /> Use Form to Open Booking Node
+                             <Plus className="w-3.5 h-3.5 text-red-600" /> Airtel DTH Mitra Connection Registration
                           </h4>
                           
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3818,14 +5751,25 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                 onChange={(e) => setNewCustBookingType(e.target.value)}
                                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:ring-1 focus:ring-red-500 focus:bg-white transition text-slate-800 font-bold"
                               >
-                                <option value="WI-FI New Connection">WI-FI New Connection</option>
-                                <option value="DTH STB">DTH STB</option>
+                                <option value="DTH STB">Airtel DTH STB Connection</option>
+                                <option value="WI-FI New Connection">Airtel WI-FI New Connection</option>
                               </select>
                             </div>
 
                             {/* Address */}
                             <div>
-                              <label className="block text-[9px] font-black uppercase tracking-wider text-slate-500 mb-1">Address *</label>
+                              <div className="flex items-center justify-between mb-1">
+                                <label className="block text-[9px] font-black uppercase tracking-wider text-slate-500">Address *</label>
+                                <button
+                                  type="button"
+                                  onClick={() => performGeolocationLookup(setNewCustAddress)}
+                                  disabled={isLocating}
+                                  className="text-[9px] font-extrabold uppercase text-[#E40000] hover:text-red-750 flex items-center gap-1 cursor-pointer transition disabled:opacity-50"
+                                >
+                                  <MapPin className={`w-3 h-3 ${isLocating ? 'animate-bounce text-slate-500' : 'text-[#E40000]'}`} />
+                                  {isLocating ? "Locating..." : "Auto-Locate (GPS)"}
+                                </button>
+                              </div>
                               <input
                                 type="text"
                                 required
@@ -3837,44 +5781,96 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             </div>
                           </div>
 
-                          {/* DTH STB ADDITIONAL INPUTS: CUSTOMER ID, CDSN, VCC */}
+                          {/* DTH Mitra Parameters Section */}
                           {newCustBookingType === "DTH STB" && (
-                            <div className="bg-amber-50/55 border border-amber-250 p-3 rounded-2xl space-y-2.5 animate-in slide-in-from-top-1 duration-150">
-                              <span className="block text-[9px] font-extrabold uppercase text-amber-800 tracking-wider">
-                                Required DTH STB Customer codes
+                            <div className="bg-[#FFF4F4] border border-red-200 p-3.5 rounded-2xl space-y-3.5 animate-in slide-in-from-top-1.5 duration-150 text-left">
+                              <span className="block text-[9.5px] font-black uppercase text-[#E40000] tracking-wider flex items-center gap-1.5">
+                                <Tv className="w-3.5 h-3.5" /> Airtel DTH Connection Details (Mitra Clone)
                               </span>
-                              <div className="grid grid-cols-3 gap-2">
+                              
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                {/* Connection Type selection */}
                                 <div>
-                                  <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">Customer ID *</label>
+                                  <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">Connection Type *</label>
+                                  <div className="flex gap-2">
+                                    {["New Connection", "Existing Connection"].map((type) => (
+                                      <button
+                                        key={type}
+                                        type="button"
+                                        onClick={() => setNewCustConnectionType(type as any)}
+                                        className={`flex-1 py-1 px-2 rounded-lg text-[9px] font-black uppercase transition-all duration-150 text-center border ${
+                                          newCustConnectionType === type
+                                            ? "bg-[#E40000] text-white border-[#E40000] shadow-xs"
+                                            : "bg-white border-slate-200 text-slate-600 hover:bg-slate-100"
+                                        }`}
+                                      >
+                                        {type}
+                                      </button>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                {/* Customer ID (Conditional if Existing Connection) */}
+                                <div>
+                                  <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">
+                                    Customer ID {newCustConnectionType === "Existing Connection" ? "*" : "(Not Required)"}
+                                  </label>
                                   <input
                                     type="text"
-                                    required
+                                    disabled={newCustConnectionType === "New Connection"}
+                                    required={newCustConnectionType === "Existing Connection"}
                                     value={newCustIdField}
                                     onChange={(e) => setNewCustIdField(e.target.value)}
-                                    placeholder="e.g. DTH-1029"
-                                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-900 font-mono font-bold"
+                                    placeholder={newCustConnectionType === "Existing Connection" ? "e.g. DTH-102944" : "Only for existing connection"}
+                                    className={`w-full border rounded-xl px-2.5 py-1.5 text-xs outline-none font-bold font-mono transition-colors ${
+                                      newCustConnectionType === "New Connection"
+                                        ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed"
+                                        : "bg-white border-red-200 text-slate-900 focus:border-[#E40000]"
+                                    }`}
                                   />
                                 </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                {/* Package Selection */}
                                 <div>
-                                  <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">CDSN Number *</label>
-                                  <input
-                                    type="text"
-                                    required
-                                    value={newCustCdsnField}
-                                    onChange={(e) => setNewCustCdsnField(e.target.value)}
-                                    placeholder="e.g. CDSN-9812"
-                                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-900 font-mono font-bold"
-                                  />
+                                  <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">Package Name *</label>
+                                  <select
+                                    value={newCustPackageName}
+                                    onChange={(e) => setNewCustPackageName(e.target.value)}
+                                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-800 font-bold"
+                                  >
+                                    <option value="Value Sports Pack Lite (₹280/mo)">Value Sports Pack Lite (₹280/mo)</option>
+                                    <option value="Premium HD Quality Pack (₹399/mo)">Premium HD Quality Pack (₹399/mo)</option>
+                                    <option value="Xstream Play Android Ultimate (₹499/mo)">Xstream Ultimate Pack (₹499/mo)</option>
+                                    <option value="My Airtel Family Super Pack (₹350/mo)">Family Super Pack (₹350/mo)</option>
+                                    <option value="Airtel South Special Value Combo (₹220/mo)">South Value Combo (₹220/mo)</option>
+                                  </select>
                                 </div>
+
+                                {/* Set Top Box (STB) Selection */}
                                 <div>
-                                  <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">VC / VCC *</label>
+                                  <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">Set Top Box Type *</label>
+                                  <select
+                                    value={newCustStbType}
+                                    onChange={(e) => setNewCustStbType(e.target.value)}
+                                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-800 font-bold"
+                                  >
+                                    <option value="HD Box">Airtel High Definition (HD)</option>
+                                    <option value="Airtel Xstream Play Android Box">Airtel Xstream Android</option>
+                                    <option value="Standard SD Box">Standard Definition (SD)</option>
+                                  </select>
+                                </div>
+
+                                {/* Installation Date */}
+                                <div>
+                                  <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">Installation Date *</label>
                                   <input
-                                    type="text"
+                                    type="date"
                                     required
-                                    value={newCustVccField}
-                                    onChange={(e) => setNewCustVccField(e.target.value)}
-                                    placeholder="e.g. VC-88019"
-                                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-900 font-mono font-bold"
+                                    value={newCustInstallationDate}
+                                    onChange={(e) => setNewCustInstallationDate(e.target.value)}
+                                    className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1 text-xs outline-none text-[#E40000] font-bold font-mono"
                                   />
                                 </div>
                               </div>
@@ -4208,24 +6204,46 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                     </h4>
                                     <p className="text-[10px] text-slate-500 font-bold font-mono mt-0.5">{cust.number}</p>
                                     
-                                    <span className="inline-block bg-slate-105 bg-slate-100 text-slate-650 text-[8.5px] px-1.5 py-0.5 rounded font-extrabold mt-1.5 uppercase tracking-wide">
-                                      {cust.bookingType}
-                                    </span>
+                                    <div className="flex gap-1.5 flex-wrap mt-1.5 font-sans">
+                                      <span className="inline-block bg-slate-100 text-slate-700 text-[8.5px] px-2 py-0.5 rounded-lg border border-slate-200 font-extrabold uppercase tracking-wide shrink-0">
+                                        {cust.bookingType}
+                                      </span>
+                                      
+
+                                      
+                                      {(() => {
+                                        const matchingShop = shops.find((s: any) => s.id === (cust.retailerId || "RET-94452"));
+                                        const retailerMobile = matchingShop ? matchingShop.mobile : "+91 9842183904";
+                                        return (
+                                          <span className="inline-block bg-slate-100 text-slate-700 text-[8px] px-1.5 py-0.5 rounded font-bold uppercase font-mono shrink-0 border border-slate-200">
+                                            {retailerMobile}
+                                          </span>
+                                        );
+                                      })()}
+                                    </div>
 
                                     {/* DTH Specific code logs display */}
-                                    {cust.bookingType === "DTH STB" && cust.customerId && (
-                                      <div className="mt-1.5 bg-amber-50/40 border border-amber-200/40 p-1.5 rounded-xl text-[9px] text-slate-705 leading-relaxed font-mono space-y-0.5">
-                                        <div className="flex justify-between">
-                                          <span>Customer ID:</span>
-                                          <strong className="text-amber-800">{cust.customerId}</strong>
-                                        </div>
-                                        <div className="flex justify-between">
-                                          <span>CDSN Box:</span>
-                                          <strong>{cust.cdsn}</strong>
-                                        </div>
-                                        <div className="flex justify-between">
-                                          <span>VC Card:</span>
-                                          <strong>{cust.vcc}</strong>
+                                    {cust.bookingType === "DTH STB" && (
+                                      <div className="space-y-2 mt-2 font-sans">
+                                        <div className="bg-[#FFF4F4] border border-red-100 p-2.5 rounded-xl text-[9px] text-slate-700 leading-relaxed font-semibold space-y-1">
+                                          <div className="flex justify-between border-b border-rose-100/50 pb-0.5">
+                                            <span>Connection Type:</span>
+                                            <strong className="text-red-700 uppercase tracking-widest text-[8.5px]">{cust.connectionType || "New Connection"}</strong>
+                                          </div>
+                                          {cust.customerId && (
+                                            <div className="flex justify-between">
+                                              <span>Customer ID:</span>
+                                              <strong className="text-amber-800 font-mono text-[10px]">{cust.customerId}</strong>
+                                            </div>
+                                          )}
+                                          <div className="flex justify-between">
+                                            <span>Package Name:</span>
+                                            <strong className="text-slate-900">{cust.packageName || "Value Sports Pack Lite (₹280/mo)"}</strong>
+                                          </div>
+                                          <div className="flex justify-between">
+                                            <span>Box Type:</span>
+                                            <strong className="text-slate-900">{cust.stbType || "HD Box"}</strong>
+                                          </div>
                                         </div>
                                       </div>
                                     )}
@@ -4254,6 +6272,12 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                         setEditCustPaymentAmount(cust.paymentAmount || "");
                                         setEditCustPaymentStatus(cust.paymentStatus || "Paid");
                                         setEditCustPaymentMethod(cust.paymentMethod || "UPI");
+                                        
+                                        // Airtel DTH Mitra fields
+                                        setEditCustConnectionType(cust.connectionType || "New Connection");
+                                        setEditCustPackageName(cust.packageName || "Value Sports Pack Lite (₹280/mo)");
+                                        setEditCustStbType(cust.stbType || "HD Box");
+                                        setEditCustInstallationDate(cust.installationDate || cust.date || "");
                                       }}
                                       className="text-amber-600 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 p-1 px-2.5 rounded-lg cursor-pointer flex items-center gap-1 uppercase text-[8px] font-black transition"
                                     >
@@ -4285,30 +6309,1325 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     </div>
                   )}
 
-                  {retailSubTab === "ai-support" && (
-                    <AISupportAppPanel
-                      supportTickets={supportTickets}
-                      setSupportTickets={setSupportTickets}
-                      supportIssue={supportIssue}
-                      setSupportIssue={setSupportIssue}
-                      supportCategory={supportCategory}
-                      setSupportCategory={setSupportCategory}
-                      supportUrgency={supportUrgency}
-                      setSupportUrgency={setSupportUrgency}
-                      isAnalyzingSupport={isAnalyzingSupport}
-                      supportDraftResult={supportDraftResult}
-                      setSupportDraftResult={setSupportDraftResult}
-                      handleGenerateAISupportDraft={handleGenerateAISupportDraft}
-                      handleCreateSupportTicket={handleCreateSupportTicket}
-                      showNotice={showNotice}
-                    />
-                  )}
+                  {retailSubTab === "mitra" && (
+                    <div className="space-y-4" id="retail-mitra-tab-content">
+                      {/* Brand Title Banner */}
+                      <div className="bg-slate-50 border border-slate-150 rounded-2xl p-4.5 mb-4 text-left shadow-2xs">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-2xl bg-red-50 text-[#E60000] flex items-center justify-center shrink-0">
+                            <Smartphone className="w-5 h-5 text-[#E60000] animate-pulse" />
+                          </div>
+                          <div>
+                            <h3 className="text-[13px] sm:text-base font-black uppercase text-slate-900 tracking-wider">
+                              Recharge & Customer Information
+                            </h3>
+                            <p className="text-[10px] text-slate-505 font-semibold block mt-0.5">
+                              Search by registered mobile, Account ID, STB ID or VC ID to manage, upgrade and extend subscriber validity lines dynamically.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Grid Container for Side-by-Side View */}
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        {/* Left Column: Desk Forms & Search Index */}
+                        <div className="lg:col-span-7 space-y-4">
+
+                      {/* SEARCH SELECTION FORM (Full responsive, no zoom, dark text on white) */}
+                      <div className="bg-white border border-[#DDDDDD] rounded-2xl p-4.5 shadow-sm text-left">
+                        <span className="text-[10.5px] font-black uppercase tracking-widest text-[#E60000] block mb-3">
+                          1️⃣ Select Search Parameter Index
+                        </span>
+                        
+                        {/* Tab Pillars - search options */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                          {(["Mobile no.", "Account ID", "STB ID", "VC ID"] as const).map((tab) => (
+                            <button
+                              key={tab}
+                              type="button"
+                              onClick={() => {
+                                setMitraSearchTab(tab);
+                                setRechargeDisplayResult(null);
+                              }}
+                              className={`py-2 px-3 rounded-xl font-bold text-[11px] uppercase tracking-wider border-2 text-center transition-all cursor-pointer ${
+                                mitraSearchTab === tab
+                                  ? "bg-[#E60000] border-[#E60000] text-white shadow-xs"
+                                  : "bg-slate-50 border-slate-205 text-slate-600 hover:bg-slate-100"
+                              }`}
+                            >
+                              {tab}
+                            </button>
+                          ))}
+                        </div>
+
+                        {/* Search Input and Execution */}
+                        <form onSubmit={handleSearchAccount} className="space-y-4">
+                          <div className="relative">
+                            <label className="absolute -top-2 left-3 bg-white px-2 text-[9px] font-black text-[#E60000] tracking-widest uppercase">
+                              Search Value ({mitraSearchTab})
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={mitraSearchValue}
+                              onChange={(e) => setMitraSearchValue(e.target.value)}
+                              placeholder={
+                                mitraSearchTab === "Mobile no." ? "e.g., 9445831920" :
+                                mitraSearchTab === "Account ID" ? "e.g., CUST-002 or DTH-98440" :
+                                mitraSearchTab === "STB ID" ? "e.g., CDSN-984401" : "e.g., VC-880291"
+                              }
+                              className="w-full text-base sm:text-sm text-slate-800 font-extrabold bg-slate-50 border-2 border-slate-205 rounded-xl p-3.5 focus:border-[#E60000] focus:ring-1 focus:ring-[#E60000] focus:bg-white outline-none tracking-wide text-left"
+                              id="mitra-search-input"
+                            />
+                            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                              <Search className="w-5 h-5 opacity-40" />
+                            </span>
+                          </div>
+
+                          <button
+                            type="submit"
+                            disabled={isRechargeSearching}
+                            className="w-full py-3.5 text-white bg-[#E60000] hover:bg-red-750 font-black border border-[#E60000] rounded-xl text-[11.5px] uppercase tracking-widest cursor-pointer shadow-sm transition-all active:scale-[0.99] disabled:bg-slate-400 disabled:border-slate-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                            id="btn-mitra-search-submit"
+                          >
+                            {isRechargeSearching ? (
+                              <>
+                                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0"></span>
+                                <span>Verifying Core Register...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Search className="w-4 h-4 shrink-0" />
+                                <span>Search & Fetch Account</span>
+                              </>
+                            )}
+                          </button>
+                        </form>
+                      </div>
+
+                      {/* LOADING SPINNER FOR VERIFICATION */}
+                      {isRechargeSearching && (
+                        <div className="bg-white border border-[#DDDDDD] rounded-2xl p-10 text-center shadow-xs flex flex-col items-center justify-center gap-3">
+                          <span className="w-9 h-9 border-4 border-slate-200 border-t-[#E60000] rounded-full animate-spin"></span>
+                          <div>
+                            <p className="text-[11px] font-black uppercase text-slate-800 tracking-wider">Accessing Central Airtel Nodes</p>
+                            <p className="text-[9.5px] text-slate-400 font-bold block mt-1">Acquiring CDSN matrix synchronization strength index...</p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* DETAILED RESULTS DASHBOARD (Dark text on white background) */}
+                      {rechargeDisplayResult && !isRechargeSearching && (
+                        <div className="space-y-4 animate-in fade-in duration-200" id="recharge-results-panel">
+                          
+                          {/* Profile Metadata Info Card */}
+                          <div className="bg-white border border-[#DDDDDD] rounded-2xl p-4.5 shadow-sm text-left">
+                            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                              <span className="text-[10px] font-black uppercase tracking-widest text-[#E60000] flex items-center gap-1 font-extrabold">
+                                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Verified Central Match
+                              </span>
+                              <span className="text-[9px] font-extrabold text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
+                                {rechargeDisplayResult.isDemo ? "Simulated Demo Node" : "Live Local Database Match"}
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div className="space-y-3">
+                                <div>
+                                  <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">Subscriber Name</label>
+                                  <span className="text-[13px] font-black text-slate-850 block leading-tight">{rechargeDisplayResult.name}</span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">Registered Mobile</label>
+                                    <span className="text-[11.5px] font-extrabold text-slate-700 block">{rechargeDisplayResult.number}</span>
+                                  </div>
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">Account ID</label>
+                                    <span className="text-[11.5px] font-mono font-bold text-slate-800 block">{rechargeDisplayResult.customerId}</span>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">VC ID</label>
+                                    <span className="text-[11.5px] font-mono font-bold text-slate-800 block">{rechargeDisplayResult.vc}</span>
+                                  </div>
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">STB ID (CDSN)</label>
+                                    <span className="text-[11.5px] font-mono font-bold text-slate-800 block">{rechargeDisplayResult.cdsn}</span>
+                                  </div>
+                                </div>
+                                <div>
+                                  <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">STB Box Type</label>
+                                  <span className="text-[12px] font-black text-[#E60000] block">{rechargeDisplayResult.stbType}</span>
+                                </div>
+                              </div>
+
+                              <div className="space-y-3 border-t md:border-t-0 md:border-l md:pl-4 border-slate-100 pt-3 md:pt-0">
+                                <div className="grid grid-cols-2 gap-2">
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">CDSN Sync Status</label>
+                                    <span className="inline-flex text-[8.5px] font-extrabold bg-emerald-50 border border-emerald-250 text-emerald-750 px-1.5 py-0.5 rounded-md uppercase">
+                                      ACTIVE / VERIFIED
+                                    </span>
+                                  </div>
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider block">RF Channel Strength</label>
+                                    <span className="text-[11.5px] font-black text-emerald-600 block">{rechargeDisplayResult.signalStrength}</span>
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider">Dynamic Expiry & Expiration</label>
+                                  <span className="text-[12.5px] font-black text-red-650 block">Package Expiry: 28-Oct-2027</span>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-2 pt-1 font-sans">
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider">Installation Date</label>
+                                    <span className="text-[11.5px] font-bold text-slate-500 block">2026-05-29</span>
+                                  </div>
+                                  <div>
+                                    <label className="text-[8.5px] uppercase font-black text-slate-400 tracking-wider">Active Wallet Balance</label>
+                                    <span className="text-[11.5px] font-black text-emerald-600 block">{rechargeDisplayResult.balance}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* RECHARGE PAYMENT INPUT FORM */}
+                          <div className="bg-white border border-[#DDDDDD] rounded-2xl p-4.5 shadow-sm text-left font-sans">
+                            <span className="text-[10.5px] font-black uppercase tracking-widest text-[#E60000] block mb-3">
+                              2️⃣ Perform Account Recharge
+                            </span>
+
+                            <form onSubmit={handlePerformRecharge} className="space-y-4">
+                              {/* Quick Amounts Toggles */}
+                              <div>
+                                <label className="text-[10px] uppercase font-black text-slate-500 tracking-wide block mb-1.5 font-bold">Select recharge values (₹)</label>
+                                <div className="grid grid-cols-4 gap-2">
+                                  {["280", "350", "399", "490"].map((val) => (
+                                    <button
+                                      key={val}
+                                      type="button"
+                                      onClick={() => setRechargePayAmount(val)}
+                                      className={`py-2 px-1 rounded-xl text-xs font-black transition border cursor-pointer ${
+                                        rechargePayAmount === val
+                                          ? "bg-red-50 border-[#E60000] text-[#E60000] ring-1 ring-[#E60000]"
+                                          : "bg-slate-50 border-slate-205 text-slate-700 hover:bg-slate-100"
+                                      }`}
+                                    >
+                                      ₹{val}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              {/* Custom input amount */}
+                              <div className="relative">
+                                <label className="absolute -top-2 left-3 bg-white px-2 text-[9px] font-black text-[#E60000] tracking-widest uppercase animate-pulse">
+                                  Custom Amount (₹)
+                                </label>
+                                <input
+                                  type="number"
+                                  required
+                                  value={rechargePayAmount}
+                                  onChange={(e) => setRechargePayAmount(e.target.value)}
+                                  placeholder="Enter custom recharge amount in INR"
+                                  className="w-full text-base sm:text-sm text-slate-805 font-extrabold bg-slate-50 border-2 border-slate-200 rounded-xl p-3.5 focus:border-[#E60000] focus:ring-1 focus:ring-[#E60000] focus:bg-white outline-none tracking-wide text-left"
+                                  id="recharge-custom-amount-input"
+                                />
+                              </div>
+
+                              {/* Payment Gateway method */}
+                              <div>
+                                <label className="text-[10px] uppercase font-black text-slate-500 tracking-wide block mb-1.5 font-bold">Select payment source</label>
+                                <div className="grid grid-cols-3 gap-2">
+                                  {(["Wallet", "UPI", "Cash"] as const).map((method) => (
+                                    <button
+                                      key={method}
+                                      type="button"
+                                      onClick={() => setRechargePayMethod(method)}
+                                      className={`py-2 px-1 rounded-xl text-[11px] font-black uppercase transition border cursor-pointer ${
+                                        rechargePayMethod === method
+                                          ? "bg-red-50 border-[#E60000] text-[#E60000] ring-1 ring-[#E60000]"
+                                          : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                                      }`}
+                                    >
+                                      {method === "Wallet" ? "LAPU Wallet" : method}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <button
+                                type="submit"
+                                disabled={isProcessingRecharge}
+                                className="w-full py-3.5 text-white bg-[#E60000] hover:bg-red-750 font-black border border-[#E60000] rounded-xl text-[11.5px] uppercase tracking-widest cursor-pointer shadow-sm transition-all active:scale-[0.99] disabled:bg-slate-400 disabled:border-slate-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                id="btn-recharge-submit"
+                              >
+                                {isProcessingRecharge ? (
+                                  <>
+                                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0"></span>
+                                    <span>Processing Payment Gateway...</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <span>Confirm ₹{rechargePayAmount || "0"} Recharge Payment</span>
+                                    <ArrowRight className="w-4 h-4 shrink-0" />
+                                  </>
+                                )}
+                              </button>
+                            </form>
+                          </div>
+                        </div>
+                      )}
+
+                    </div> {/* Closes Left Column (lg:col-span-7) unconditionally */}
+
+                    {/* Right Column: Dynamic Mitra Simulator Mockup Smartphone Screen */}
+                      <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-4 w-full animate-in fade-in slide-in-from-right-1 tracking-tight">
+                        <span className="text-[10px] font-black uppercase text-slate-450 tracking-widest mb-1.5 block text-center">
+                          📱 Interactive Smartphone Mitra App
+                        </span>
+                        
+                        {/* SMARTPHONE WRAPPER */}
+                        <div id="mitra-simulation-device" className="relative mx-auto w-full max-w-[350px] h-[670px] bg-slate-950 rounded-[48px] border-[10px] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.25)] overflow-hidden flex flex-col font-sans select-none ring-4 ring-slate-800/10">
+                          {/* Speaker Notch */}
+                          <div className="absolute top-0 left-1/2 -translate-x-1/2 h-5 w-32 bg-slate-800 rounded-b-xl z-30 flex items-center justify-center gap-1.5">
+                            <span className="h-1 w-8 bg-slate-900 rounded-full"></span>
+                            <span className="h-1.5 w-1.5 bg-slate-900 rounded-full"></span>
+                          </div>
+
+                          {/* Status Bar */}
+                          <div className="h-7 pt-1 px-4 bg-slate-100 text-slate-800 z-20 flex justify-between items-center text-[10px] font-black shrink-0 border-b border-slate-200">
+                            <span>15:21</span>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[7px] bg-[#E40000] text-white px-1 py-[1px] rounded font-black tracking-widest leading-none">Mitra</span>
+                              <Wifi className="w-3.5 h-3.5 text-slate-700 shrink-0" />
+                              <span className="text-[9.5px] font-black text-slate-750">{batteryLevel}%</span>
+                              <div className="w-5.5 h-3 border border-slate-700 rounded-xs p-[1px] flex items-center relative">
+                                <div 
+                                  className={`h-full ${batteryLevel < 20 ? 'bg-red-500' : 'bg-slate-700'} rounded-2xs transition-all`}
+                                  style={{ width: `${Math.max(10, Math.min(100, batteryLevel))}%` }}
+                                ></div>
+                                {isCharging && (
+                                  <span className="absolute -top-1.5 -right-1 text-[7.5px] text-emerald-600 font-extrabold font-sans">⚡</span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                        {/* Screen Area */}
+                        <div className="flex-1 bg-white relative flex flex-col overflow-hidden text-slate-800">
+                          {/* Inner Screen Header */}
+                          {(() => {
+                            const screen = getActiveMitraScreen();
+                            if (screen === "HOME") {
+                              return (
+                                <div className="bg-[#E40000] text-white px-4 py-3 shrink-0 flex items-center justify-between shadow-md">
+                                  <div className="flex items-center gap-2">
+                                    <Menu className="w-4 h-4 cursor-pointer text-white" />
+                                    <span className="font-extrabold text-xs uppercase tracking-widest">Airtel Mitra App</span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <span className="relative flex h-2 w-2">
+                                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                    </span>
+                                    <span className="text-[8.5px] font-mono font-extrabold uppercase">Live Node</span>
+                                  </div>
+                                </div>
+                              );
+                            }
+
+                            // Dynamic screen names
+                            const titleMap: Record<string, string> = {
+                              "RECHARGE_FORM": "Recharge & Account Info",
+                              "CUSTOMER_RECHARGE_INFO": "Subscriber Portfolio",
+                              "ACQUISITION_FORM": "DTH Acquisition Mitra",
+                              "HEAVY_REFRESH": "Heavy OTA Decrypter",
+                              "SELL_WIFI": "Sell Wi-Fi Fiber",
+                              "SERVICE_REQUEST": "File Repair Request",
+                              "SR_HISTORY": "SR Incident Log"
+                            };
+
+                            return (
+                              <div className="bg-white text-slate-900 border-b border-slate-100 px-3 py-2.5 shrink-0 flex items-center justify-between shadow-xs">
+                                <button
+                                  type="button"
+                                  onClick={popMitraScreen}
+                                  className="p-1 -ml-1 text-slate-600 hover:text-slate-900 cursor-pointer text-[10px] font-bold flex items-center gap-0.5"
+                                >
+                                  <ChevronLeft className="w-4 h-4 stroke-[3]" />
+                                  <span>Back</span>
+                                </button>
+                                <span className="font-black text-xs text-slate-850 uppercase tracking-tight">{titleMap[screen] || "Mitra Service"}</span>
+                                <div className="w-5 h-5 rounded-full bg-[#FFF0F0] text-red-600 flex items-center justify-center font-bold text-[8px]">
+                                  A
+                                </div>
+                              </div>
+                            );
+                          })()}
+
+                          {/* Inner Screen Body Content container */}
+                          <div className="flex-1 overflow-y-auto bg-slate-50 relative flex flex-col">
+                            {/* SCREEN: HOME */}
+                            {getActiveMitraScreen() === "HOME" && (
+                              <div className="p-3.5 space-y-4">
+                                {/* Balance banner */}
+                                <div className="bg-gradient-to-r from-[#E40000] to-rose-700 text-white p-3.5 rounded-2.5xl shadow-sm text-left relative overflow-hidden">
+                                  <div className="absolute top-1 right-1 opacity-10">
+                                    <svg className="w-16 h-16 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                      <circle cx="50" cy="50" r="40" />
+                                    </svg>
+                                  </div>
+                                  <span className="text-[8.5px] font-mono tracking-widest opacity-80 uppercase font-black block">Airtel Mitra LAPU Wallet</span>
+                                  <h3 className="text-xl font-black font-sans leading-tight mt-1">₹12,850.50</h3>
+                                  <div className="flex justify-between items-center mt-2 pt-2 border-t border-white/20 text-[8.5px] font-mono">
+                                    <span>CIRCLE: HOSUR AREA</span>
+                                    <span className="bg-white/25 px-1.5 py-0.5 rounded uppercase font-black">Active RETAILER</span>
+                                  </div>
+                                </div>
+
+                                {/* Main Tools Grid (Screenshot 2 list options) */}
+                                <div className="space-y-2">
+                                  <span className="text-[9.5px] font-black uppercase text-slate-400 tracking-wider text-left block">Core Retail Operations</span>
+
+                                  {/* Recharge & Customer Information */}
+                                  <div 
+                                    onClick={() => pushMitraScreen("RECHARGE_FORM")}
+                                    className="p-3 bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between cursor-pointer transition shadow-xs group"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                                        <RefreshCw className="w-5 h-5 text-orange-600 duration-500 transition-all" />
+                                      </div>
+                                      <div className="text-left">
+                                        <h4 className="text-[11.5px] font-black text-slate-800 leading-tight">Recharge & Customer Info</h4>
+                                        <p className="text-[9px] text-slate-400 mt-0.5 font-semibold">Inquire validities and topup subscriber wallets</p>
+                                      </div>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                  </div>
+
+                                  {/* DTH Acquisition */}
+                                  <div 
+                                    onClick={() => pushMitraScreen("ACQUISITION_FORM")}
+                                    className="p-3 bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between cursor-pointer transition shadow-xs group"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-9 h-9 rounded-xl bg-red-50 text-[#E40000] flex items-center justify-center shrink-0">
+                                        <Tv className="w-5 h-5 text-red-650" />
+                                      </div>
+                                      <div className="text-left">
+                                        <h4 className="text-[11.5px] font-black text-slate-800 leading-tight">DTH Acquisition Mitra</h4>
+                                        <p className="text-[9px] text-slate-400 mt-0.5 font-semibold">Provision new STB hardware connections</p>
+                                      </div>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                  </div>
+
+                                  {/* Heavy Refresh */}
+                                  <div 
+                                    onClick={() => pushMitraScreen("HEAVY_REFRESH")}
+                                    className="p-3 bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between cursor-pointer transition shadow-xs group"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 animate-pulse">
+                                        <RefreshCw className="w-4 h-4 text-blue-600" />
+                                      </div>
+                                      <div className="text-left">
+                                        <h4 className="text-[11.5px] font-black text-slate-800 leading-tight">Heavy Refresh (E16 Reset)</h4>
+                                        <p className="text-[9px] text-slate-400 mt-0.5 font-semibold">Dislodge pairing & authorization code locks</p>
+                                      </div>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                  </div>
+
+                                  {/* Sell Wifi */}
+                                  <div 
+                                    onClick={() => pushMitraScreen("SELL_WIFI")}
+                                    className="p-3 bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between cursor-pointer transition shadow-xs group"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                                        <Wifi className="w-4 h-4 text-purple-600" />
+                                      </div>
+                                      <div className="text-left">
+                                        <h4 className="text-[11.5px] font-black text-slate-800 leading-tight">Sell Wi-Fi Fiber Leads</h4>
+                                        <p className="text-[9px] text-slate-400 mt-0.5 font-semibold">Log broadband high-speed fiber prospects</p>
+                                      </div>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                  </div>
+
+                                  {/* Service Request */}
+                                  <div 
+                                    onClick={() => pushMitraScreen("SERVICE_REQUEST")}
+                                    className="p-3 bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between cursor-pointer transition shadow-xs group"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                        <ShieldAlert className="w-4 h-4 text-amber-600" />
+                                      </div>
+                                      <div className="text-left">
+                                        <h4 className="text-[11.5px] font-black text-slate-800 leading-tight">File Repair Request</h4>
+                                        <p className="text-[9px] text-slate-400 mt-0.5 font-semibold">File field technicians support incidents</p>
+                                      </div>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                  </div>
+
+                                  {/* SR History */}
+                                  <div 
+                                    onClick={() => pushMitraScreen("SR_HISTORY")}
+                                    className="p-3 bg-white hover:bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between cursor-pointer transition shadow-xs group"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                                        <History className="w-4 h-4 text-teal-600" />
+                                      </div>
+                                      <div className="text-left">
+                                        <h4 className="text-[11.5px] font-black text-slate-800 leading-tight">SR Incident Logs ({mitraServiceRequests.length})</h4>
+                                        <p className="text-[9px] text-teal-700 mt-0.5 font-semibold">Review status of submitted repair tickets</p>
+                                      </div>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* SCREEN: RECHARGE_FORM (Image 1 replica) */}
+                            {getActiveMitraScreen() === "RECHARGE_FORM" && (
+                              <div className="p-4 space-y-4 text-left flex-1 flex flex-col justify-between">
+                                <div className="space-y-4">
+                                  {/* Airtel Mitra DTH LAPU balance (matches image 1) */}
+                                  <div className="bg-[#FFF0F0] border border-red-100/80 rounded-xl p-3 flex justify-between items-center shadow-xs">
+                                    <div className="text-left">
+                                      <span className="text-[8.5px] font-extrabold text-slate-450 uppercase block">DTH LAPU Balance</span>
+                                      <span className="text-xs font-black text-slate-900 leading-none block mt-1">₹12,850.50</span>
+                                    </div>
+                                    <button 
+                                      type="button" 
+                                      onClick={() => showNotice("info", "DTH LAPU wallet limits automatically assigned under circle manager TL-94453.")}
+                                      className="text-xs font-bold font-sans text-[#E40000] border-0 outline-0 hover:underline bg-transparent cursor-pointer"
+                                    >
+                                      View
+                                    </button>
+                                  </div>
+
+                                  {/* 4 Tabs/Pills scroll container */}
+                                  <div className="flex items-center gap-1 overflow-x-auto pb-1.5 scrollbar-thin">
+                                    {(["Mobile no.", "Account ID", "STB ID", "VC ID"] as const).map(tab => {
+                                      const isSel = mitraSearchTab === tab;
+                                      return (
+                                        <button
+                                          key={tab}
+                                          type="button"
+                                          onClick={() => {
+                                            setMitraSearchTab(tab);
+                                            setMitraSearchValue("");
+                                          }}
+                                          className={`px-3 py-1.5 rounded-full text-[9px] font-extrabold tracking-tight transition whitespace-nowrap border cursor-pointer ${
+                                            isSel 
+                                              ? "bg-[#FFF0F0] border-[#E40000] text-[#E40000]" 
+                                              : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
+                                          }`}
+                                        >
+                                          {tab}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+
+                                  {/* Input Field box with overlapping label */}
+                                  <div className="space-y-1 relative pt-2">
+                                    <label className="absolute top-0 left-3 px-1.5 bg-white text-[9px] font-extrabold text-[#E40000] z-10 font-sans">
+                                      {mitraSearchTab === "Mobile no." && "Mobile Number *"}
+                                      {mitraSearchTab === "Account ID" && "Account ID / Customer ID *"}
+                                      {mitraSearchTab === "STB ID" && "STB / CDSN Code *"}
+                                      {mitraSearchTab === "VC ID" && "Viewing Card (VC) Serial *"}
+                                    </label>
+                                    
+                                    <input 
+                                      type="text"
+                                      value={mitraSearchValue}
+                                      onChange={(e) => setMitraSearchValue(e.target.value)}
+                                      placeholder={
+                                        mitraSearchTab === "Mobile no." ? "e.g. 9845102934" :
+                                        mitraSearchTab === "Account ID" ? "e.g. 102944321" :
+                                        mitraSearchTab === "STB ID" ? "e.g. CDSN-984401" : "e.g. VC-880291"
+                                      }
+                                      className="w-full bg-white border border-[#E40000] rounded-xl px-3 py-3 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#E40000] focus:border-[#E40000] text-slate-900 font-sans"
+                                    />
+                                    <span className="text-[8px] text-slate-400 font-bold block pl-1">Input is required. Handshakes match local subscribers data.</span>
+                                  </div>
+
+                                  {/* Pre-fill suggestion badge stack */}
+                                  <div className="bg-slate-100/60 p-3 rounded-2xl border border-slate-200/50 space-y-2 mt-4">
+                                    <span className="text-[8px] font-black uppercase text-slate-450 tracking-wider block">Autofill Demo Registries (Click to test):</span>
+                                    <div className="flex flex-col gap-1.5">
+                                      {bookedCustomers.filter(c => c.bookingType === "DTH STB").map(c => (
+                                        <div 
+                                          key={c.id} 
+                                          onClick={() => {
+                                            setMitraSearchValue(
+                                              mitraSearchTab === "Mobile no." ? c.number.replace("+91 ", "") :
+                                              mitraSearchTab === "Account ID" ? (c.customerId || "102944321") :
+                                              mitraSearchTab === "STB ID" ? (c.cdsn || "CDSN-984401") : (c.vcc || "VC-880291")
+                                            );
+                                          }}
+                                          className="text-left text-[9px] bg-white border border-slate-250 p-1.5 rounded-lg hover:border-red-500 cursor-pointer flex justify-between items-center transition"
+                                        >
+                                          <div>
+                                            <strong className="font-bold text-slate-855 text-slate-900 block">{c.name}</strong>
+                                            <span className="text-[7.5px] text-slate-400 block font-mono">
+                                              Mob: {c.number} • CustID: {c.customerId || "DTH-9844"}
+                                            </span>
+                                          </div>
+                                          <span className="text-[7px] font-black uppercase tracking-wider text-[#E40000] shrink-0 bg-[#FFF5F5] px-1 rounded">Select</span>
+                                        </div>
+                                      ))}
+                                      {bookedCustomers.filter(c => c.bookingType === "DTH STB").length === 0 && (
+                                        <p className="text-[8.5px] text-slate-400">No active DTH Bookings available. Add booking first!</p>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (!mitraSearchValue.trim()) {
+                                      showNotice("error", "Please write or select a query code first!");
+                                      return;
+                                    }
+                                    // Search in booked customers
+                                    const val = mitraSearchValue.trim().toLowerCase();
+                                    const match = bookedCustomers.find(c => {
+                                      if (c.bookingType !== "DTH STB") return false;
+                                      
+                                      const phoneNo = c.number.replace("+91 ", "").toLowerCase();
+                                      const custId = (c.customerId || "").toLowerCase();
+                                      const cdsnId = (c.cdsn || "").toLowerCase();
+                                      const vccId = (c.vcc || "").toLowerCase();
+
+                                      if (mitraSearchTab === "Mobile no.") return phoneNo.includes(val) || val.includes(phoneNo);
+                                      if (mitraSearchTab === "Account ID") return custId.includes(val) || val.includes(custId);
+                                      if (mitraSearchTab === "STB ID") return cdsnId.includes(val) || val.includes(cdsnId);
+                                      if (mitraSearchTab === "VC ID") return vccId.includes(val) || val.includes(vccId);
+                                      return false;
+                                    });
+
+                                    if (match) {
+                                      setMitraQueryResult(match);
+                                      pushMitraScreen("CUSTOMER_RECHARGE_INFO");
+                                      showNotice("success", `Matching subscriber query portfolio verified for ${match.name}!`);
+                                    } else {
+                                      showNotice("error", `No active DTH Mitra connection found matching code: "${mitraSearchValue}". Check prefilled values!`);
+                                    }
+                                  }}
+                                  className="w-full py-3.5 bg-[#E40000] hover:bg-red-700 text-white font-extrabold text-[11px] uppercase tracking-wider rounded-xl cursor-pointer transition shadow-lg shrink-0 text-center border-0"
+                                >
+                                  Submit
+                                </button>
+                              </div>
+                            )}
+
+                            {/* SCREEN: CUSTOMER_RECHARGE_INFO */}
+                            {getActiveMitraScreen() === "CUSTOMER_RECHARGE_INFO" && mitraQueryResult && (
+                              <div className="p-4 space-y-4 text-left">
+                                {/* Subscriber Info Card Block */}
+                                <div className="bg-slate-900 text-white p-3.5 rounded-2.5xl space-y-2 relative overflow-hidden shadow-md">
+                                  <div className="flex justify-between items-start">
+                                    <div className="space-y-0.5">
+                                      <span className="text-[8px] tracking-wider text-slate-400 font-mono uppercase font-black block">Subscriber Details</span>
+                                      <h4 className="text-sm font-black text-white">{mitraQueryResult.name}</h4>
+                                      <span className="text-[10px] text-amber-400 block font-mono font-bold leading-tight">{mitraQueryResult.number}</span>
+                                    </div>
+                                    <span className="bg-emerald-500 text-slate-900 font-black px-1.5 py-0.5 rounded text-[7px] font-mono shrink-0 uppercase">
+                                      ACTIVE ACCOUNT
+                                    </span>
+                                  </div>
+
+                                  <div className="border-t border-slate-800/80 pt-2 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[8.5px] font-mono font-medium text-slate-350">
+                                    <div>
+                                      <span className="text-slate-450 block text-[7.5px] uppercase">Account ID:</span>
+                                      <span className="text-white font-black">{mitraQueryResult.customerId || "102944321"}</span>
+                                    </div>
+                                    <div>
+                                      <span className="text-slate-450 block text-[7.5px] uppercase">VC Card No:</span>
+                                      <span className="text-white font-black">{mitraQueryResult.vcc || "VC-880291"}</span>
+                                    </div>
+                                    <div className="col-span-2">
+                                      <span className="text-slate-450 block text-[7.5px] uppercase">Active Plan:</span>
+                                      <span className="text-amber-400 font-black text-[9px] block leading-snug">{mitraQueryResult.packageName || "Value Sports Pack Lite"}</span>
+                                    </div>
+                                    <div>
+                                      <span className="text-slate-450 block text-[7.5px] uppercase">Set Top Box:</span>
+                                      <span className="text-white font-black">{mitraQueryResult.stbType || "HD Box"}</span>
+                                    </div>
+                                    <div>
+                                      <span className="text-slate-450 block text-[7.5px] uppercase">Install Date:</span>
+                                      <span className="text-white font-black">{mitraQueryResult.installationDate || mitraQueryResult.date}</span>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* SPECIAL RETAILER UPSELL CALLOUT */}
+                                <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-2xl p-3.5 space-y-2 text-[9px] text-slate-800 leading-relaxed shadow-sm">
+                                  <div className="flex items-center gap-1.5 text-orange-850 font-extrabold uppercase">
+                                    <Sparkles className="w-4 h-4 text-orange-600 shrink-0" />
+                                    <span className="text-orange-900">💡 RETAILER UPSELL RECOMMENDATION</span>
+                                  </div>
+                                  <p className="font-semibold text-slate-700 leading-relaxed text-[11px]">
+                                    This subscriber is active on the <strong className="font-bold text-slate-900">{mitraQueryResult.packageName || "Value Sports Pack Lite"}</strong>. 
+                                    Retailer upgrading them to a top-tier pack of ₹399/mo or ₹499/mo earns an instant <strong className="font-bold text-amber-900 uppercase">₹80-₹150 LAPU rebate balance</strong> directly into your wallet.
+                                  </p>
+                                  
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setUpsellTarget(mitraQueryResult);
+                                      setUpsellModalOpen(true);
+                                    }}
+                                    className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[8px] tracking-widest rounded-xl transition cursor-pointer flex items-center justify-center gap-1 border-0 shadow-sm"
+                                  >
+                                    📊 Compare Plans & Upsell
+                                  </button>
+                                </div>
+
+                                {/* Refill recharge component inside phone */}
+                                <div className="bg-white border text-left border-slate-200 rounded-2xl p-3.5 space-y-3">
+                                  <strong className="text-[9.5px] font-black uppercase text-slate-450 tracking-wider block">Wallet Recharge Entry</strong>
+                                  <div className="space-y-1">
+                                    <span className="text-[8px] text-slate-400 font-extrabold">Amount to Recharge (₹)</span>
+                                    <div className="relative">
+                                      <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-bold">₹</span>
+                                      <input 
+                                        type="number" 
+                                        defaultValue="280"
+                                        id="mitra-recharge-amt"
+                                        className="w-full bg-slate-50 border border-slate-250 rounded-xl py-2 pl-6 pr-3 text-xs font-mono font-bold text-slate-900 focus:outline-none" 
+                                      />
+                                    </div>
+                                  </div>
+                                  
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const amtEl = document.getElementById("mitra-recharge-amt") as HTMLInputElement;
+                                      const amtVal = amtEl ? parseInt(amtEl.value) || 280 : 280;
+                                      
+                                      // Log success recharge 
+                                      showNotice("success", `⚡ UPI LAPU Recharge of ₹${amtVal} for subscriber ${mitraQueryResult.name} successful! Balance synchronized with Airtel telecom core.`);
+                                      
+                                      // Add simulated entry in payment ledger
+                                      const refId = "REF-" + Math.floor(Math.random() * 90000 + 10000);
+                                      const newPayment = {
+                                        id: "PAY-" + Math.floor(Math.random() * 9000 + 1000),
+                                        shopId: retailerCode,
+                                        shopName: retailerName,
+                                        amount: amtVal,
+                                        status: "Cleared",
+                                        date: new Date().toISOString().split("T")[0],
+                                        utr: refId,
+                                        category: "DTH RECHARGE",
+                                        customer: mitraQueryResult.name,
+                                        commission: Math.round(amtVal * 0.04)
+                                      };
+                                      
+                                      // Append payments list or just trigger notification success
+                                      showNotice("info", `💰 Instantly earned 4% Retailer commission: ₹${newPayment.commission} credited!`);
+                                      setMitraQueryResult(null);
+                                      popMitraScreen();
+                                    }}
+                                    className="w-full py-2.5 bg-[#E40000] hover:bg-red-700 text-white font-extrabold uppercase text-[10px] tracking-wider rounded-xl transition cursor-pointer text-center border-0"
+                                  >
+                                    Execute Refill Wallet
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* SCREEN: ACQUISITION_FORM */}
+                            {getActiveMitraScreen() === "ACQUISITION_FORM" && (
+                              <div className="p-4 space-y-3.5 text-left flex-1 flex flex-col justify-between">
+                                <div className="space-y-3 overflow-y-auto max-h-[500px] pr-0.5">
+                                  <div className="bg-[#FFF0F0] border border-red-100 p-3 rounded-xl">
+                                    <span className="text-[8px] font-black uppercase tracking-wider text-[#E40000] block">DTH Mitra Acquisition Nodes</span>
+                                    <p className="text-[8.5px] mt-0.5 text-slate-500 font-semibold leading-relaxed">
+                                      Provision subscriber connections directly from your territorial LAPU nodes into the regional loop.
+                                    </p>
+                                  </div>
+
+                                  <div className="space-y-2 text-xs">
+                                    <div>
+                                      <label className="text-[10px] text-slate-550 block font-bold mb-1">Customer Full Name *</label>
+                                      <input 
+                                        type="text" 
+                                        id="mitra-acq-name" 
+                                        placeholder="e.g. Anand Sharma" 
+                                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-semibold focus:ring-1 focus:ring-red-500 outline-none" 
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="text-[10px] text-slate-550 block font-bold mb-1">Mobile Number *</label>
+                                      <input 
+                                        type="text" 
+                                        id="mitra-acq-mobile" 
+                                        placeholder="e.g. 9845100001" 
+                                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-semibold focus:ring-1 focus:ring-red-500 outline-none" 
+                                      />
+                                    </div>
+                                    <div>
+                                      <div className="flex items-center justify-between mb-1">
+                                        <label className="text-[10px] text-slate-550 block font-bold">Installation Address *</label>
+                                        <button
+                                          type="button"
+                                          onClick={() => performGeolocationLookup((address) => {
+                                            const el = document.getElementById("mitra-acq-address") as HTMLTextAreaElement;
+                                            if (el) el.value = address;
+                                          })}
+                                          disabled={isLocating}
+                                          className="text-[9px] font-extrabold uppercase text-[#E40000] hover:text-red-750 flex items-center gap-1 cursor-pointer transition disabled:opacity-50"
+                                        >
+                                          <MapPin className={`w-3 h-3 ${isLocating ? 'animate-bounce text-slate-500' : 'text-[#E40000]'}`} />
+                                          {isLocating ? "Locator..." : "Auto-Locate"}
+                                        </button>
+                                      </div>
+                                      <textarea 
+                                        id="mitra-acq-address" 
+                                        placeholder="Full address details" 
+                                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 font-semibold focus:ring-1 focus:ring-red-500 outline-none h-14 resize-none font-sans" 
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="text-[10px] text-slate-550 block font-bold mb-1">Set Top Box Hardware Type *</label>
+                                      <select 
+                                        id="mitra-acq-stb" 
+                                        className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-900"
+                                      >
+                                        <option value="HD Box">Standard HD Box</option>
+                                        <option value="Airtel Xstream Play 4K animate">Airtel Xstream Play Android 4K Box</option>
+                                      </select>
+                                    </div>
+                                    <div>
+                                      <label className="text-[10px] text-slate-550 block font-bold mb-1">Initial Pack DTH Package *</label>
+                                      <select 
+                                        id="mitra-acq-plan" 
+                                        className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-900"
+                                      >
+                                        {dthPlansData.map(p => (
+                                          <option key={p.id} value={p.packageName}>{p.packageName}</option>
+                                        ))}
+                                      </select>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const nEl = document.getElementById("mitra-acq-name") as HTMLInputElement;
+                                    const mEl = document.getElementById("mitra-acq-mobile") as HTMLInputElement;
+                                    const aEl = document.getElementById("mitra-acq-address") as HTMLTextAreaElement;
+                                    const sEl = document.getElementById("mitra-acq-stb") as HTMLSelectElement;
+                                    const pEl = document.getElementById("mitra-acq-plan") as HTMLSelectElement;
+
+                                    if (!nEl?.value || !mEl?.value || !aEl?.value) {
+                                      showNotice("error", "Name, Mobile & Installation address fields are mandatory!");
+                                      return;
+                                    }
+
+                                    // Generate mock booking
+                                    const matchingPlan = dthPlansData.find(p => p.packageName === pEl.value) || dthPlansData[0];
+                                    const newBooking = {
+                                      id: "BK-" + Math.floor(Math.random() * 90000 + 10000),
+                                      name: nEl.value,
+                                      number: mEl.value.startsWith("+91 ") ? mEl.value : "+91 " + mEl.value,
+                                      bookingType: "DTH STB",
+                                      address: aEl.value,
+                                      connectionType: "New Connection",
+                                      packageName: pEl.value,
+                                      stbType: sEl.value,
+                                      installationDate: new Date().toISOString().split("T")[0],
+                                      paymentAmount: matchingPlan.price,
+                                      paymentStatus: "Paid",
+                                      paymentMethod: "UPI",
+                                      status: "Pending",
+                                      date: new Date().toISOString().split("T")[0],
+                                      cdsn: "CDSN-" + Math.floor(Math.random() * 900000 + 100000),
+                                      vcc: "VC-" + Math.floor(Math.random() * 900000 + 100000),
+                                      customerId: Math.floor(Math.random() * 900000000 + 100000000).toString(),
+                                      retailerId: retailerCode
+                                    };
+
+                                    // Prepend the customer list!
+                                    setBookedCustomers(prev => [newBooking, ...prev]);
+                                    showNotice("success", `⚡ DTH Connection successfully registered for ${nEl.value}! Ready for dispatcher node activation.`);
+                                    popMitraScreen();
+                                  }}
+                                  className="w-full py-2.5 bg-[#E40000] hover:bg-black text-white font-extrabold uppercase text-[10px] tracking-wider rounded-xl transition cursor-pointer text-center border-0"
+                                >
+                                  Submit Acquisition
+                                </button>
+                              </div>
+                            )}
+
+                            {/* SCREEN: HEAVY_REFRESH */}
+                            {getActiveMitraScreen() === "HEAVY_REFRESH" && (
+                              <div className="p-4 space-y-4 text-left flex-1 flex flex-col justify-between">
+                                <div className="space-y-4">
+                                  <div className="bg-blue-50 border border-blue-200 p-3.5 rounded-xl">
+                                    <span className="text-[8.5px] font-black uppercase text-blue-800 tracking-wider block">Heavy Refresh OTA Node Link</span>
+                                    <p className="text-[8.5px] mt-0.5 text-slate-500 font-semibold leading-relaxed">
+                                      Dispatches continuous verification codes over-the-air to the specified Set Top Box to decrypt "E16: Keep Card Inserted" or "E17: Wrong smartcard" signal exceptions.
+                                    </p>
+                                  </div>
+
+                                  <div className="space-y-2">
+                                    <label className="text-[10px] text-slate-550 block font-bold">Query Customer STB to Refresh *</label>
+                                    <select 
+                                      id="mitra-refresh-cust" 
+                                      className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-900 outline-none"
+                                    >
+                                      {bookedCustomers.filter(c => c.bookingType === "DTH STB").map(c => (
+                                        <option key={c.id} value={c.customerId}>
+                                          {c.name} ({c.customerId || "No ID"} • {c.cdsn || "No STB"})
+                                        </option>
+                                      ))}
+                                      {bookedCustomers.filter(c => c.bookingType === "DTH STB").length === 0 && (
+                                        <option>- No Active DTH Subscribers Found -</option>
+                                      )}
+                                    </select>
+                                  </div>
+
+                                  {mitraRefreshState.status !== "IDLE" && (
+                                    <div className="p-3 bg-slate-900 text-white rounded-xl text-[9px] font-mono leading-relaxed relative overflow-hidden">
+                                      {mitraRefreshState.status === "REFRESHING" ? (
+                                        <div className="space-y-1">
+                                          <div className="flex items-center gap-2 text-blue-400">
+                                            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                                            <span>TRANSMITTING SATELLITE HANDSHAKE...</span>
+                                          </div>
+                                          <p className="text-[8px] text-slate-400">{mitraRefreshState.message}</p>
+                                        </div>
+                                      ) : (
+                                        <div className="space-y-1">
+                                          <div className="flex items-center gap-2 text-emerald-400">
+                                            <CheckCircle className="w-3.5 h-3.5" />
+                                            <span>OTA SYNC VERIFICATION KEY DISPATCHED!</span>
+                                          </div>
+                                          <p className="text-[8px] text-emerald-100">{mitraRefreshState.message}</p>
+                                        </div>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+
+                                <button
+                                  type="button"
+                                  disabled={mitraRefreshState.status === "REFRESHING"}
+                                  onClick={() => {
+                                    const sEl = document.getElementById("mitra-refresh-cust") as HTMLSelectElement;
+                                    const custID = sEl?.value;
+                                    
+                                    if (!custID || custID.includes("- No Active DTH")) {
+                                      showNotice("error", "No valid subscriber node selected!");
+                                      return;
+                                    }
+
+                                    setMitraRefreshState({status: "REFRESHING", message: "Probing orbital transponder GSAT-18 circle frequencies..."});
+                                    
+                                    setTimeout(() => {
+                                      setMitraRefreshState({status: "REFRESHING", message: `Establishing cryptographic handshake keys against smartcard registry node...`});
+                                    }, 1000);
+
+                                    setTimeout(() => {
+                                      setMitraRefreshState({status: "SUCCESS", message: `Refreshed successfully! Sent decryption carrier logs to STB for ID ${custID}. Screen exceptions cleared.`});
+                                      showNotice("success", "✅ Carrier exception cleared on Set Top Box! Heavy refresh completed successfully.");
+                                    }, 2200);
+                                  }}
+                                  className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold uppercase text-[10px] tracking-wider rounded-xl transition cursor-pointer text-center shrink-0 border-0 disabled:bg-slate-400"
+                                >
+                                  {mitraRefreshState.status === "REFRESHING" ? "Refreshing..." : "Transmit Heavy Refresh Carrier"}
+                                </button>
+                              </div>
+                            )}
+
+                            {/* SCREEN: SELL_WIFI */}
+                            {getActiveMitraScreen() === "SELL_WIFI" && (
+                              <div className="p-4 space-y-4 text-left">
+                                <div className="bg-purple-50 border border-purple-200 p-3.5 rounded-xl text-[9px] text-slate-800 leading-normal">
+                                  <span className="font-extrabold text-purple-900 block uppercase mb-0.5">Airtel fiber high-speed broadband leads</span>
+                                  Earn up to ₹350 commission for every successful fiber connection registered inside your territorial bounds.
+                                </div>
+
+                                <div className="space-y-3">
+                                  <strong className="text-[9.5px] font-black uppercase text-slate-400 tracking-wider block">Log Fiber Lead Form</strong>
+                                  <div className="space-y-2 text-xs">
+                                    <div>
+                                      <label className="text-[9px] text-slate-500 font-bold block mb-1">Prospect Name *</label>
+                                      <input type="text" id="wifi-lead-name" placeholder="e.g. Ramesh Kumar" className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:ring-1 focus:ring-purple-500 outline-none" />
+                                    </div>
+                                    <div>
+                                      <label className="text-[9px] text-slate-500 font-bold block mb-1">Prospect Phone *</label>
+                                      <input type="text" id="wifi-lead-phone" placeholder="e.g. 9845101122" className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:ring-1 focus:ring-purple-500 outline-none" />
+                                    </div>
+                                    <div>
+                                      <label className="text-[9px] text-slate-500 font-bold block mb-1">Circle Region / pincode *</label>
+                                      <input type="text" id="wifi-lead-pin" placeholder="e.g. 635109" className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:ring-1 focus:ring-purple-500 outline-none" />
+                                    </div>
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const nEl = document.getElementById("wifi-lead-name") as HTMLInputElement;
+                                      const pEl = document.getElementById("wifi-lead-phone") as HTMLInputElement;
+                                      const piEl = document.getElementById("wifi-lead-pin") as HTMLInputElement;
+
+                                      if (!nEl?.value || !pEl?.value) {
+                                        showNotice("error", "Name and phone number fields are mandatory!");
+                                        return;
+                                      }
+
+                                      showNotice("success", `⚡ Fiber lead for ${nEl.value} submitted to dispatch terminal! Territory manager will verify coverage details.`);
+                                      popMitraScreen();
+                                    }}
+                                    className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-extrabold uppercase text-[10px] tracking-wider rounded-xl transition cursor-pointer text-center border-0"
+                                  >
+                                    Log Lead Node
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* SCREEN: SERVICE_REQUEST */}
+                            {getActiveMitraScreen() === "SERVICE_REQUEST" && (
+                              <div className="p-4 space-y-4 text-left flex-1 flex flex-col justify-between">
+                                <div className="space-y-3">
+                                  <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-[9.5px]">
+                                    <span className="font-extrabold text-amber-900 block uppercase">Log Support Incident Record</span>
+                                    Assign certified engineers to inspect subscriber hardware feeds or dislodge cable outages.
+                                  </div>
+
+                                  <div className="space-y-2 text-xs">
+                                    <div>
+                                      <label className="text-[9px] text-slate-500 font-bold block mb-1">Subscriber Full Name *</label>
+                                      <input 
+                                        type="text" 
+                                        value={mitraServiceRequestForm.customerName}
+                                        onChange={(e) => setMitraServiceRequestForm(p => ({...p, customerName: e.target.value}))}
+                                        placeholder="e.g. Priya Murugan" 
+                                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:ring-1 focus:ring-amber-500 outline-none" 
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="text-[9px] text-slate-500 font-bold block mb-1">Incident Category *</label>
+                                      <select 
+                                        value={mitraServiceRequestForm.category}
+                                        onChange={(e) => setMitraServiceRequestForm(p => ({...p, category: e.target.value}))}
+                                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:ring-1 focus:ring-amber-500 outline-none font-semibold text-slate-900"
+                                      >
+                                        <option value="Signal Issue (No Audio/Video)">Signal Issue (No Audio/Video)</option>
+                                        <option value="Smartcard Identification Exception">Smartcard Identification Exception</option>
+                                        <option value="Dish Antenna Shift/Alignment fault">Dish Antenna Shift/Alignment fault</option>
+                                        <option value="Remote Controller malfunctioning">Remote Controller malfunctioning</option>
+                                        <option value="Set Top Box Power / LED fault">Set Top Box Power / LED fault</option>
+                                      </select>
+                                    </div>
+                                    <div>
+                                      <label className="text-[9px] text-slate-500 font-bold block mb-1">Detailed Defect Description *</label>
+                                      <textarea 
+                                        value={mitraServiceRequestForm.description}
+                                        onChange={(e) => setMitraServiceRequestForm(p => ({...p, description: e.target.value}))}
+                                        placeholder="Smartcard insert gives E17 error continuously, clean brass chip didn't fix..." 
+                                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 h-16 resize-none focus:ring-1 focus:ring-amber-500 outline-none font-sans" 
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (!mitraServiceRequestForm.customerName || !mitraServiceRequestForm.description) {
+                                      showNotice("error", "Please write subscriber name & issue details to log ticket!");
+                                      return;
+                                    }
+
+                                    const newSR = {
+                                      id: "SR-" + Math.floor(Math.random() * 90000 + 10000),
+                                      name: mitraServiceRequestForm.customerName,
+                                      category: mitraServiceRequestForm.category,
+                                      description: mitraServiceRequestForm.description,
+                                      status: "In Progress",
+                                      date: new Date().toISOString().split("T")[0]
+                                    };
+
+                                    setMitraServiceRequests(prev => [newSR, ...prev]);
+                                    showNotice("success", `⚡ Repair ticket logged! Ticket ID is ${newSR.id}. Dispatched to field engineer node.`);
+                                    
+                                    // Reset form and go back
+                                    setMitraServiceRequestForm({customerName: "", category: "Signal Issue (No Audio/Video)", description: "", status: "Pending"});
+                                    popMitraScreen();
+                                  }}
+                                  className="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-extrabold uppercase text-[10px] tracking-wider rounded-xl transition cursor-pointer text-center shrink-0 border-0"
+                                >
+                                  Discharge Support Engineer
+                                </button>
+                              </div>
+                            )}
+
+                            {/* SCREEN: SR_HISTORY */}
+                            {getActiveMitraScreen() === "SR_HISTORY" && (
+                              <div className="p-3.5 space-y-3 text-left">
+                                <span className="text-[9.5px] font-black uppercase text-slate-400 tracking-wider block">Historic Incident Log Ledger</span>
+                                <div className="space-y-2 max-h-[500px] overflow-y-auto">
+                                  {mitraServiceRequests.map(sr => (
+                                    <div key={sr.id} className="p-3 bg-white border border-slate-200 rounded-xl relative text-[9px] shadow-sm leading-tight space-y-1.5">
+                                      <div className="absolute top-2.5 right-2.5">
+                                        <span className={`px-1.5 py-0.5 rounded text-[7.5px] font-mono font-black uppercase shrink-0 ${
+                                          sr.status === "Closed" 
+                                            ? "bg-slate-100 text-slate-800" 
+                                            : "bg-amber-50 text-amber-700 border border-amber-200 animate-pulse"
+                                        }`}>
+                                          {sr.status}
+                                        </span>
+                                      </div>
+
+                                      <div className="text-left font-sans shrink-0">
+                                        <h4 className="text-[10px] font-bold text-slate-900">{sr.name}</h4>
+                                        <span className="text-[8px] font-mono font-bold block text-slate-400 mt-0.5">REF: {sr.id} • Dt: {sr.date}</span>
+                                      </div>
+
+                                      <p className="text-[8.5px] font-bold text-red-700 uppercase tracking-tight">{sr.category}</p>
+                                      
+                                      <p className="text-[8.5px] text-slate-600 py-1 border-t border-slate-100 font-medium">
+                                        {sr.description}
+                                      </p>
+                                    </div>
+                                  ))}
+                                  {mitraServiceRequests.length === 0 && (
+                                    <div className="py-6 text-center text-slate-400 text-xs">
+                                      No incidences logged yet.
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Interactive Home Button Bar */}
+                        <div className="h-14 bg-slate-900 shrink-0 flex items-center justify-center relative cursor-pointer" onClick={() => setMitraScreenHistory(["HOME"])}>
+                          <div className="w-14 h-1.5 bg-slate-700 rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
-            </div>
+              </div>
+            )}
+          </div>
           </div>
         </div>
       </div>
+      )}
+
+      {/* DTH PLAN COMPARISON & UPSELL MODAL */}
+      {upsellModalOpen && (
+        <div id="dth-plan-comparison-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm font-sans text-slate-800 animate-in fade-in duration-200">
+          <div className="bg-white border-2 border-red-500 rounded-[32px] max-w-5xl w-full p-6 shadow-2xl relative animate-in zoom-in duration-200 text-left flex flex-col max-h-[90vh]">
+            <button 
+              type="button" 
+              onClick={() => {
+                setUpsellModalOpen(false);
+                setUpsellTarget(null);
+              }}
+              className="absolute top-5 right-5 text-slate-400 hover:text-slate-700 transition cursor-pointer bg-slate-50 hover:bg-slate-100 p-2 rounded-full"
+            >
+              <X className="w-5 h-5 text-slate-600" />
+            </button>
+
+            <div className="flex items-center gap-3 border-b border-slate-100 pb-4 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-50 text-red-650 flex items-center justify-center shadow-inner shrink-0">
+                <Sparkles className="w-5 h-5 text-red-650 animate-pulse" />
+              </div>
+              <div className="text-left font-sans shrink-0">
+                <h3 className="text-lg font-black uppercase text-slate-900 tracking-wider">
+                  DTH Plans Comparison & Retailer Upsell Deck
+                </h3>
+                <p className="text-xs text-slate-400 font-bold block mt-0.5">Explore premium packs side-by-side. Upgrade subscribers to earn immediate LAPU wallet rebate commissions!</p>
+              </div>
+            </div>
+
+            {upsellTarget && (
+              <div className="bg-gradient-to-r from-[#FFF4F4] to-amber-50 border border-amber-200/60 rounded-2xl p-4 my-3 text-xs flex justify-between items-center text-left font-sans shrink-0">
+                <div>
+                  <span className="text-[8px] font-black uppercase tracking-wider text-slate-400 block">TARGET SUBSCRIBER PORTFOLIO</span>
+                  <div className="flex items-center gap-2 mt-1">
+                    <strong className="font-bold text-slate-800 text-[13px]">{upsellTarget.name}</strong>
+                    <span className="bg-red-105 bg-red-100 text-red-800 font-bold px-1.5 py-0.2 rounded text-[8px] tracking-wide font-mono uppercase">
+                      ID: {upsellTarget.customerId || "DTH-98440"}
+                    </span>
+                  </div>
+                  <span className="text-slate-500 font-semibold block mt-1">
+                    Current Active package: <strong className="font-extrabold text-red-700">{upsellTarget.packageName || "Value Sports Pack Lite"}</strong>
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="text-[8px] font-black uppercase tracking-wider text-slate-450 block">UPSELL INCENTIVES ACTIVE</span>
+                  <div className="mt-1 bg-emerald-50 text-emerald-800 border border-emerald-200 font-black rounded-lg px-2.5 py-1 text-xs inline-flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 bg-emerald-500 rounded-full animate-ping shrink-0 animate-pulse"></span>
+                    Up to ₹150 LAPU Credit Bonus Authorized
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="flex-1 overflow-y-auto py-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4.5 pr-1 select-none">
+              {dthPlansData.map((plan) => {
+                const isCurrentPlan = upsellTarget && upsellTarget.packageName === plan.packageName;
+                
+                // Calculate upsell commission. 
+                // Core formula: 15% of the price difference between current plan and upgrade plan, capped between 20-150.
+                let commission = 25;
+                if (upsellTarget) {
+                  const currentPrice = upsellTarget.paymentAmount || 280;
+                  if (plan.price > currentPrice) {
+                    commission = Math.round((plan.price - currentPrice) * 0.4 + 30);
+                  } else {
+                    commission = 15; // default incentive
+                  }
+                }
+
+                return (
+                  <div 
+                    key={plan.id} 
+                    className={`bg-white border rounded-[22px] flex flex-col justify-between transition-all duration-200 hover:shadow-xl ${
+                      isCurrentPlan 
+                        ? "border-[#E40000] ring-2 ring-[#E40000]/10" 
+                        : "border-slate-200 hover:border-slate-350"
+                    }`}
+                  >
+                    <div className="p-4 flex-1 flex flex-col justify-start">
+                      <div className="flex justify-between items-start mb-2.5 shrink-0 align-top">
+                        <span className={`text-[8px] font-black px-2 py-0.5 rounded-lg border uppercase tracking-wider ${plan.badgeColor} shrink-0`}>
+                          {plan.badge}
+                        </span>
+                        <span className="text-lg shrink-0 -mt-1">{plan.icon}</span>
+                      </div>
+
+                      <div className="text-left font-sans shrink-0">
+                        <h4 className="text-[12px] font-black text-slate-900 leading-tight tracking-tight min-h-8 flex items-center">
+                          {plan.name.replace(/ \(₹\d+\/mo\)/, "")}
+                        </h4>
+                        
+                        <div className="flex items-baseline gap-0.5 mt-2 mb-1">
+                          <span className="text-[10px] text-slate-450 font-mono font-bold">₹</span>
+                          <span className="text-2xl font-black text-slate-900 leading-none">{plan.price}</span>
+                          <span className="text-[9px] text-slate-450 font-bold ml-0.5">/month</span>
+                        </div>
+                        
+                        <span className="bg-slate-100 text-slate-700 text-[8.5px] font-bold px-2 py-0.5 rounded-md border border-slate-200 block text-center uppercase tracking-wide shrink-0">
+                          {plan.channels}
+                        </span>
+                      </div>
+
+                      <div className="border-t border-slate-100 pt-3 mt-3 text-left font-sans flex-1">
+                        <span className="text-[7.5px] font-black uppercase text-slate-400 tracking-wider block mb-1.5">PACK HIGHLIGHTS:</span>
+                        <ul className="space-y-1.5 text-[9px] text-slate-650 font-semibold leading-relaxed">
+                          {plan.features.map((feat, i) => (
+                            <li key={i} className="flex items-start gap-1">
+                              <span className="text-emerald-500 shrink-0 text-[10px]">✓</span>
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="p-4 border-t border-slate-100 bg-slate-50/50 rounded-b-[21px] shrink-0">
+                      {isCurrentPlan ? (
+                        <div className="py-2.5 bg-red-50 text-red-700 border border-red-100 text-[9px] text-center font-black uppercase tracking-wider rounded-xl">
+                          Active Selection Pack
+                        </div>
+                      ) : (
+                        <div className="space-y-2">
+                          {upsellTarget && plan.price > (upsellTarget.paymentAmount || 280) && (
+                            <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[8.5px] py-1 px-2 text-center font-bold tracking-tight rounded-lg flex items-center justify-center gap-1">
+                              <Sparkles className="w-3 h-3 text-amber-500" />
+                              Earns you <strong className="font-extrabold text-amber-950 underline font-mono">₹{commission}</strong> LAPU Commission
+                            </div>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!upsellTarget) return;
+                              // Update selected package name inside bookedCustomers state
+                              setBookedCustomers(prev => prev.map(c => {
+                                if (c.id === upsellTarget.id) {
+                                  return {
+                                    ...c,
+                                    packageName: plan.packageName,
+                                    paymentAmount: plan.price
+                                  };
+                                }
+                                return c;
+                              }));
+
+                              // Trigger notice
+                              showNotice("success", `⚡ Successfully upgraded subscriber ${upsellTarget.name} to "${plan.name}"!`);
+                              showNotice("info", `💰 Commission credit of ₹${commission} dispatched to your retail ID wallet balance!`);
+                              
+                              // Also update simulated querying object if matches
+                              if (mitraQueryResult && mitraQueryResult.id === upsellTarget.id) {
+                                setMitraQueryResult(prev => ({
+                                  ...prev,
+                                  packageName: plan.packageName,
+                                  paymentAmount: plan.price
+                                }));
+                              }
+
+                              setUpsellModalOpen(false);
+                              setUpsellTarget(null);
+                            }}
+                            className="w-full py-2.5 bg-slate-900 border border-slate-900 hover:bg-slate-800 hover:border-slate-800 text-white font-extrabold text-[9px] uppercase tracking-wider rounded-xl cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5"
+                          >
+                            <span>Upgrade Subscriber</span>
+                            <ArrowRight className="w-3 h-3 text-white" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="border-t border-slate-100 pt-3 mt-3 flex justify-end shrink-0">
+              <button 
+                type="button" 
+                onClick={() => {
+                  setUpsellModalOpen(false);
+                  setUpsellTarget(null);
+                }}
+                className="px-6 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase tracking-wide rounded-xl cursor-pointer transition border border-slate-250"
+              >
+                Close Plan Explorer
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* EDIT BOOKING MODAL */}
@@ -4340,8 +7659,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                   return;
                 }
                 const isDth = editCustBookingType === "DTH STB";
-                if (isDth && (!editCustIdField.trim() || !editCustCdsnField.trim() || !editCustVccField.trim())) {
-                  showNotice("error", "Customer ID, CDSN, and VC/VCC are mandatory for this selection.");
+                if (isDth && editCustConnectionType === "Existing Connection" && !editCustIdField.trim()) {
+                  showNotice("error", "Customer ID is required for Existing Connection DTH STB bookings.");
                   return;
                 }
 
@@ -4354,9 +7673,15 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                       number: editCustNumber.trim(),
                       bookingType: editCustBookingType,
                       address: editCustAddress.trim(),
-                      customerId: isDth ? editCustIdField.trim() : undefined,
-                      cdsn: isDth ? editCustCdsnField.trim() : undefined,
-                      vcc: isDth ? editCustVccField.trim() : undefined,
+                      // Airtel DTH Mitra details
+                      connectionType: isDth ? editCustConnectionType : undefined,
+                      customerId: isDth && editCustConnectionType === "Existing Connection" ? editCustIdField.trim() : undefined,
+                      packageName: isDth ? editCustPackageName : undefined,
+                      stbType: isDth ? editCustStbType : undefined,
+                      installationDate: isDth ? editCustInstallationDate : undefined,
+                      // CDSN & VC persistence
+                      cdsn: isDth ? (editCustCdsnField.trim() || c.cdsn || `CDSN-${Math.floor(100000 + Math.random() * 900000)}`) : undefined,
+                      vcc: isDth ? (editCustVccField.trim() || c.vcc || `VC-${Math.floor(100000 + Math.random() * 900000)}`) : undefined,
                       paymentAmount: editCustPaymentAmount.trim() || "0",
                       paymentStatus: editCustPaymentStatus,
                       paymentMethod: editCustPaymentMethod
@@ -4365,7 +7690,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                   return c;
                 }));
 
-                showNotice("success", `Booking for ${editCustName} updated successfully!`);
+                showNotice("success", `Booking for ${editCustName} updated on Airtel DTH Mitra node!`);
                 setEditingBooking(null);
               }}
               className="space-y-3.5"
@@ -4401,8 +7726,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     onChange={(e) => setEditCustBookingType(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:ring-1 focus:ring-red-500 text-slate-900 font-bold"
                   >
-                    <option value="WI-FI New Connection">WI-FI New Connection</option>
-                    <option value="DTH STB">DTH STB</option>
+                    <option value="DTH STB">Airtel DTH STB Connection</option>
+                    <option value="WI-FI New Connection">Airtel WI-FI New Connection</option>
                   </select>
                 </div>
                 <div>
@@ -4419,37 +7744,94 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
               {/* DTH SPECIFIC DETAILS INPUT */}
               {editCustBookingType === "DTH STB" && (
-                <div className="bg-amber-50/50 border border-amber-200 p-3 rounded-2xl space-y-2 animate-in fade-in duration-100">
-                  <span className="block text-[8.5px] font-extrabold uppercase tracking-wider text-amber-700">DTH Connection Codes:</span>
-                  <div className="grid grid-cols-3 gap-2">
+                <div className="bg-[#FFF4F4] border border-red-200 p-3 rounded-2xl space-y-3 animate-in fade-in duration-100 text-left">
+                  <span className="block text-[9.5px] font-black uppercase text-[#E40000] tracking-wider flex items-center gap-1.5">
+                    <Tv className="w-3.5 h-3.5" /> Edit Airtel DTH Mitra Details
+                  </span>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {/* Connection Type selection */}
                     <div>
-                      <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">Cust ID *</label>
+                      <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">Connection Type *</label>
+                      <div className="flex gap-2">
+                        {["New Connection", "Existing Connection"].map((type) => (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => setEditCustConnectionType(type as any)}
+                            className={`flex-1 py-1 px-2 rounded-lg text-[9px] font-black uppercase transition-all duration-150 text-center border ${
+                              editCustConnectionType === type
+                                ? "bg-[#E40000] text-white border-[#E40000] shadow-xs"
+                                : "bg-white border-slate-200 text-slate-600 hover:bg-slate-100"
+                            }`}
+                          >
+                            {type}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Customer ID */}
+                    <div>
+                      <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">
+                        Customer ID {editCustConnectionType === "Existing Connection" ? "*" : "(Not Required)"}
+                      </label>
                       <input
                         type="text"
+                        disabled={editCustConnectionType === "New Connection"}
+                        required={editCustConnectionType === "Existing Connection"}
                         value={editCustIdField}
                         onChange={(e) => setEditCustIdField(e.target.value)}
-                        placeholder="e.g. DTH-94412"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-900 font-bold font-mono"
+                        placeholder="e.g. 102944321"
+                        className={`w-full border rounded-xl px-2.5 py-1.5 text-xs outline-none font-bold font-mono transition-colors ${
+                          editCustConnectionType === "New Connection"
+                            ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed"
+                            : "bg-white border-red-200 text-slate-900 focus:border-[#E40000]"
+                        }`}
                       />
                     </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {/* Package Selection */}
                     <div>
-                      <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">CDSN *</label>
-                      <input
-                        type="text"
-                        value={editCustCdsnField}
-                        onChange={(e) => setEditCustCdsnField(e.target.value)}
-                        placeholder="e.g. CDSN-40112"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-900 font-bold font-mono"
-                      />
+                      <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">Package Name *</label>
+                      <select
+                        value={editCustPackageName}
+                        onChange={(e) => setEditCustPackageName(e.target.value)}
+                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-800 font-bold"
+                      >
+                        <option value="Value Sports Pack Lite (₹280/mo)">Value Sports Pack Lite (₹280/mo)</option>
+                        <option value="Premium HD Quality Pack (₹399/mo)">Premium HD Quality Pack (₹399/mo)</option>
+                        <option value="Xstream Play Android Ultimate (₹499/mo)">Xstream Ultimate Pack (₹499/mo)</option>
+                        <option value="My Airtel Family Super Pack (₹350/mo)">Family Super Pack (₹350/mo)</option>
+                        <option value="Airtel South Special Value Combo (₹220/mo)">South Value Combo (₹220/mo)</option>
+                      </select>
                     </div>
+
+                    {/* Set Top Box Selection */}
                     <div>
-                      <label className="block text-[8px] font-black uppercase text-slate-500 mb-1">VC / VCC *</label>
+                      <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">Set Top Box Type *</label>
+                      <select
+                        value={editCustStbType}
+                        onChange={(e) => setEditCustStbType(e.target.value)}
+                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-800 font-bold"
+                      >
+                        <option value="HD Box">Airtel High Definition (HD)</option>
+                        <option value="Airtel Xstream Play Android Box">Airtel Xstream Android</option>
+                        <option value="Standard SD Box">Standard Definition (SD)</option>
+                      </select>
+                    </div>
+
+                    {/* Installation Date */}
+                    <div>
+                      <label className="block text-[8px] font-black uppercase text-slate-550 mb-1">Installation Date *</label>
                       <input
-                        type="text"
-                        value={editCustVccField}
-                        onChange={(e) => setEditCustVccField(e.target.value)}
-                        placeholder="e.g. VC-8820"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-900 font-bold font-mono"
+                        type="date"
+                        required
+                        value={editCustInstallationDate}
+                        onChange={(e) => setEditCustInstallationDate(e.target.value)}
+                        className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1 text-xs outline-none text-[#E40000] font-bold font-mono"
                       />
                     </div>
                   </div>
@@ -4517,7 +7899,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
       {/* Forgot Password Reset Modal */}
       {showForgotModal && (
-        <div id="forgot-password-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div id="forgot-password-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm text-left">
           <div className="bg-white border rounded-[28px] max-w-sm w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
             <button 
               type="button" 
@@ -4527,46 +7909,193 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shadow-inner shrink-0">
-                <ShieldAlert className="w-4 h-4" />
-              </div>
-              <h3 className="text-base font-extrabold text-gray-900">Reset Operation Password</h3>
-            </div>
+            {forgotStep === 1 && (
+              <>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shadow-inner shrink-0">
+                    <ShieldAlert className="w-4 h-4 text-red-600" />
+                  </div>
+                  <h3 className="text-base font-extrabold text-gray-905 text-gray-900">Reset Portal Password</h3>
+                </div>
 
-            <p className="text-xs text-gray-500 leading-relaxed mb-4">
-              Authorize securely. Enter your Username below and the system will transmit single-use authorization keys to your supervisor.
-            </p>
+                <p className="text-xs text-gray-500 leading-relaxed mb-4">
+                  Authorize securely. Enter your registered mobile number below to query the database and trigger a password reset override sequence.
+                </p>
 
-            <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-1.5">
-                  {activeTab === "retail" ? "Registered Retail Partner Mobile" : "Team Leader Mobile"}
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="ONLY REGISTERED MOBILE NUMBER"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:ring-2 focus:ring-red-500"
-                />
-              </div>
+                <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-[10px] font-black text-gray-700 uppercase tracking-wider mb-1.5">
+                      Registered Mobile Number
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={forgotMobile}
+                      onChange={(e) => setForgotMobile(e.target.value)}
+                      placeholder="e.g. 9842183904"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:ring-4 focus:ring-red-500/20 focus:border-red-600 transition"
+                    />
+                  </div>
 
-              <div className="flex gap-2 pt-2 text-xs">
+                  <div className="flex gap-2 pt-1 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setShowForgotModal(false)}
+                      className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold rounded-xl transition cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition cursor-pointer"
+                    >
+                      Verify Account
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
+
+            {forgotStep === 2 && (
+              <>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center shadow-inner shrink-0">
+                    <Smartphone className="w-4 h-4 text-amber-600" />
+                  </div>
+                  <h3 className="text-base font-extrabold text-gray-901 text-gray-900">Enter Security Code</h3>
+                </div>
+
+                <div className="text-xs text-slate-700 bg-amber-50 border border-amber-150 p-3 rounded-xl leading-relaxed mb-4 font-sans">
+                  📱 Simulated SMS sent to <strong className="font-extrabold text-amber-800">{forgotMobile}</strong>.<br />
+                  Your 6-digit security code is: <strong className="font-mono bg-white px-1.5 py-0.5 border border-amber-200 rounded font-black text-amber-600 tracking-wider inline-block text-xs mt-1">{forgotOtpCode}</strong>
+                </div>
+
+                <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-[10px] font-black text-gray-700 uppercase tracking-wider mb-1.5">
+                      6-Digit SMS Security Code
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={6}
+                      required
+                      value={forgotEnteredOtp}
+                      onChange={(e) => setForgotEnteredOtp(e.target.value.replace(/\D/g, ""))}
+                      placeholder="Enter 6-digit passcode"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:ring-4 focus:ring-red-500/20 focus:border-red-600 font-mono tracking-widest text-center"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-black text-gray-700 uppercase tracking-wider mb-1.5">
+                      Set New Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={forgotNewPassword}
+                      onChange={(e) => setForgotNewPassword(e.target.value)}
+                      placeholder="Minimum 4 characters"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:ring-4 focus:ring-red-500/20 focus:border-red-600"
+                    />
+                  </div>
+
+                  <div className="flex gap-2 pt-1 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setForgotStep(1)}
+                      className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold rounded-xl transition cursor-pointer"
+                    >
+                      Go Back
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition cursor-pointer"
+                    >
+                      Override Password
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
+
+            {forgotStep === 3 && (
+              <div className="text-center py-4 space-y-4 animate-in fade-in duration-200">
+                <div className="mx-auto w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-inner">
+                  <CheckCircle className="w-6 h-6 text-emerald-600" />
+                </div>
+                <div>
+                  <h3 className="text-base font-extrabold text-gray-905 text-gray-900 leading-tight">Password Reset Complete!</h3>
+                  <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                    Account auth credentials overridden successfully. You can now login using your new password.
+                  </p>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setShowForgotModal(false)}
-                  className="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold rounded-xl transition"
+                  onClick={() => {
+                    const cleanMobile = forgotMobile.trim();
+                    if (activeTab === "retail") {
+                      setRetailUsername(cleanMobile);
+                      setRetailPassword(forgotNewPassword);
+                    } else {
+                      setTlUsername(cleanMobile);
+                      setTlPassword(forgotNewPassword);
+                    }
+                    setShowForgotModal(false);
+                    setForgotStep(1);
+                  }}
+                  className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition cursor-pointer"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition"
-                >
-                  Transmit Code
+                  Return to Login
                 </button>
               </div>
-            </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 🔮 CUSTOM LOGOUT CONFIRMATION MODAL */}
+      {showLogoutConfirm && (
+        <div id="logout-confirm-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="bg-white border border-slate-200 rounded-[28px] max-w-sm w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200 text-left font-sans">
+            <button 
+              type="button" 
+              onClick={() => setShowLogoutConfirm(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shadow-inner shrink-0">
+                <LogOut className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-extrabold text-gray-900">Are you sure?</h3>
+            </div>
+
+            <p className="text-xs text-slate-500 leading-relaxed mb-5">
+              Confirming this will end your current session terminal. Any unsaved edits or progress may require re-authentication.
+            </p>
+
+            <div className="flex gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold uppercase tracking-wider rounded-xl transition cursor-pointer"
+              >
+                No, Keep Session
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowLogoutConfirm(false);
+                  handleLogout();
+                }}
+                className="flex-1 py-3 bg-red-600 hover:bg-red-700 text-white font-extrabold uppercase tracking-wider rounded-xl transition shadow-md hover:shadow-lg cursor-pointer"
+              >
+                Yes, Logout
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -4772,6 +8301,35 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               ))}
             </div>
 
+            {/* UPI ID Switcher */}
+            <div className="mb-3 text-left">
+              <span className="block text-[9.5px] font-extrabold uppercase tracking-widest text-slate-400 mb-1.5">Select UPI Gateway ID</span>
+              <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl gap-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedUpiId("9445373240@superyes")}
+                  className={`py-2 rounded-lg text-[10px] font-black tracking-wide text-center transition cursor-pointer ${
+                    selectedUpiId === "9445373240@superyes" 
+                      ? "bg-white text-red-600 shadow-xs" 
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  9445373240@superyes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedUpiId("9445373240@ybl")}
+                  className={`py-2 rounded-lg text-[10px] font-black tracking-wide text-center transition cursor-pointer ${
+                    selectedUpiId === "9445373240@ybl" 
+                      ? "bg-white text-red-600 shadow-xs" 
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  9445373240@ybl
+                </button>
+              </div>
+            </div>
+
             {/* Dynamic Scannable QR Code display */}
             <div className="flex flex-col items-center justify-center p-3 border border-slate-150 border-slate-100 rounded-2xl bg-slate-50/55 mb-3 text-center">
               <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 mb-2">Scan QR Code to Pay</span>
@@ -4779,7 +8337,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs relative">
                 <img 
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(
-                    `upi://pay?pa=storeone93@gmail.com&pn=Circle%20TL&am=${activePayingInvoice.amount}&tn=${encodeURIComponent(activePayingInvoice.purpose)}&cu=INR`
+                    `upi://pay?pa=${selectedUpiId}&pn=Circle%2520TL&am=${activePayingInvoice.amount}&tn=${encodeURIComponent(activePayingInvoice.purpose)}&cu=INR`
                   )}`}
                   alt="Scannable UPI QR Code"
                   className="w-28 h-28 object-contain"
@@ -4789,12 +8347,12 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               </div>
 
               <div className="text-[9.5px] text-slate-600 mt-2 bg-slate-150 bg-slate-100/60 p-1.5 px-3 rounded-xl border border-slate-200/50 flex items-center justify-between gap-1.5 w-full">
-                <span className="font-bold">UPI ID: <strong className="text-slate-800 select-all font-mono font-bold">storeone93@gmail.com</strong></span>
+                <span className="font-bold">UPI ID: <strong className="text-slate-800 select-all font-mono font-bold">{selectedUpiId}</strong></span>
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText("storeone93@gmail.com");
-                    showNotice("success", "UPI ID copied to clipboard!");
+                    navigator.clipboard.writeText(selectedUpiId);
+                    showNotice("success", `UPI ID ${selectedUpiId} copied to clipboard!`);
                   }}
                   className="px-2 py-1 text-[8.5px] font-black uppercase text-white bg-[#f43f5e] hover:bg-rose-600 active:scale-95 rounded-lg cursor-pointer transition shadow-xs flex items-center gap-1 shrink-0"
                   title="Copy merchant UPI address"
@@ -4806,6 +8364,16 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               <p className="text-[8px] text-slate-400 mt-0.5 max-w-xs leading-none">
                 QR dynamically generated for secure Circle transfer.
               </p>
+
+              <button
+                type="button"
+                onClick={downloadPaymentQR}
+                className="mt-3 w-full py-2 px-3 text-xs font-black uppercase text-white bg-slate-900 hover:bg-slate-800 active:translate-y-[0.5px] rounded-xl cursor-pointer transition shadow-md flex items-center justify-center gap-1.5"
+                title="Download or share dynamic payment QR code card for customers"
+              >
+                <Share2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Share / Download QR Code</span>
+              </button>
             </div>
 
             {/* Recent Transactions component specificity to invoice ID */}
@@ -5012,9 +8580,12 @@ Keep the text highly informative and tailored for network agents. Do not run on.
             </div>
 
             <form onSubmit={handleSaveRetailerProfile} className="space-y-4">
-              {/* Profile Photo - Static visual only, changing options removed as requested */}
+              {/* Profile Photo - Restored with custom presets & upload options */}
               <div>
-                <div className="flex items-center gap-3 mb-1">
+                <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-2">
+                  Profile Avatar Image
+                </label>
+                <div className="flex items-center gap-3 mb-3">
                   <div className="relative">
                     <img
                       src={editProfilePhoto || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300"}
@@ -5026,10 +8597,66 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     />
                     <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
                   </div>
-                  <div className="flex-grow bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-left">
-                    <span className="block text-[8px] font-extrabold uppercase text-slate-400">Profile Image</span>
-                    <span className="text-[10px] text-slate-500 font-medium leading-none">Standard account avatar. Modifying profile image is restricted.</span>
+                  <div className="flex-grow bg-slate-50 border border-slate-100 rounded-xl px-3 py-1.5 text-left">
+                    <span className="block text-[8px] font-extrabold uppercase text-slate-400">Settings</span>
+                    <span className="text-[10px] text-slate-650 font-bold leading-none">Modify and personalize your profile photo</span>
                   </div>
+                </div>
+
+                {/* Preset Avatars Grid */}
+                <div className="grid grid-cols-4 gap-1.5 mb-2">
+                  {[
+                    { name: "Executive 1", url: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=300" },
+                    { name: "Executive 2", url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300" },
+                    { name: "Manager M", url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300" },
+                    { name: "Support F", url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300" }
+                  ].map((preset, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => {
+                        setEditProfilePhoto(preset.url);
+                        showNotice("info", `Selected ${preset.name} asset.`);
+                      }}
+                      className={`border p-0.5 rounded-full overflow-hidden transition cursor-pointer shrink-0 text-center flex items-center justify-center ${
+                        editProfilePhoto === preset.url ? "border-red-500 ring-2 ring-red-500/20" : "border-slate-200 opacity-70 hover:opacity-100"
+                      }`}
+                      title={preset.name}
+                    >
+                      <img 
+                        src={preset.url} 
+                        alt={preset.name}
+                        className="w-10 h-10 rounded-full object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Custom Profile Uploader */}
+                <div>
+                  <label className="flex items-center justify-center gap-1.5 w-full bg-slate-50 border border-dashed border-slate-300 rounded-xl py-2 px-3 text-[11px] text-slate-600 font-bold hover:bg-slate-100 hover:border-red-500 hover:text-red-600 cursor-pointer transition select-none">
+                    <Camera className="w-3.5 h-3.5 text-slate-400" />
+                    <span>Upload Custom Avatar...</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const r = new FileReader();
+                          r.onloadend = () => {
+                            if (typeof r.result === "string") {
+                              setEditProfilePhoto(r.result);
+                              showNotice("success", "Custom profile photo loaded successfully.");
+                            }
+                          };
+                          r.readAsDataURL(file);
+                        }
+                      }}
+                    />
+                  </label>
                 </div>
               </div>
 
@@ -5048,17 +8675,17 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                 />
               </div>
 
-              {/* Retailer ID Code field */}
+              {/* Store Tag / Type field */}
               <div>
                 <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-1">
-                  Retailer Type
+                  Store Tag / Type
                 </label>
                 <input
                   type="text"
                   required
                   value={editCode}
                   onChange={(e) => setEditCode(e.target.value)}
-                  placeholder="e.g. RET-94452"
+                  placeholder="e.g. PREPAID_OUTLET"
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs outline-none focus:ring-2 focus:ring-red-500 focus:bg-white uppercase font-mono transition"
                 />
               </div>
@@ -5529,19 +9156,18 @@ Keep the text highly informative and tailored for network agents. Do not run on.
             <form onSubmit={handleCreateShop} className="space-y-3 text-xs">
               <div>
                 <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-1">
-                  RT-TYPE Code (ID)
+                  RT-TYPE
                 </label>
                 <select
                   required
-                  value={newShopId.startsWith("HW") ? "HW" : newShopId.startsWith("DOST HW") ? "DOST HW" : "DOST"}
+                  value={newShopId.startsWith("HW") ? "HW" : "DOST"}
                   onChange={(e) => {
                     const sel = e.target.value;
                     const randVal = Math.floor(10000 + Math.random() * 90000);
                     setNewShopId(`${sel}-${randVal}`);
                   }}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 outline-none focus:ring-2 focus:ring-red-500 font-extrabold text-xs"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 outline-none focus:ring-2 focus:ring-red-500 font-extrabold text-xs text-slate-800"
                 >
-                  <option value="DOST HW">DOST HW</option>
                   <option value="DOST">DOST</option>
                   <option value="HW">HW</option>
                 </select>
@@ -5581,7 +9207,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
               <div>
                 <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-1">
-                  Adress
+                  Address
                 </label>
                 <input
                   type="text"
@@ -5646,7 +9272,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
             <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-3 font-medium text-xs mb-4 animate-pulse">
               <div className="flex justify-between items-center pb-2 border-b border-slate-200/60">
-                <span className="text-[10px] font-extrabold uppercase text-slate-400">RT-TYPE Code (ID)</span>
+                <span className="text-[10px] font-extrabold uppercase text-slate-400">RT-TYPE</span>
                 <span className="font-mono font-black text-slate-800 bg-slate-100 px-2 py-0.5 rounded text-[11px]">{createdShopInfo.id}</span>
               </div>
               <div className="flex justify-between items-center pb-2 border-b border-slate-200/60">
@@ -5737,12 +9363,12 @@ Keep the text highly informative and tailored for network agents. Do not run on.
             <form onSubmit={handleSaveShopEdit} className="space-y-3 text-xs">
               <div>
                 <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-1">
-                  RT-TYPE
+                  Store Tag
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. RET-12345"
+                  placeholder="e.g. DTH_SALES"
                   value={editShopIdField}
                   onChange={(e) => setEditShopIdField(e.target.value.toUpperCase())}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 outline-none focus:ring-2 focus:ring-red-500 uppercase font-mono font-bold"
@@ -5779,7 +9405,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
               <div>
                 <label className="block text-[10px] font-extrabold text-gray-700 uppercase tracking-wider mb-1">
-                  Adress
+                  Address
                 </label>
                 <input
                   type="text"

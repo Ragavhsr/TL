@@ -122,6 +122,161 @@ Guidebook & Operational Rules:
   }
 });
 
+// --- IN-MEMORY DATABASE BACKEND FOR ADDED FULL-STACK INTEGRATIONS ---
+
+// Pre-seeded physical store layout photos in database
+let databaseShopsPhotos: Record<string, { url: string; caption: string; uploadedAt: string }[]> = {
+  "RET-94452": [
+    { 
+      url: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80", 
+      caption: "Main Store Front Facade and Branding Board", 
+      uploadedAt: "2026-05-27 11:30" 
+    },
+    { 
+      url: "https://images.unsplash.com/photo-1601597111158-2fceff270190?w=800&auto=format&fit=crop&q=80", 
+      caption: "Billing Counter and Customer Inquiry Desk", 
+      uploadedAt: "2026-05-27 14:15" 
+    },
+    { 
+      url: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=80", 
+      caption: "Broadband Connection Demonstration Corner", 
+      uploadedAt: "2026-05-28 09:00" 
+    }
+  ],
+  "RET-88421": [
+    { 
+      url: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&auto=format&fit=crop&q=80", 
+      caption: "Front Entrance & LED Display Panel", 
+      uploadedAt: "2026-05-26 10:00" 
+    },
+    { 
+      url: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop&q=80", 
+      caption: "STB Hardware Display & Cable Storage Layout", 
+      uploadedAt: "2026-05-26 12:00" 
+    }
+  ],
+  "RET-72101": [
+    { 
+      url: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=800&auto=format&fit=crop&q=80", 
+      caption: "Primary Customer Experience & Demo Hub", 
+      uploadedAt: "2026-05-27 15:00" 
+    }
+  ]
+};
+
+// In-Memory notification unread alerts
+let databaseNotifications = [
+  {
+    id: "notif-1",
+    title: "Overdue payment warning",
+    message: "Sarah Stores (RET-88421) has an invoice of ₹9,800 outstanding circle balance overdue since 6 days.",
+    type: "warning",
+    unread: true,
+    timestamp: "2 hours ago",
+    refTab: "payments"
+  },
+  {
+    id: "notif-2",
+    title: "New support ticket submitted",
+    message: "Velu Mobiles (RET-72101) launched a Priority 1 technician dispatch request for dual-port LMB feeds.",
+    type: "ticket",
+    unread: true,
+    timestamp: "5 hours ago",
+    refTab: "stock"
+  },
+  {
+    id: "notif-3",
+    title: "Heavy OTA refresh spike",
+    message: "A sudden rise in satellite E16 reset authorizations occurred in the Denkanikottai territory hub.",
+    type: "info",
+    unread: true,
+    timestamp: "1 day ago",
+    refTab: "bookings"
+  },
+  {
+    id: "notif-4",
+    title: "Monthly goals unlocked",
+    message: "Congratulations! Hosur circle exceeded the base activation target threshold for May.",
+    type: "success",
+    unread: false,
+    timestamp: "2 days ago",
+    refTab: "shops"
+  }
+];
+
+// High-fidelity analytics data representing activations and total revenue generated across all retail shops
+let databaseAnalytics = [
+  { month: "Jan 2026", activations: 35, revenue: 84000, shopsContributing: 2 },
+  { month: "Feb 2026", activations: 52, revenue: 121000, shopsContributing: 2 },
+  { month: "Mar 2026", activations: 74, revenue: 178000, shopsContributing: 3 },
+  { month: "Apr 2026", activations: 98, revenue: 234000, shopsContributing: 3 },
+  { month: "May 2026", activations: 125, revenue: 312000, shopsContributing: 3 },
+  { month: "Jun 2026", activations: 154, revenue: 418000, shopsContributing: 3 }
+];
+
+// BACKEND REST API ENDPOINTS
+
+// 3. GET /api/shops/photos: Get physical store layout photos
+app.get("/api/shops/:shopId/photos", (req, res) => {
+  const { shopId } = req.params;
+  const photos = databaseShopsPhotos[shopId] || [];
+  res.json({ shopId, photos });
+});
+
+// 4. POST /api/shops/photos: Upload photo to physical layout gallery
+app.post("/api/shops/:shopId/photos", (req, res) => {
+  const { shopId } = req.params;
+  const { url, caption } = req.body;
+
+  if (!url || !caption) {
+    return res.status(400).json({ error: "Image URL and details are mandatory." });
+  }
+
+  const newPhoto = {
+    url,
+    caption,
+    uploadedAt: new Date().toISOString().replace("T", " ").substring(0, 16)
+  };
+
+  if (!databaseShopsPhotos[shopId]) {
+    databaseShopsPhotos[shopId] = [];
+  }
+
+  databaseShopsPhotos[shopId].unshift(newPhoto);
+  res.status(201).json({ success: true, newPhoto });
+});
+
+// 5. GET /api/notifications: Fetch notifications with counters
+app.get("/api/notifications", (req, res) => {
+  res.json({
+    notifications: databaseNotifications,
+    unreadCount: databaseNotifications.filter(n => n.unread).length
+  });
+});
+
+// 6. POST /api/notifications/:id/read: Mark single alert read
+app.post("/api/notifications/:id/read", (req, res) => {
+  const { id } = req.params;
+  const notif = databaseNotifications.find(n => n.id === id);
+  if (notif) {
+    notif.unread = false;
+    res.json({ success: true, updated: notif });
+  } else {
+    res.status(404).json({ error: "Alert notification not found." });
+  }
+});
+
+// 7. POST /api/notifications/read-all: Mark all unread alerts read
+app.post("/api/notifications/read-all", (req, res) => {
+  databaseNotifications.forEach(n => { n.unread = false; });
+  res.json({ success: true });
+});
+
+// 8. GET /api/analytics: Fetch monthly activations and revenues for Recharts
+app.get("/api/analytics", (req, res) => {
+  res.json({ metrics: databaseAnalytics });
+});
+
 // Setup dev vs production environments
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {

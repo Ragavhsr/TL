@@ -1,6 +1,6 @@
 {
   "name": "Retail Partner Portal",
   "description": "An interactive WiFi & DTH Retail Management Portal with automated Gemini-backed AI diagnostics, simulated OTP confirmations, and dynamic regional support ticket routing hubs.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
