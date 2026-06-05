@@ -6,7 +6,7 @@
 import React, { useState, useEffect } from "react";
 import { StockAvailabilityBadge } from "./components/StockAvailabilityBadge";
 import { MockGoogleMap } from "./components/MockGoogleMap";
-import { ResponsiveContainer, AreaChart, ComposedChart, Area, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Line, Cell } from "recharts";
+import { ResponsiveContainer, AreaChart, ComposedChart, BarChart, Area, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Line, Cell } from "recharts";
 import { Bell, BellRing, Image as ImageIcon, Award, BarChart2, CheckCircle2 } from "lucide-react";
 import { 
   User, 
@@ -99,11 +99,19 @@ const PortalLogo: React.FC<{ className?: string }> = ({ className = "w-6 h-6" })
   return (
     <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
       <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Crisp circular red brand background styled with premium high-contrast red */}
-        <circle cx="50" cy="50" r="48" fill="#E40000" />
-        {/* Dynamic White brand loop aligning with telecom design aesthetics */}
-        <path d="M50 25C36.2 25 25 36.2 25 50C25 63.8 36.2 75 50 75C60.5 75 69.4 68.5 73 59.5H62.9C60.2 63.3 55.4 65.8 50 65.8C41.3 65.8 34.2 58.7 34.2 50C34.2 41.3 41.3 34.2 50 34.2C55.4 34.2 60.2 36.7 62.9 40.5H73C69.4 31.5 60.5 25 50 25Z" fill="white" />
-        <circle cx="50" cy="50" r="6" fill="white" />
+        <defs>
+          <linearGradient id="logo-core-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0ea5e9" />
+            <stop offset="100%" stopColor="#3b82f6" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="42" stroke="url(#logo-core-grad)" strokeWidth="3" strokeDasharray="6 4" className="opacity-60" />
+        <circle cx="50" cy="50" r="32" stroke="url(#logo-core-grad)" strokeWidth="1.5" className="opacity-30" />
+        <path d="M40 70 L50 30 L60 70" stroke="url(#logo-core-grad)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M44 54 L56 54" stroke="url(#logo-core-grad)" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="50" cy="28" r="8" fill="#0ea5e9" />
+        <circle cx="50" cy="28" r="4" fill="white" />
+        <path d="M38 20 C42 15, 48 15, 50 15 C52 15, 58 15, 62 20" stroke="#0ea5e9" strokeWidth="2.5" strokeLinecap="round" className="opacity-80" />
       </svg>
     </div>
   );
@@ -842,7 +850,7 @@ export const dthPlansData = [
       "12 dedicated Sports Channels (Star Sports, Zee Sports, Sony Ten)",
       "Essential Regional Pack (Tamil, Telugu, Hindi, or Kannada)",
       "Standard SD & select High Definition feeds",
-      "Free Airtel Xstream Mobile app subscription (1 Screen)"
+      "Free Unified Xstream Mobile app subscription (1 Screen)"
     ],
     badge: "Popular Budget Choice",
     color: "from-blue-50 to-blue-100 border-blue-200 text-blue-900",
@@ -851,14 +859,14 @@ export const dthPlansData = [
   },
   {
     id: "PLAN-FAMILY-SUPER",
-    name: "My Airtel Family Super Pack (₹350/mo)",
-    packageName: "My Airtel Family Super Pack (₹350/mo)",
+    name: "My Family Super Pack (₹350/mo)",
+    packageName: "My Family Super Pack (₹350/mo)",
     price: 350,
     channels: "300+ Channels",
     features: [
       "All major regional family entertainment & news channels",
       "20 High-Definition (HD) channels included",
-      "Airtel Safe-Learning kids interactive pack",
+      "Safe-Learning kids interactive pack",
       "Multi-room Set Top Box support with easy add-on options"
     ],
     badge: "Most Popular for Homes",
@@ -892,7 +900,7 @@ export const dthPlansData = [
     features: [
       "Compatible with Android 4K hybrid streaming Set Top Box",
       "15+ premium standalone OTT logins (Netflix, Prime, Hotstar, SonyLIV, etc.)",
-      "Airtel Smart voice-remote with custom Google Assistant support",
+      "Smart voice-remote with custom Google Assistant support",
       "Dual hybrid setup: High-Speed Internet web streaming + Satellite dish"
     ],
     badge: "Ultimate OTT & 4K Smart Box",
@@ -902,8 +910,8 @@ export const dthPlansData = [
   },
   {
     id: "PLAN-SOUTH-SPECIAL",
-    name: "Airtel South Special Value Combo (₹220/mo)",
-    packageName: "Airtel South Special Value Combo (₹220/mo)",
+    name: "South Special Value Combo (₹220/mo)",
+    packageName: "South Special Value Combo (₹220/mo)",
     price: 220,
     channels: "180+ Channels",
     features: [
@@ -1010,7 +1018,7 @@ export default function App() {
   const handleCheckValidity = (id: string) => {
     setCheckedBookings(prev => ({
       ...prev,
-      [id]: { checking: true, status: "Querying Airtel Node Server..." }
+      [id]: { checking: true, status: "Querying Core Telecom Node Server..." }
     }));
     setTimeout(() => {
       const statuses = [
@@ -1184,6 +1192,21 @@ export default function App() {
   ]);
 
   // Customer Bookings States
+  const [isOfflineSimulated, setIsOfflineSimulated] = useState<boolean>(() => {
+    return localStorage.getItem("portal_offline_simulated") === "true";
+  });
+  const [offlineBookings, setOfflineBookings] = useState<any[]>(() => {
+    const saved = localStorage.getItem("portal_offline_bookings");
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        // ignore
+      }
+    }
+    return [];
+  });
+
   const [bookedCustomers, setBookedCustomers] = useState<any[]>(() => {
     const saved = localStorage.getItem("portal_booked_customers");
     if (saved) {
@@ -1450,7 +1473,7 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `Airtel_TL_Stock_Audit_Report_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `TL_Stock_Audit_Report_${new Date().toISOString().split('T')[0]}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1905,6 +1928,14 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
     localStorage.setItem("portal_booked_customers", JSON.stringify(bookedCustomers));
   }, [bookedCustomers]);
 
+  useEffect(() => {
+    localStorage.setItem("portal_offline_simulated", String(isOfflineSimulated));
+  }, [isOfflineSimulated]);
+
+  useEffect(() => {
+    localStorage.setItem("portal_offline_bookings", JSON.stringify(offlineBookings));
+  }, [offlineBookings]);
+
   // Load remember me & customized profiles
   useEffect(() => {
     const savedType = localStorage.getItem("portal_login_type");
@@ -2000,6 +2031,37 @@ ${connectionInfo}. Your setup is registered & dispatched for activation within 2
     setTimeout(() => {
       setNotification((prev) => prev?.message === message ? null : prev);
     }, 5000);
+  };
+
+  const handleSyncOfflineQueue = () => {
+    if (offlineBookings.length === 0) {
+      showNotice("info", "No pending offline bookings to translate/synchronize.");
+      return;
+    }
+    setIsSyncingApp(true);
+    
+    // Send background network sync message task to our Service Worker
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({
+        type: "SYNC_BOOKINGS",
+        count: offlineBookings.length
+      });
+    }
+
+    setTimeout(() => {
+      setBookedCustomers((prev) =>
+        prev.map((c) => {
+          if (c.syncStatus === "offline" || offlineBookings.some((ob) => ob.id === c.id)) {
+            return { ...c, syncStatus: "synced", status: "Pending" };
+          }
+          return c;
+        })
+      );
+      showNotice("success", `🔄 Saved queue processed! Synchronized ${offlineBookings.length} booking(s) with central server billing nodes!`);
+      setOfflineBookings([]);
+      setIsOfflineSimulated(false);
+      setIsSyncingApp(false);
+    }, 1500);
   };
 
   const handleAIEnhanceSMS = async () => {
@@ -2369,14 +2431,14 @@ Keep the text highly informative and tailored for network agents. Do not run on.
           balance: "₹180.00",
           signalStrength: "98% (Excellent)",
           installationDate: found.installationDate || "2026-05-29",
-          stbType: found.stbType || "Airtel High Definition (HD)",
+          stbType: found.stbType || "Telecom High Definition (HD)",
           isDemo: false
         });
       } else {
         // Fallback simulated active subscriber node so the live UI is responsive
         const cleanVal = term.toUpperCase();
         setRechargeDisplayResult({
-          name: "Active Airtel Subscriber",
+          name: "Active Portal Subscriber",
           number: mitraSearchTab === "Mobile no." ? mitraSearchValue : "+91 9445831920",
           id: "CUST-GEN-" + Math.floor(100 + Math.random() * 900),
           customerId: mitraSearchTab === "Account ID" ? cleanVal : "DTH-" + Math.floor(100000 + Math.random() * 899999),
@@ -2387,11 +2449,11 @@ Keep the text highly informative and tailored for network agents. Do not run on.
           balance: "₹90.00",
           signalStrength: "98% (Excellent)",
           installationDate: "2026-05-29",
-          stbType: "Airtel High Definition (HD)",
+          stbType: "Telecom High Definition (HD)",
           isDemo: true
         });
       }
-      showNotice("success", "🔄 Account details retrieved from Airtel Central Database successfully.");
+      showNotice("success", "🔄 Account details retrieved from Core Central Database successfully.");
     }, 1200);
   };
 
@@ -2411,7 +2473,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
       const newTxnId = "TXN-" + Math.floor(1000000000 + Math.random() * 9000000000);
       
       setRechargeSuccessData({
-        subscriberName: rechargeDisplayResult?.name || "Airtel Subscriber",
+        subscriberName: rechargeDisplayResult?.name || "DTH Subscriber",
         customerId: rechargeDisplayResult?.customerId || rechargeDisplayResult?.id || "102944321",
         amount: amountNum,
         paymentMethod: rechargePayMethod,
@@ -2929,8 +2991,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
             id="login-panel"
             className="bg-white border border-[#DDDDDD] rounded-[24px] shadow-[0_16px_36px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col justify-between transition-all duration-300"
           >
-            {/* Airtel Brand Header Banner */}
-            <div className="bg-[#E60000] px-6 py-6 text-white text-left relative flex items-center justify-between">
+            {/* Brand Header Banner */}
+            <div className="bg-[#1E293B] px-6 py-6 text-white text-left relative flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 bg-white rounded-xl shadow-md flex items-center justify-center p-1.5 shrink-0">
                   <PortalLogo className="w-9 h-9" />
@@ -2941,7 +3003,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                       {activeTab === "retail" ? "Retail Partner" : "TL ID Portal"}
                     </h1>
                     <span className="px-2 py-0.5 text-[8px] uppercase font-bold tracking-widest bg-white/20 text-white rounded-full shrink-0">
-                      Airtel
+                      Partner
                     </span>
                   </div>
                   <p className="text-[10px] text-white/85 font-medium leading-tight mt-1">
@@ -3149,14 +3211,9 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     <div className="space-y-3.5 animate-in fade-in duration-150">
                       {!otpSent ? (
                         <div className="bg-[#F5F5F5] border border-[#DDDDDD] rounded-xl p-5 text-center space-y-3.5">
-                          <div className="mx-auto w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-[#E60000]">
-                            <Smartphone className="w-5 h-5 text-[#E60000]" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-slate-600 font-bold leading-normal font-sans">
-                              We will send a 6-digit one-time passcode to your registered mobile number for verification.
-                            </p>
-                          </div>
+                          <p className="text-[11px] text-slate-500 font-medium leading-normal font-sans">
+                            We will send a 6-digit one-time passcode to your registered mobile number for verification.
+                          </p>
                           <button
                             type="button"
                             onClick={handleSendOtp}
@@ -3705,7 +3762,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             const q = shopRosterSearch.toLowerCase().trim();
                             return !q || 
                               (s.name && s.name.toLowerCase().includes(q)) || 
-                              (s.id && s.id.toLowerCase().includes(q));
+                              (s.id && s.id.toLowerCase().includes(q)) ||
+                              (s.location && s.location.toLowerCase().includes(q));
                           });
 
                           if (shopRosterSortBy === "activations") {
@@ -5215,17 +5273,49 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               ) : (
                 <div id="retailer-view-section" className="space-y-3">
                   {/* Header metadata layout with Portal Logo */}
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-100 relative font-sans">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3 relative font-sans">
                     {/* Leftside Terminal Workspace Display */}
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 bg-white shrink-0 flex items-center justify-center">
-                        <PortalLogo className="w-full h-full" />
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                      <div className="flex items-center gap-2">
+                        <div className="w-7 h-7 bg-white shrink-0 flex items-center justify-center">
+                          <PortalLogo className="w-full h-full" />
+                        </div>
+                        <div>
+                          <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 font-sans animate-in fade-in">
+                            <span className={`w-1.5 h-1.5 rounded-full animate-pulse shrink-0 ${isOfflineSimulated ? "bg-amber-500" : "bg-emerald-500"}`}></span>
+                            Session Terminal {isOfflineSimulated ? "Offline" : "Active"}
+                          </h3>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest flex items-center gap-1.5 font-sans">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                          Session Terminal Active
-                        </h3>
+
+                      {/* SERVICE WORKER OFFLINE SIMULATION CONTROLLER */}
+                      <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-[10px] font-sans">
+                        <span className="font-extrabold text-slate-400 uppercase tracking-wider">SW Cache:</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isOfflineSimulated) {
+                              handleSyncOfflineQueue();
+                            } else {
+                              setIsOfflineSimulated(true);
+                              showNotice("info", "📶 Simulated Offline Mode Active! Essential resources are served from Service Worker. Bookings will be cached locally.");
+                            }
+                          }}
+                          className={`font-black uppercase px-2 py-0.5 rounded cursor-pointer transition ${isOfflineSimulated ? "bg-amber-100 text-amber-800 hover:bg-amber-200 animate-pulse" : "bg-slate-200 hover:bg-slate-300 text-slate-700"}`}
+                        >
+                          {isOfflineSimulated ? "🔌 Go Online" : "📡 Simulate Offline"}
+                        </button>
+
+                        {offlineBookings.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={handleSyncOfflineQueue}
+                            disabled={isSyncingApp}
+                            className="bg-red-600 hover:bg-red-700 text-white font-black px-2 py-0.5 rounded flex items-center gap-1 cursor-pointer transition animate-bounce uppercase text-[9px]"
+                          >
+                            <span>Sync ({offlineBookings.length})</span>
+                          </button>
+                        )}
                       </div>
                     </div>
 
@@ -5316,7 +5406,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         <Smartphone className="w-5 h-5" />
                       </div>
                       <div className="text-left">
-                        <span className="text-[9px] font-black uppercase text-[#E60000] tracking-wider block leading-none">Airtel Customer Center</span>
+                        <span className="text-[9px] font-black uppercase text-[#E60000] tracking-wider block leading-none">Subscriber Care Center</span>
                         <h4 className="text-[13px] font-black text-slate-900 leading-tight mt-1">Recharge & Customer Info</h4>
                       </div>
                     </div>
@@ -5709,11 +5799,19 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                               // Payments
                               paymentAmount: newCustPaymentAmount.trim() || "0",
                               paymentStatus: newCustPaymentStatus,
-                              paymentMethod: newCustPaymentMethod
+                              paymentMethod: newCustPaymentMethod,
+                              syncStatus: isOfflineSimulated ? "offline" : "synced",
+                              status: isOfflineSimulated ? "Pending Sync" : "Pending"
                             };
 
-                            setBookedCustomers(prev => [newBooking, ...prev]);
-                            showNotice("success", `Customer ${newBooking.name} registered successfully on Airtel DTH Mitra! ID is ${newBooking.id}`);
+                            if (isOfflineSimulated) {
+                              setOfflineBookings(prev => [newBooking, ...prev]);
+                              setBookedCustomers(prev => [newBooking, ...prev]);
+                              showNotice("info", `📶 Offline mode active. Booking for ${newBooking.name} saved in Service Worker persistent cache index.`);
+                            } else {
+                              setBookedCustomers(prev => [newBooking, ...prev]);
+                              showNotice("success", `Customer ${newBooking.name} registered successfully on DTH Partner Hub! ID is ${newBooking.id}`);
+                            }
                             setNewCustName("");
                             setNewCustNumber("");
                             setNewCustAddress("");
@@ -5730,7 +5828,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                           className="bg-white border-2 border-red-100 p-4 rounded-3xl space-y-3 shadow-md animate-in slide-in-from-top-1.5 duration-105 text-slate-800"
                         >
                           <h4 className="text-xs font-black text-slate-900 border-b border-slate-100 pb-1 flex items-center gap-1 uppercase tracking-wider text-red-650 text-red-600">
-                             <Plus className="w-3.5 h-3.5 text-red-600" /> Airtel DTH Mitra Connection Registration
+                             <Plus className="w-3.5 h-3.5 text-red-600" /> DTH Partner Connection Registration
                           </h4>
                           
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -5770,8 +5868,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                 onChange={(e) => setNewCustBookingType(e.target.value)}
                                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:ring-1 focus:ring-red-500 focus:bg-white transition text-slate-800 font-bold"
                               >
-                                <option value="DTH STB">Airtel DTH STB Connection</option>
-                                <option value="WI-FI New Connection">Airtel WI-FI New Connection</option>
+                                <option value="DTH STB">Standard DTH STB Connection</option>
+                                <option value="WI-FI New Connection">Fibre WI-FI New Connection</option>
                               </select>
                             </div>
 
@@ -5800,11 +5898,11 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             </div>
                           </div>
 
-                          {/* DTH Mitra Parameters Section */}
+                          {/* DTH Partner Parameters Section */}
                           {newCustBookingType === "DTH STB" && (
                             <div className="bg-[#FFF4F4] border border-red-200 p-3.5 rounded-2xl space-y-3.5 animate-in slide-in-from-top-1.5 duration-150 text-left">
                               <span className="block text-[9.5px] font-black uppercase text-[#E40000] tracking-wider flex items-center gap-1.5">
-                                <Tv className="w-3.5 h-3.5" /> Airtel DTH Connection Details (Mitra Clone)
+                                <Tv className="w-3.5 h-3.5" /> DTH Connection Details (Partner Hub)
                               </span>
                               
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -5862,8 +5960,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                     <option value="Value Sports Pack Lite (₹280/mo)">Value Sports Pack Lite (₹280/mo)</option>
                                     <option value="Premium HD Quality Pack (₹399/mo)">Premium HD Quality Pack (₹399/mo)</option>
                                     <option value="Xstream Play Android Ultimate (₹499/mo)">Xstream Ultimate Pack (₹499/mo)</option>
-                                    <option value="My Airtel Family Super Pack (₹350/mo)">Family Super Pack (₹350/mo)</option>
-                                    <option value="Airtel South Special Value Combo (₹220/mo)">South Value Combo (₹220/mo)</option>
+                                    <option value="My Family Super Pack (₹350/mo)">Family Super Pack (₹350/mo)</option>
+                                    <option value="South Special Value Combo (₹220/mo)">South Value Combo (₹220/mo)</option>
                                   </select>
                                 </div>
 
@@ -5875,8 +5973,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                     onChange={(e) => setNewCustStbType(e.target.value)}
                                     className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-800 font-bold"
                                   >
-                                    <option value="HD Box">Airtel High Definition (HD)</option>
-                                    <option value="Airtel Xstream Play Android Box">Airtel Xstream Android</option>
+                                    <option value="HD Box">Telecom High Definition (HD)</option>
+                                    <option value="Xstream Play Android Box">Partner Android Box</option>
                                     <option value="Standard SD Box">Standard Definition (SD)</option>
                                   </select>
                                 </div>
@@ -6182,7 +6280,12 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                     </span>
                                   )}
                                   
-                                  {(!cust.status || cust.status === "Pending") ? (
+                                  {cust.syncStatus === "offline" ? (
+                                    <span className="text-[8.5px] font-mono font-black bg-amber-100 border border-amber-300 px-1.5 py-0.5 rounded text-amber-900 uppercase flex items-center gap-1 animate-pulse">
+                                      <span className="h-1.5 w-1.5 bg-amber-600 rounded-full"></span>
+                                      📶 Cached Offline
+                                    </span>
+                                  ) : (!cust.status || cust.status === "Pending" || cust.status === "Pending Sync") ? (
                                     <span className="text-[8.5px] font-mono font-bold bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded text-amber-700 uppercase flex items-center gap-1">
                                       <span className="h-1 w-1 bg-amber-500 rounded-full animate-ping"></span>
                                       Pending Activation
@@ -6429,7 +6532,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         <div className="bg-white border border-[#DDDDDD] rounded-2xl p-10 text-center shadow-xs flex flex-col items-center justify-center gap-3">
                           <span className="w-9 h-9 border-4 border-slate-200 border-t-[#E60000] rounded-full animate-spin"></span>
                           <div>
-                            <p className="text-[11px] font-black uppercase text-slate-800 tracking-wider">Accessing Central Airtel Nodes</p>
+                            <p className="text-[11px] font-black uppercase text-slate-800 tracking-wider">Accessing Central Telecom Nodes</p>
                             <p className="text-[9.5px] text-slate-400 font-bold block mt-1">Acquiring CDSN matrix synchronization strength index...</p>
                           </div>
                         </div>
@@ -6606,15 +6709,15 @@ Keep the text highly informative and tailored for network agents. Do not run on.
 
                     </div> {/* Closes Left Column (lg:col-span-7) unconditionally */}
 
-                    {/* Right Column: Dynamic Mitra Simulator Mockup Smartphone Screen */}
+                    {/* Right Column: Dynamic Simulator Mockup Smartphone Screen */}
                       <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-4 w-full animate-in fade-in slide-in-from-right-1 tracking-tight">
                         <span className="text-[10px] font-black uppercase text-slate-450 tracking-widest mb-1.5 block text-center">
-                          📱 Interactive Smartphone Mitra App
+                          📱 Interactive Smartphone Hub
                         </span>
                         
                         {/* SMARTPHONE WRAPPER */}
                         <div id="mitra-simulation-device" className="relative mx-auto w-full max-w-[350px] h-[670px] bg-slate-950 rounded-[48px] border-[10px] border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.25)] overflow-hidden flex flex-col font-sans select-none ring-4 ring-slate-800/10">
-                          {/* Speaker Notch */}
+                           {/* Speaker Notch */}
                           <div className="absolute top-0 left-1/2 -translate-x-1/2 h-5 w-32 bg-slate-800 rounded-b-xl z-30 flex items-center justify-center gap-1.5">
                             <span className="h-1 w-8 bg-slate-900 rounded-full"></span>
                             <span className="h-1.5 w-1.5 bg-slate-900 rounded-full"></span>
@@ -6624,7 +6727,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                           <div className="h-7 pt-1 px-4 bg-slate-100 text-slate-800 z-20 flex justify-between items-center text-[10px] font-black shrink-0 border-b border-slate-200">
                             <span>15:21</span>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[7px] bg-[#E40000] text-white px-1 py-[1px] rounded font-black tracking-widest leading-none">Mitra</span>
+                              <span className="text-[7px] bg-[#E40000] text-white px-1 py-[1px] rounded font-black tracking-widest leading-none">HUB</span>
                               <Wifi className="w-3.5 h-3.5 text-slate-700 shrink-0" />
                               <span className="text-[9.5px] font-black text-slate-750">{batteryLevel}%</span>
                               <div className="w-5.5 h-3 border border-slate-700 rounded-xs p-[1px] flex items-center relative">
@@ -6645,11 +6748,11 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                           {(() => {
                             const screen = getActiveMitraScreen();
                             if (screen === "HOME") {
-                              return (
+                               return (
                                 <div className="bg-[#E40000] text-white px-4 py-3 shrink-0 flex items-center justify-between shadow-md">
                                   <div className="flex items-center gap-2">
                                     <Menu className="w-4 h-4 cursor-pointer text-white" />
-                                    <span className="font-extrabold text-xs uppercase tracking-widest">Airtel Mitra App</span>
+                                    <span className="font-extrabold text-xs uppercase tracking-widest">Partner Assist Hub</span>
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <span className="relative flex h-2 w-2">
@@ -6703,7 +6806,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                       <circle cx="50" cy="50" r="40" />
                                     </svg>
                                   </div>
-                                  <span className="text-[8.5px] font-mono tracking-widest opacity-80 uppercase font-black block">Airtel Mitra LAPU Wallet</span>
+                                  <span className="text-[8.5px] font-mono tracking-widest opacity-80 uppercase font-black block">Partner Mitra LAPU Wallet</span>
                                   <h3 className="text-xl font-black font-sans leading-tight mt-1">₹12,850.50</h3>
                                   <div className="flex justify-between items-center mt-2 pt-2 border-t border-white/20 text-[8.5px] font-mono">
                                     <span>CIRCLE: HOSUR AREA</span>
@@ -7043,7 +7146,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                       const amtVal = amtEl ? parseInt(amtEl.value) || 280 : 280;
                                       
                                       // Log success recharge 
-                                      showNotice("success", `⚡ UPI LAPU Recharge of ₹${amtVal} for subscriber ${mitraQueryResult.name} successful! Balance synchronized with Airtel telecom core.`);
+                                      showNotice("success", `⚡ UPI LAPU Recharge of ₹${amtVal} for subscriber ${mitraQueryResult.name} successful! Balance synchronized with telecom core.`);
                                       
                                       // Add simulated entry in payment ledger
                                       const refId = "REF-" + Math.floor(Math.random() * 90000 + 10000);
@@ -7132,7 +7235,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                         className="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-900"
                                       >
                                         <option value="HD Box">Standard HD Box</option>
-                                        <option value="Airtel Xstream Play 4K animate">Airtel Xstream Play Android 4K Box</option>
+                                        <option value="Xstream Play 4K">Unified Play Android 4K Box</option>
                                       </select>
                                     </div>
                                     <div>
@@ -7178,7 +7281,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                       paymentAmount: matchingPlan.price,
                                       paymentStatus: "Paid",
                                       paymentMethod: "UPI",
-                                      status: "Pending",
+                                      status: isOfflineSimulated ? "Pending Sync" : "Pending",
+                                      syncStatus: isOfflineSimulated ? "offline" : "synced",
                                       date: new Date().toISOString().split("T")[0],
                                       cdsn: "CDSN-" + Math.floor(Math.random() * 900000 + 100000),
                                       vcc: "VC-" + Math.floor(Math.random() * 900000 + 100000),
@@ -7186,9 +7290,14 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                                       retailerId: retailerCode
                                     };
 
-                                    // Prepend the customer list!
-                                    setBookedCustomers(prev => [newBooking, ...prev]);
-                                    showNotice("success", `⚡ DTH Connection successfully registered for ${nEl.value}! Ready for dispatcher node activation.`);
+                                    if (isOfflineSimulated) {
+                                      setOfflineBookings(prev => [newBooking, ...prev]);
+                                      setBookedCustomers(prev => [newBooking, ...prev]);
+                                      showNotice("info", `⚡ Offline mode active. Connection registration stored locally in Service Worker transaction journal.`);
+                                    } else {
+                                      setBookedCustomers(prev => [newBooking, ...prev]);
+                                      showNotice("success", `⚡ DTH Connection successfully registered for ${nEl.value}! Ready for dispatcher node activation.`);
+                                    }
                                     popMitraScreen();
                                   }}
                                   className="w-full py-2.5 bg-[#E40000] hover:bg-black text-white font-extrabold uppercase text-[10px] tracking-wider rounded-xl transition cursor-pointer text-center border-0"
@@ -7283,7 +7392,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                             {getActiveMitraScreen() === "SELL_WIFI" && (
                               <div className="p-4 space-y-4 text-left">
                                 <div className="bg-purple-50 border border-purple-200 p-3.5 rounded-xl text-[9px] text-slate-800 leading-normal">
-                                  <span className="font-extrabold text-purple-900 block uppercase mb-0.5">Airtel fiber high-speed broadband leads</span>
+                                  <span className="font-extrabold text-purple-900 block uppercase mb-0.5">High-speed fiber broadband leads</span>
                                   Earn up to ₹350 commission for every successful fiber connection registered inside your territorial bounds.
                                 </div>
 
@@ -7512,125 +7621,200 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto py-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4.5 pr-1 select-none">
-              {dthPlansData.map((plan) => {
-                const isCurrentPlan = upsellTarget && upsellTarget.packageName === plan.packageName;
+            <div className="flex-1 overflow-y-auto py-2 pr-1 select-none flex flex-col gap-5">
+              
+              {/* Recharts Plans Comparison Chart Card */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4.5 font-sans shrink-0">
+                <div className="flex justify-between items-center mb-3">
+                  <div>
+                    <span className="text-[8px] font-black uppercase tracking-wider text-slate-400 block bg-slate-100 px-1.5 py-0.5 rounded w-max">PLAN COMPARISON ANALYTICS</span>
+                    <h4 className="text-xs font-black text-slate-800 uppercase tracking-wide mt-1">Channel Counts & Monthly Tariffs</h4>
+                  </div>
+                  <span className="text-[9px] text-slate-500 font-bold bg-white border border-slate-200 px-2 py-0.5 rounded-md font-mono">
+                    Dynamic Recharts Grid
+                  </span>
+                </div>
                 
-                // Calculate upsell commission. 
-                // Core formula: 15% of the price difference between current plan and upgrade plan, capped between 20-150.
-                let commission = 25;
-                if (upsellTarget) {
-                  const currentPrice = upsellTarget.paymentAmount || 280;
-                  if (plan.price > currentPrice) {
-                    commission = Math.round((plan.price - currentPrice) * 0.4 + 30);
-                  } else {
-                    commission = 15; // default incentive
+                <div className="h-56 w-full bg-white rounded-xl p-2 border border-slate-200/60 shadow-xs relative">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={dthPlansData.map(plan => ({
+                        name: plan.name.replace(/ \(₹\d+\/mo\)/, "").replace(" Pack", "").replace(" Value Combo", ""),
+                        "Price (₹)": plan.price,
+                        "Channels": parseInt(plan.channels) || 0
+                      }))}
+                      margin={{ top: 10, right: 10, left: -20, bottom: 5 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
+                      <XAxis 
+                        dataKey="name" 
+                        stroke="#64748B" 
+                        fontSize={8.5} 
+                        fontWeight="bold"
+                        tickLine={false}
+                      />
+                      <YAxis 
+                        stroke="#64748B" 
+                        fontSize={8.5} 
+                        fontWeight="bold"
+                        tickLine={false}
+                      />
+                      <Tooltip
+                        contentStyle={{ 
+                          backgroundColor: '#1E293B', 
+                          borderRadius: '8px', 
+                          color: '#FFFFFF',
+                          border: 'none',
+                          fontFamily: 'sans-serif',
+                          fontSize: '10px',
+                          padding: '6px 10px'
+                        }}
+                        cursor={{ fill: 'rgba(241, 245, 249, 0.4)' }}
+                      />
+                      <Legend 
+                        verticalAlign="top" 
+                        height={24} 
+                        iconSize={8}
+                        wrapperStyle={{ fontSize: '9px', fontWeight: 'bold', fontFamily: 'sans-serif' }}
+                      />
+                      <Bar 
+                        dataKey="Price (₹)" 
+                        fill="#0284C7" 
+                        radius={[4, 4, 0, 0]} 
+                        maxBarSize={30}
+                      />
+                      <Bar 
+                        dataKey="Channels" 
+                        fill="#DC2626" 
+                        radius={[4, 4, 0, 0]} 
+                        maxBarSize={30}
+                      />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              {/* DTH Plans Card Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4.5">
+                {dthPlansData.map((plan) => {
+                  const isCurrentPlan = upsellTarget && upsellTarget.packageName === plan.packageName;
+                  
+                  // Calculate upsell commission. 
+                  // Core formula: 15% of the price difference between current plan and upgrade plan, capped between 20-150.
+                  let commission = 25;
+                  if (upsellTarget) {
+                    const currentPrice = upsellTarget.paymentAmount || 280;
+                    if (plan.price > currentPrice) {
+                      commission = Math.round((plan.price - currentPrice) * 0.4 + 30);
+                    } else {
+                      commission = 15; // default incentive
+                    }
                   }
-                }
 
-                return (
-                  <div 
-                    key={plan.id} 
-                    className={`bg-white border rounded-[22px] flex flex-col justify-between transition-all duration-200 hover:shadow-xl ${
-                      isCurrentPlan 
-                        ? "border-[#E40000] ring-2 ring-[#E40000]/10" 
-                        : "border-slate-200 hover:border-slate-350"
-                    }`}
-                  >
-                    <div className="p-4 flex-1 flex flex-col justify-start">
-                      <div className="flex justify-between items-start mb-2.5 shrink-0 align-top">
-                        <span className={`text-[8px] font-black px-2 py-0.5 rounded-lg border uppercase tracking-wider ${plan.badgeColor} shrink-0`}>
-                          {plan.badge}
-                        </span>
-                        <span className="text-lg shrink-0 -mt-1">{plan.icon}</span>
-                      </div>
-
-                      <div className="text-left font-sans shrink-0">
-                        <h4 className="text-[12px] font-black text-slate-900 leading-tight tracking-tight min-h-8 flex items-center">
-                          {plan.name.replace(/ \(₹\d+\/mo\)/, "")}
-                        </h4>
-                        
-                        <div className="flex items-baseline gap-0.5 mt-2 mb-1">
-                          <span className="text-[10px] text-slate-450 font-mono font-bold">₹</span>
-                          <span className="text-2xl font-black text-slate-900 leading-none">{plan.price}</span>
-                          <span className="text-[9px] text-slate-450 font-bold ml-0.5">/month</span>
+                  return (
+                    <div 
+                      key={plan.id} 
+                      className={`bg-white border rounded-[22px] flex flex-col justify-between transition-all duration-200 hover:shadow-xl ${
+                        isCurrentPlan 
+                          ? "border-[#E40000] ring-2 ring-[#E40000]/10" 
+                          : "border-slate-200 hover:border-slate-350"
+                      }`}
+                    >
+                      <div className="p-4 flex-1 flex flex-col justify-start">
+                        <div className="flex justify-between items-start mb-2.5 shrink-0 align-top">
+                          <span className={`text-[8px] font-black px-2 py-0.5 rounded-lg border uppercase tracking-wider ${plan.badgeColor} shrink-0`}>
+                            {plan.badge}
+                          </span>
+                          <span className="text-lg shrink-0 -mt-1">{plan.icon}</span>
                         </div>
-                        
-                        <span className="bg-slate-100 text-slate-700 text-[8.5px] font-bold px-2 py-0.5 rounded-md border border-slate-200 block text-center uppercase tracking-wide shrink-0">
-                          {plan.channels}
-                        </span>
-                      </div>
 
-                      <div className="border-t border-slate-100 pt-3 mt-3 text-left font-sans flex-1">
-                        <span className="text-[7.5px] font-black uppercase text-slate-400 tracking-wider block mb-1.5">PACK HIGHLIGHTS:</span>
-                        <ul className="space-y-1.5 text-[9px] text-slate-650 font-semibold leading-relaxed">
-                          {plan.features.map((feat, i) => (
-                            <li key={i} className="flex items-start gap-1">
-                              <span className="text-emerald-500 shrink-0 text-[10px]">✓</span>
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="p-4 border-t border-slate-100 bg-slate-50/50 rounded-b-[21px] shrink-0">
-                      {isCurrentPlan ? (
-                        <div className="py-2.5 bg-red-50 text-red-700 border border-red-100 text-[9px] text-center font-black uppercase tracking-wider rounded-xl">
-                          Active Selection Pack
+                        <div className="text-left font-sans shrink-0">
+                          <h4 className="text-[12px] font-black text-slate-900 leading-tight tracking-tight min-h-8 flex items-center">
+                            {plan.name.replace(/ \(₹\d+\/mo\)/, "")}
+                          </h4>
+                          
+                          <div className="flex items-baseline gap-0.5 mt-2 mb-1">
+                            <span className="text-[10px] text-slate-450 font-mono font-bold">₹</span>
+                            <span className="text-2xl font-black text-slate-900 leading-none">{plan.price}</span>
+                            <span className="text-[9px] text-slate-450 font-bold ml-0.5">/month</span>
+                          </div>
+                          
+                          <span className="bg-slate-100 text-slate-700 text-[8.5px] font-bold px-2 py-0.5 rounded-md border border-slate-200 block text-center uppercase tracking-wide shrink-0">
+                            {plan.channels}
+                          </span>
                         </div>
-                      ) : (
-                        <div className="space-y-2">
-                          {upsellTarget && plan.price > (upsellTarget.paymentAmount || 280) && (
-                            <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[8.5px] py-1 px-2 text-center font-bold tracking-tight rounded-lg flex items-center justify-center gap-1">
-                              <Sparkles className="w-3 h-3 text-amber-500" />
-                              Earns you <strong className="font-extrabold text-amber-950 underline font-mono">₹{commission}</strong> LAPU Commission
-                            </div>
-                          )}
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (!upsellTarget) return;
-                              // Update selected package name inside bookedCustomers state
-                              setBookedCustomers(prev => prev.map(c => {
-                                if (c.id === upsellTarget.id) {
-                                  return {
-                                    ...c,
+                        <div className="border-t border-slate-100 pt-3 mt-3 text-left font-sans flex-1">
+                          <span className="text-[7.5px] font-black uppercase text-slate-400 tracking-wider block mb-1.5">PACK HIGHLIGHTS:</span>
+                          <ul className="space-y-1.5 text-[9px] text-slate-650 font-semibold leading-relaxed">
+                            {plan.features.map((feat, i) => (
+                              <li key={i} className="flex items-start gap-1">
+                                <span className="text-emerald-500 shrink-0 text-[10px]">✓</span>
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div className="p-4 border-t border-slate-100 bg-slate-50/50 rounded-b-[21px] shrink-0">
+                        {isCurrentPlan ? (
+                          <div className="py-2.5 bg-red-50 text-red-700 border border-red-100 text-[9px] text-center font-black uppercase tracking-wider rounded-xl">
+                            Active Selection Pack
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            {upsellTarget && plan.price > (upsellTarget.paymentAmount || 280) && (
+                              <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[8.5px] py-1 px-2 text-center font-bold tracking-tight rounded-lg flex items-center justify-center gap-1">
+                                <Sparkles className="w-3 h-3 text-amber-500" />
+                                Earns you <strong className="font-extrabold text-amber-950 underline font-mono">₹{commission}</strong> LAPU Commission
+                              </div>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!upsellTarget) return;
+                                // Update selected package name inside bookedCustomers state
+                                setBookedCustomers(prev => prev.map(c => {
+                                  if (c.id === upsellTarget.id) {
+                                    return {
+                                      ...c,
+                                      packageName: plan.packageName,
+                                      paymentAmount: plan.price
+                                    };
+                                  }
+                                  return c;
+                                }));
+
+                                // Trigger notice
+                                showNotice("success", `⚡ Successfully upgraded subscriber ${upsellTarget.name} to "${plan.name}"!`);
+                                showNotice("info", `💰 Commission credit of ₹${commission} dispatched to your retail ID wallet balance!`);
+                                
+                                // Also update simulated querying object if matches
+                                if (mitraQueryResult && mitraQueryResult.id === upsellTarget.id) {
+                                  setMitraQueryResult(prev => ({
+                                    ...prev,
                                     packageName: plan.packageName,
                                     paymentAmount: plan.price
-                                  };
+                                  }));
                                 }
-                                return c;
-                              }));
 
-                              // Trigger notice
-                              showNotice("success", `⚡ Successfully upgraded subscriber ${upsellTarget.name} to "${plan.name}"!`);
-                              showNotice("info", `💰 Commission credit of ₹${commission} dispatched to your retail ID wallet balance!`);
-                              
-                              // Also update simulated querying object if matches
-                              if (mitraQueryResult && mitraQueryResult.id === upsellTarget.id) {
-                                setMitraQueryResult(prev => ({
-                                  ...prev,
-                                  packageName: plan.packageName,
-                                  paymentAmount: plan.price
-                                }));
-                              }
-
-                              setUpsellModalOpen(false);
-                              setUpsellTarget(null);
-                            }}
-                            className="w-full py-2.5 bg-slate-900 border border-slate-900 hover:bg-slate-800 hover:border-slate-800 text-white font-extrabold text-[9px] uppercase tracking-wider rounded-xl cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5"
-                          >
-                            <span>Upgrade Subscriber</span>
-                            <ArrowRight className="w-3 h-3 text-white" />
-                          </button>
-                        </div>
-                      )}
+                                setUpsellModalOpen(false);
+                                setUpsellTarget(null);
+                              }}
+                              className="w-full py-2.5 bg-slate-900 border border-slate-900 hover:bg-slate-800 hover:border-slate-800 text-white font-extrabold text-[9px] uppercase tracking-wider rounded-xl cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5"
+                            >
+                              <span>Upgrade Subscriber</span>
+                              <ArrowRight className="w-3 h-3 text-white" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
             <div className="border-t border-slate-100 pt-3 mt-3 flex justify-end shrink-0">
@@ -7709,7 +7893,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                   return c;
                 }));
 
-                showNotice("success", `Booking for ${editCustName} updated on Airtel DTH Mitra node!`);
+                showNotice("success", `Booking for ${editCustName} updated on DTH Mitra node!`);
                 setEditingBooking(null);
               }}
               className="space-y-3.5"
@@ -7745,8 +7929,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                     onChange={(e) => setEditCustBookingType(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:ring-1 focus:ring-red-500 text-slate-900 font-bold"
                   >
-                    <option value="DTH STB">Airtel DTH STB Connection</option>
-                    <option value="WI-FI New Connection">Airtel WI-FI New Connection</option>
+                    <option value="DTH STB">Standard DTH STB Connection</option>
+                    <option value="WI-FI New Connection">Fibre WI-FI New Connection</option>
                   </select>
                 </div>
                 <div>
@@ -7765,7 +7949,7 @@ Keep the text highly informative and tailored for network agents. Do not run on.
               {editCustBookingType === "DTH STB" && (
                 <div className="bg-[#FFF4F4] border border-red-200 p-3 rounded-2xl space-y-3 animate-in fade-in duration-100 text-left">
                   <span className="block text-[9.5px] font-black uppercase text-[#E40000] tracking-wider flex items-center gap-1.5">
-                    <Tv className="w-3.5 h-3.5" /> Edit Airtel DTH Mitra Details
+                    <Tv className="w-3.5 h-3.5" /> Edit DTH Connection Details
                   </span>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -7823,8 +8007,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         <option value="Value Sports Pack Lite (₹280/mo)">Value Sports Pack Lite (₹280/mo)</option>
                         <option value="Premium HD Quality Pack (₹399/mo)">Premium HD Quality Pack (₹399/mo)</option>
                         <option value="Xstream Play Android Ultimate (₹499/mo)">Xstream Ultimate Pack (₹499/mo)</option>
-                        <option value="My Airtel Family Super Pack (₹350/mo)">Family Super Pack (₹350/mo)</option>
-                        <option value="Airtel South Special Value Combo (₹220/mo)">South Value Combo (₹220/mo)</option>
+                        <option value="My Family Super Pack (₹350/mo)">Family Super Pack (₹350/mo)</option>
+                        <option value="South Special Value Combo (₹220/mo)">South Value Combo (₹220/mo)</option>
                       </select>
                     </div>
 
@@ -7836,8 +8020,8 @@ Keep the text highly informative and tailored for network agents. Do not run on.
                         onChange={(e) => setEditCustStbType(e.target.value)}
                         className="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs outline-none text-slate-800 font-bold"
                       >
-                        <option value="HD Box">Airtel High Definition (HD)</option>
-                        <option value="Airtel Xstream Play Android Box">Airtel Xstream Android</option>
+                        <option value="HD Box">Telecom High Definition (HD)</option>
+                        <option value="Xstream Play Android Box">Partner Android Box</option>
                         <option value="Standard SD Box">Standard Definition (SD)</option>
                       </select>
                     </div>

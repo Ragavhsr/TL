@@ -63,9 +63,23 @@ export default function LoginScreen({ onLoginSuccess }: LoginScreenProps) {
         {/* Header Section */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-3">
-            {/* Red R Icon Box */}
-            <div className="w-12 h-12 bg-[#e61e38] rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl shadow-lg shadow-red-500/20">
-              R
+            {/* Custom Orbital Signal Logo Asset */}
+            <div className="w-12 h-12 bg-[#1e293b]/5 border border-slate-150 rounded-2xl flex items-center justify-center p-1 overflow-hidden shadow-lg shadow-sky-500/5">
+              <svg className="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="login-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#2563eb" stopOpacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="42" stroke="url(#login-logo-grad)" strokeWidth="3" strokeDasharray="6 4" className="opacity-60" />
+                <circle cx="50" cy="50" r="32" stroke="url(#login-logo-grad)" strokeWidth="1.5" className="opacity-30" />
+                <path d="M40 70 L50 30 L60 70" stroke="url(#login-logo-grad)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M44 54 L56 54" stroke="url(#login-logo-grad)" strokeWidth="3" strokeLinecap="round" />
+                <circle cx="50" cy="28" r="8" fill="#0ea5e9" />
+                <circle cx="50" cy="28" r="4" fill="white" />
+                <path d="M38 20 C42 15, 48 15, 50 15 C52 15, 58 15, 62 20" stroke="#0ea5e9" strokeWidth="2.5" strokeLinecap="round" className="opacity-80" />
+              </svg>
             </div>
             <div>
               <div className="flex items-center gap-2">
